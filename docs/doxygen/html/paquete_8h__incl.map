@@ -1,5 +1,0 @@
-<map id="firmware/comun/paquete.h" name="firmware/comun/paquete.h">
-<area shape="rect" id="Node000001" title="Formato de la trama de telemetría que viaja por LoRa del TX al RX." alt="" coords="5,5,203,31"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="69,79,139,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,31,107,65,101,65,101,31"/>
-</map>

@@ -1,6 +1,6 @@
 <map id="escribir_reg" name="escribir_reg">
-<area shape="rect" id="Node000001" title="Escribe un registro de 8 bits en un dispositivo I2C." alt="" coords="264,5,363,31"/>
-<area shape="rect" id="Node000002" href="$sensores_8c.html#ac8cccf87121deb5bf24fcd0c4e08043d" title="Configura los buses I2C, la IMU, el barómetro, el AS5600 y el ADC." alt="" coords="108,5,216,31"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="264,5,363,31"/>
+<area shape="rect" id="Node000002" href="$sensores_8c.html#ac8cccf87121deb5bf24fcd0c4e08043d" title="Configura los buses I2C, la IMU (filtro de 20 Hz) y el barómetro." alt="" coords="108,5,216,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="250,21,216,21,216,15,250,15"/>
 <area shape="rect" id="Node000003" href="$TX__Project_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Programa principal del TX." alt="" coords="5,5,60,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>

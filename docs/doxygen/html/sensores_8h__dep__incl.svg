@@ -21,7 +21,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Lectura de los sensores de a bordo: GY&#45;91 (IMU MPU9250/6500 + barómetro BMP280), encoder magnético AS...">
+<g id="a_Node000001"><a xlink:title="Lectura por polling (I2C) del GY&#45;91 (IMU + barómetro) y del encoder AS5600.">
 <polygon fill="#999999" stroke="#666666" points="181,-96 66,-96 66,-66 181,-66 181,-96"/>
 <text text-anchor="start" x="74" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">firmware/TX_Project</text>
 <text text-anchor="middle" x="123.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">/sensores.h</text>
@@ -31,7 +31,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="TX__Project_8c.html" target="_top" xlink:title="Firmware de a bordo (TX) de Cóndor – VANT: adquiere los sensores y transmite la telemetría por LoRa.">
+<g id="a_Node000002"><a xlink:href="TX__Project_8c.html" target="_top" xlink:title="TX del Cóndor – VANT: lee la IMU, el barómetro y el encoder y envía un paquete por LoRa.">
 <polygon fill="white" stroke="#666666" points="115,-30 0,-30 0,0 115,0 115,-30"/>
 <text text-anchor="start" x="8" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">firmware/TX_Project</text>
 <text text-anchor="middle" x="57.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/TX_Project.c</text>
@@ -50,7 +50,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="sensores_8c.html" target="_top" xlink:title="Implementación de la lectura del GY&#45;91, el AS5600 y la batería.">
+<g id="a_Node000003"><a xlink:href="sensores_8c.html" target="_top" xlink:title="Lectura por polling (I2C) del GY&#45;91 (IMU MPU9250/6500 + barómetro BMP280) y del encoder AS5600.">
 <polygon fill="white" stroke="#666666" points="248,-30 133,-30 133,0 248,0 248,-30"/>
 <text text-anchor="start" x="141" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">firmware/TX_Project</text>
 <text text-anchor="middle" x="190.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/sensores.c</text>

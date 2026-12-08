@@ -1,5 +1,5 @@
 <map id="encoder_leer" name="encoder_leer">
-<area shape="rect" id="Node000001" title="Lee el ángulo del eje del motor." alt="" coords="5,5,112,31"/>
-<area shape="rect" id="Node000002" href="$sensores_8c.html#a7f1c8139a962f6aa520f200c9a9ced6f" title="Lee varios registros seguidos de un dispositivo I2C." alt="" coords="160,5,243,31"/>
+<area shape="rect" id="Node000001" title="Ángulo crudo del AS5600: 0..4095 = 0..360°." alt="" coords="5,5,112,31"/>
+<area shape="rect" id="Node000002" href="$sensores_8c.html#a7f1c8139a962f6aa520f200c9a9ced6f" title=" " alt="" coords="160,5,243,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,15,146,15,146,21,112,21"/>
 </map>

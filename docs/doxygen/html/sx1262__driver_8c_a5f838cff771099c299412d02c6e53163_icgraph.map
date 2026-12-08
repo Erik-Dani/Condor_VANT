@@ -1,9 +1,0 @@
-<map id="sx1262_clear_irq_status" name="sx1262_clear_irq_status">
-<area shape="rect" id="Node000001" title=" " alt="" coords="287,31,465,56"/>
-<area shape="rect" id="Node000002" href="$RX__Project_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Programa principal del RX." alt="" coords="146,5,201,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="273,33,201,24,201,19,273,28"/>
-<area shape="rect" id="Node000003" href="$sx1262__driver_8c.html#a7f11d793c0ac87071b01e3bbfb835071" title=" " alt="" coords="108,55,239,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="273,58,239,62,239,57,273,53"/>
-<area shape="rect" id="Node000004" href="$TX__Project_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Programa principal del TX." alt="" coords="5,55,60,80"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="94,70,60,70,60,65,94,65"/>
-</map>

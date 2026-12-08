@@ -1,9 +1,0 @@
-<map id="sx1262_get_irq_status" name="sx1262_get_irq_status">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,173,56"/>
-<area shape="rect" id="Node000002" href="$sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152" title=" " alt="" coords="235,5,350,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,30,221,24,222,29,174,36"/>
-<area shape="rect" id="Node000003" href="$sx1262__driver_8c.html#af0ba5ed7200555992def6a45abda7dab" title=" " alt="" coords="221,55,364,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="174,51,208,55,207,60,173,56"/>
-<area shape="rect" id="Node000004" href="$sx1262__driver_8c.html#a12d7c77498812cfb92e85b9d64f0d7e6" title=" " alt="" coords="412,55,537,80"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="364,65,398,65,398,70,364,70"/>
-</map>

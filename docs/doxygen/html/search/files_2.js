@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['readme_2emd_0',['README.md',['../README_8md.html',1,'']]],
-  ['rx_5fproject_2ec_1',['RX_Project.c',['../RX__Project_8c.html',1,'']]]
+  ['sensores_2ec_0',['sensores.c',['../sensores_8c.html',1,'']]],
+  ['sensores_2eh_1',['sensores.h',['../sensores_8h.html',1,'']]],
+  ['sx1262_5fdriver_2ec_2',['sx1262_driver.c',['../RX__Project_2sx1262__driver_8c.html',1,'(Espacio de nombres global)'],['../TX__Project_2sx1262__driver_8c.html',1,'(Espacio de nombres global)']]],
+  ['sx1262_5fdriver_2eh_3',['sx1262_driver.h',['../RX__Project_2sx1262__driver_8h.html',1,'(Espacio de nombres global)'],['../TX__Project_2sx1262__driver_8h.html',1,'(Espacio de nombres global)']]]
 ];

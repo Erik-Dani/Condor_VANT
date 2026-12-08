@@ -1,22 +1,21 @@
+
 # Firmware de Cóndor – VANT {#mainpage}
 
 Firmware en C (Pico SDK 2.x) para dos Raspberry Pi Pico:
 
-- **TX (a bordo):** lee la IMU y el barómetro del GY-91, el encoder AS5600 del motor y la tensión de la batería;
-  filtra, arma una trama de 32 bytes con CRC-16 y la transmite por LoRa (SX1262) 10 veces por segundo.
-- **RX (estación base):** recibe la trama, verifica el CRC-16, descarta las tramas corruptas y envía las válidas
-  al computador por USB, donde las muestra el panel de vuelo.
+- **TX (a bordo):** lee la IMU y el barómetro del GY-91 y el encoder AS5600 del motor; filtra el roll y el pitch
+  y transmite un paquete por LoRa (SX1262) cada 500 ms.
+- **RX (estación base):** recibe el paquete y lo envía al computador por USB, donde lo muestra el panel de vuelo.
 
 ## Estructura
 
-| Carpeta / archivo | Contenido |
+| Archivo | Contenido |
 |---|---|
-| `TX_Project/TX_Project.c` | Programa del TX: ISR, banderas, filtro complementario, armado y envío de la trama |
-| `TX_Project/sensores.c/.h` | GY-91 (IMU + BMP280), AS5600 y ADC de la batería |
-| `RX_Project/RX_Project.c` | Programa del RX: recepción, verificación del CRC y salida por USB |
-| `comun/paquete.h` | Formato de la trama (compartido por TX y RX) |
-| `comun/crc16.c/.h` | CRC-16/CCITT (compartido) |
-| `comun/sx1262_driver.c/.h` | Driver del SX1262 por SPI (compartido) |
+| `TX_Project/TX_Project.c` | Programa del TX: ISR, banderas, filtro complementario, RPM y envío del paquete |
+| `TX_Project/sensores.c/.h` | GY-91 (IMU MPU9250/6500 + BMP280) y AS5600 por I2C |
+| `RX_Project/RX_Project.c` | Programa del RX: recepción y salida por USB |
+| `paquete.h` (en los dos) | Formato del paquete. Debe ser igual en TX y RX |
+| `sx1262_driver.c/.h` (en los dos) | Driver del SX1262 por SPI (versión original, sin cambios en el código) |
 
 ## Arquitectura: interrupciones + polling
 
@@ -28,36 +27,41 @@ sección crítica (`save_and_disable_interrupts` / `restore_interrupts`). Sin ba
 
 | IRQ | Bandera | Trabajo en el lazo principal |
 |---|---|---|
-| Timer PWM (GP2), cada 1 ms | `tick1ms` | Lee encoder, IMU y batería; acumula promedios; actualiza el filtro complementario |
-| Timer PWM, cada 100 ms | `timerTxStart` | Promedios, RPM, barómetro, escalado a enteros, CRC-16 y envío por LoRa |
+| Timer PWM (GP2), cada 1 ms | `tick1ms` | Lee el encoder y suma los pasos que avanzó el eje |
+| Timer PWM, cada 10 ms | `tick10ms` | Lee la IMU, quita el sesgo del giroscopio, acumula promedios y actualiza el filtro |
+| Timer PWM, cada 100 ms | `tick100ms` | Promedios de la IMU, RPM y barómetro |
+| Timer PWM, cada 500 ms | `timerTxStart` | Envía el paquete por LoRa |
 | GPIO DIO1 (GP22) | `dio1TxDone` | Cierra la transmisión y reactiva la IRQ de DIO1 |
-| GPIO botón (GP12) | `botonError` | Programa tramas corruptas para la prueba de descarte por CRC (PR-01) |
 
 ### RX
 
 | IRQ | Bandera | Trabajo en el lazo principal |
 |---|---|---|
-| GPIO DIO1 (GP22) | `dio1RxDone` | Lee la trama, verifica el CRC-16 y la imprime o la descarta (contador) |
+| GPIO DIO1 (GP22) | `dio1RxDone` | Lee el paquete del SX1262, lo imprime por USB y parpadea el LED |
 
-## Trama de telemetría (32 bytes)
+Al reactivar la IRQ de DIO1 se revisa el nivel del pin: si quedó en alto (llegó otro evento mientras la IRQ
+estaba apagada) se vuelve a levantar la bandera, para no perder el aviso.
 
-Ver `paquete_t` en `paquete.h`. Enteros escalados: aceleración en mg, giro en 0,1 °/s, vector "arriba" × 10000,
-presión en 0,1 hPa, temperatura en 0,01 °C, altura en cm, RPM y batería en mV. Los dos últimos bytes son el CRC-16
-de los 30 anteriores. Con LoRa SF7 / BW 125 kHz tarda 76 ms en el aire.
+## Paquete de telemetría (54 bytes)
 
-## Filtrado contra la vibración del motor
+Ver `paquete_t` en `paquete.h`: número de paquete y valores `float` de aceleración [g], velocidad angular [°/s],
+vector "arriba" filtrado, presión [hPa], temperatura [°C], altura [m] y RPM. Con LoRa SF7 / BW 125 kHz tarda unos
+107 ms en el aire.
+
+## Roll y pitch: filtrado contra la vibración del motor
 
 1. Filtro pasa-bajos interno de la IMU a ~20 Hz.
 2. Calibración del sesgo del giroscopio al encender (1 s, avión quieto).
-3. Promedio de ~100 muestras por trama (IMU a 1 kHz).
-4. Filtro complementario a 1 kHz sobre el vector "arriba": giroscopio (suave) + 0,2 % de acelerómetro por muestra (sin deriva).
+3. Filtro complementario a 100 Hz sobre el vector "arriba": el giroscopio lo hace girar (suave) y el
+   acelerómetro lo corrige un 2 % hacia la gravedad (sin deriva). Las muestras lejos de 1 g no se usan.
+4. El panel calcula el roll y el pitch a partir de ese vector.
 
 ## RPM del motor (A2212/5T 2450KV)
 
-El AS5600 entrega 4096 pasos por vuelta. Cada 1 ms se suma el avance del eje, tomado módulo 4096 (`& 0x0FFF`).
-Un avance de 3584 pasos o más se interpreta como un pequeño retroceso y se resta: así el ruido del sensor con el
-motor quieto se cancela en lugar de acumularse. Se pueden medir hasta unas 52 000 RPM (el motor llega a ~20 600 RPM con 2S).
-RPM = pasos / 4096 × (60000 / 100); por debajo de 100 RPM se envía 0.
+El AS5600 entrega 4096 pasos por vuelta. Cada 1 ms se suma el avance del eje con signo (corrigiendo el salto de
+4095 a 0), así el ruido del sensor con el motor quieto se cancela. Cada 100 ms: RPM = |pasos| / 4096 × 600, que es
+proporcional a la velocidad de giro. Por debajo de 100 RPM se envía 0. Mide hasta unas 30 000 RPM
+(el motor llega a ~20 600 RPM con 2S).
 
 ## Compilar
 

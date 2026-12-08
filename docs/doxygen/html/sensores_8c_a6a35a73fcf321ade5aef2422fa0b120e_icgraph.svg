@@ -21,7 +21,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Lee las 12 constantes de calibración del BMP280 (registros 0x88 a 0x9F).">
+<g id="a_Node000001"><a xlink:title=" ">
 <polygon fill="#999999" stroke="#666666" points="315,-19 194,-19 194,0 315,0 315,-19"/>
 <text text-anchor="middle" x="254.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">baro_leer_calibracion</text>
 </a>
@@ -30,7 +30,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="sensores_8c.html#ac8cccf87121deb5bf24fcd0c4e08043d" target="_top" xlink:title="Configura los buses I2C, la IMU, el barómetro, el AS5600 y el ADC.">
+<g id="a_Node000002"><a xlink:href="sensores_8c.html#ac8cccf87121deb5bf24fcd0c4e08043d" target="_top" xlink:title="Configura los buses I2C, la IMU (filtro de 20 Hz) y el barómetro.">
 <polygon fill="white" stroke="#666666" points="158,-19 77,-19 77,0 158,0 158,-19"/>
 <text text-anchor="middle" x="117.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">sensores_init</text>
 </a>

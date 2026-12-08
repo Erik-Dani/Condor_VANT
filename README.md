@@ -3,8 +3,8 @@
 **Electrónica Digital III · Proyecto final**
 Erik Danilo Chavaco Hurtado · María Angélica Osorio Rincón
 
-Prototipo de avioneta radiocontrolada que mide su actitud, altitud, presión, temperatura, RPM del motor y tensión
-de la batería durante el vuelo, y los transmite en tiempo real por LoRa (915 MHz) a una estación en tierra.
+Prototipo de avioneta radiocontrolada que mide su actitud, altitud, presión, temperatura, y RPM del motor
+durante el vuelo, y los transmite en tiempo real por LoRa (915 MHz) a una estación en tierra.
 Allí se muestran en un panel de vuelo con instrumentos de cabina y se registran en CSV, como base para el monitoreo
 agrícola y el análisis posterior de datos.
 
@@ -50,14 +50,13 @@ flowchart LR
     RXC["Receptor F-10A<br/>2,4 GHz"] -->|PWM| ESC
     RXC -->|PWM| SERVOS["5 servos"]
     ESC -->|5 V por el receptor| PICO_TX
-    BAT -->|divisor 2k/1k → ADC0| PICO_TX
     GY91["GY-91<br/>IMU MPU9250 + BMP280"] -->|I2C0| PICO_TX["Raspberry Pi Pico TX"]
     AS["AS5600<br/>encoder del motor"] -->|I2C1| PICO_TX
     MOT -.->|imán en el eje| AS
     PICO_TX -->|SPI0 + DIO1| LORA_TX["LoRa LR30-A<br/>SX1262 · 915 MHz"]
   end
   HT["Transmisor HT-10A"] -.->|2,4 GHz| RXC
-  LORA_TX -.->|LoRa 915 MHz · 10 Hz| LORA_RX
+  LORA_TX -.->|LoRa 915 MHz · 2 Hz| LORA_RX
   subgraph TIERRA["Estación base"]
     LORA_RX["LoRa LR30-A"] -->|SPI0 + DIO1| PICO_RX["Raspberry Pi Pico RX"]
     PICO_RX -->|USB serial| PC["Computador<br/>Panel de vuelo (Chrome/Edge)"]
@@ -71,19 +70,19 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  A([Encendido]) --> B[Inicializar I2C, IMU, BMP280, AS5600, ADC y LoRa]
-  B --> C[Calibrar giroscopio 1 s y fijar altura 0]
-  C --> D[Habilitar IRQ: timer PWM 1 ms, DIO1 y botón]
+  A([Encendido]) --> B[Inicializar I2C, IMU, BMP280, AS5600 y LoRa]
+  B --> C[Calibrar giroscopio 1 s]
+  C --> D[Habilitar IRQ: timer PWM 1 ms y DIO1]
   D --> E{¿Hay banderas?}
   E -- No --> W[__wfi: dormir hasta la próxima IRQ] --> E
-  E -- tick1ms --> F[Leer encoder y sumar avance<br/>Leer IMU y batería, acumular<br/>Filtro complementario] --> E
-  E -- timerTxStart --> G[Promedios, RPM, barómetro<br/>Escalar a enteros y calcular CRC-16<br/>Enviar trama por LoRa] --> E
-  E -- dio1TxDone --> H[Fin de transmisión<br/>Reactivar IRQ de DIO1] --> E
-  E -- botonError --> I[Programar 1 o 20 tramas corruptas<br/>para la prueba PR-01] --> E
+  E -- tick1ms --> F[Leer encoder y sumar pasos] --> E
+  E -- tick10ms --> G[Leer IMU, quitar sesgo<br/>Filtro complementario] --> E
+  E -- tick100ms --> H[Promedios, RPM y barómetro] --> E
+  E -- timerTxStart --> I[Enviar paquete por LoRa] --> E
+  E -- dio1TxDone --> J[Fin de transmisión<br/>Reactivar IRQ de DIO1] --> E
   subgraph ISR["Rutinas de interrupción (solo levantan banderas)"]
-    T[Timer PWM cada 1 ms] --> T1[tick1ms; cada 100 ms timerTxStart]
+    T[Timer PWM cada 1 ms] --> T1[tick1ms, tick10ms, tick100ms, timerTxStart]
     R[DIO1: TxDone] --> R1[dio1TxDone]
-    P[Botón GP12] --> P1[botonError]
   end
 ```
 
@@ -95,28 +94,25 @@ flowchart TD
   B --> D[Habilitar IRQ de DIO1]
   D --> E{¿dio1RxDone?}
   E -- No --> W[__wfi] --> E
-  E -- Sí --> F[Leer trama del SX1262]
-  F --> G{¿32 bytes y CRC-16 correcto?}
-  G -- Sí --> H[Enviar línea por USB al panel<br/>Parpadear LED] --> R[Reactivar IRQ de DIO1] --> E
-  G -- No --> I[Descartar y sumar al contador desc] --> R
+  E -- Sí --> F[Leer paquete del SX1262]
+  F --> G[Enviar línea por USB al panel<br/>Parpadear LED]
+  G --> R[Reactivar IRQ de DIO1] --> E
 ```
 
-## Trama de telemetría (32 bytes, 10 Hz)
+## Paquete de telemetría (54 bytes, cada 500 ms)
 
-| Campo | Bytes | Unidad |
+| Campo | Tipo | Unidad |
 |---|---|---|
-| Número de trama | 2 | — |
-| Aceleración X, Y, Z (promedio) | 6 | mg |
-| Velocidad angular X, Y, Z (promedio) | 6 | 0,1 °/s |
-| Vector "arriba" filtrado X, Y, Z | 6 | × 10000 |
-| Presión | 2 | 0,1 hPa |
-| Temperatura | 2 | 0,01 °C |
-| Altura relativa | 2 | cm |
-| RPM del motor | 2 | RPM |
-| Batería | 2 | mV |
-| CRC-16/CCITT | 2 | — |
+| Número de paquete | uint16 | — |
+| Aceleración X, Y, Z (promedio) | 3 × float | g |
+| Velocidad angular X, Y, Z (promedio) | 3 × float | °/s |
+| Vector "arriba" filtrado X, Y, Z | 3 × float | — |
+| Presión | float | hPa |
+| Temperatura | float | °C |
+| Altura relativa | float | m |
+| RPM del motor | float | RPM |
 
-LoRa: 915 MHz, SF7, BW 125 kHz, CR 4/5, +22 dBm. Tiempo en el aire: 76 ms.
+LoRa: 915 MHz, SF7, BW 125 kHz, CR 4/5, +22 dBm. Tiempo en el aire: unos 107 ms.
 
 ## Cómo usarlo
 
@@ -127,8 +123,6 @@ LoRa: 915 MHz, SF7, BW 125 kHz, CR 4/5, +22 dBm. Tiempo en el aire: 76 ms.
 4. Conectar el RX al computador, abrir `estacion_base/Panel_de_Vuelo.html` en Chrome o Edge y pulsar **Conectar RX**.
 5. Con la aeronave nivelada, pulsar **Nivelar**. **Descargar CSV** guarda los datos recibidos.
 
-Prueba de descarte por CRC (PR-01): una pulsación corta del botón en GP12 corrompe 1 trama; una larga (> 1 s), 20.
-El contador **Descartadas (CRC)** del panel debe subir exactamente esa cantidad.
 
 ## Resultados
 
@@ -136,13 +130,8 @@ Ver [`docs/requisitos.md`](docs/requisitos.md) para el estado de cada requisito 
 
 | Verificación | Resultado |
 |---|---|
-| CRC-16: valor de referencia `crc16("123456789")` | 0x29B1 (correcto) |
-| CRC-16: errores de un bit detectados en la trama | 240 de 240 |
-| Tiempo en el aire de la trama (32 bytes, SF7) | 76 ms < 100 ms |
-| Error del roll con vibración simulada (por trama) | 22° una muestra · 2,9° promedio · **0,7° filtro complementario** |
-| Medición de RPM (simulada) | Exacta de 0 a 30 900 RPM |
-| Compilación TX y RX con `-Wall -Wextra` | Sin advertencias |
-| Doxygen | Sin elementos sin documentar |
+| Medición de RPM (simulada, con ruido del sensor) | 0 con el motor quieto; proporcional al giro hasta ~30 000 RPM |
+| Compilación TX y RX | Sin advertencias |
 
 ## Documentación del código
 

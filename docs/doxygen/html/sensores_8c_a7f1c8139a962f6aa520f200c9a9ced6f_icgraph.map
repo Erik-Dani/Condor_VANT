@@ -1,14 +1,14 @@
 <map id="leer_regs" name="leer_regs">
-<area shape="rect" id="Node000001" title="Lee varios registros seguidos de un dispositivo I2C." alt="" coords="473,87,556,112"/>
-<area shape="rect" id="Node000002" href="$sensores_8c.html#ae93d600ac32cc434c2842653bb2d693a" title="Lee el barómetro y calcula la altura relativa al punto de encendido." alt="" coords="121,12,203,37"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="473,87,556,112"/>
+<area shape="rect" id="Node000002" href="$sensores_8c.html#aee1add1023cf95c08a2940f9f040a2fe" title="Lee presión, temperatura y altura relativa (la primera lectura es la altura 0)." alt="" coords="121,12,203,37"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="493,78,463,49,444,36,424,26,366,12,306,8,250,12,204,18,203,13,250,6,306,3,367,6,426,21,447,31,466,45,497,74"/>
-<area shape="rect" id="Node000004" href="$sensores_8c.html#a6a35a73fcf321ade5aef2422fa0b120e" title="Lee las 12 constantes de calibración del BMP280 (registros 0x88 a 0x9F)." alt="" coords="264,36,425,61"/>
+<area shape="rect" id="Node000004" href="$sensores_8c.html#a6a35a73fcf321ade5aef2422fa0b120e" title=" " alt="" coords="264,36,425,61"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="459,86,387,64,389,59,461,81"/>
-<area shape="rect" id="Node000005" href="$sensores_8c.html#ac8cccf87121deb5bf24fcd0c4e08043d" title="Configura los buses I2C, la IMU, el barómetro, el AS5600 y el ADC." alt="" coords="108,87,216,112"/>
+<area shape="rect" id="Node000005" href="$sensores_8c.html#ac8cccf87121deb5bf24fcd0c4e08043d" title="Configura los buses I2C, la IMU (filtro de 20 Hz) y el barómetro." alt="" coords="108,87,216,112"/>
 <area shape="poly" id="edge10_Node000001_Node000005" title=" " alt="" coords="460,102,216,102,216,97,460,97"/>
-<area shape="rect" id="Node000006" href="$sensores_8c.html#a6d61acfe814234b65ef692f2b551bd89" title="Lee el ángulo del eje del motor." alt="" coords="109,136,215,161"/>
+<area shape="rect" id="Node000006" href="$sensores_8c.html#a6d61acfe814234b65ef692f2b551bd89" title="Ángulo crudo del AS5600: 0..4095 = 0..360°." alt="" coords="109,136,215,161"/>
 <area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="460,109,216,144,215,139,459,104"/>
-<area shape="rect" id="Node000007" href="$sensores_8c.html#a239a7e806fff65a4835703bb4905cc5f" title="Lee una muestra de la IMU." alt="" coords="305,188,384,213"/>
+<area shape="rect" id="Node000007" href="$sensores_8c.html#a239a7e806fff65a4835703bb4905cc5f" title="Lee la IMU." alt="" coords="305,188,384,213"/>
 <area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="491,123,461,148,427,171,385,190,383,185,424,166,458,143,488,119"/>
 <area shape="rect" id="Node000003" href="$TX__Project_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Programa principal del TX." alt="" coords="5,112,60,137"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="135,48,52,114,49,110,132,44"/>

@@ -1,9 +1,0 @@
-<map id="firmware/comun/sx1262_driver.h" name="firmware/comun/sx1262_driver.h">
-<area shape="rect" id="Node000001" title="Driver del transceptor LoRa SX1262 (módulo LR30&#45;A del kit DX&#45;LR30&#45;900M22SP) por SPI0." alt="" coords="172,5,351,45"/>
-<area shape="rect" id="Node000002" href="$RX__Project_8c.html" title="Firmware de la estación base (RX) de Cóndor – VANT: recibe las tramas LoRa, verifica su CRC&#45;16 y enví..." alt="" coords="5,93,160,133"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,54,123,96,121,91,209,49"/>
-<area shape="rect" id="Node000003" href="$TX__Project_8c.html" title="Firmware de a bordo (TX) de Cóndor – VANT: adquiere los sensores y transmite la telemetría por LoRa." alt="" coords="185,93,338,133"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="264,59,264,93,259,93,259,59"/>
-<area shape="rect" id="Node000004" href="$sx1262__driver_8c.html" title="Implementación del driver del SX1262: capa de bajo nivel (SPI, BUSY, RESET) y configuración de alto n..." alt="" coords="363,93,541,133"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="317,49,411,91,409,96,315,53"/>
-</map>

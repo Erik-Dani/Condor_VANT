@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['encoder_5fleer_0',['encoder_leer',['../sensores_8c.html#a6d61acfe814234b65ef692f2b551bd89',1,'encoder_leer(void):&#160;sensores.c'],['../sensores_8h.html#a6d61acfe814234b65ef692f2b551bd89',1,'encoder_leer(void):&#160;sensores.c']]],
-  ['escribir_5freg_1',['escribir_reg',['../sensores_8c.html#aa501e2036fa13c53d6996e12cff8c0c0',1,'sensores.c']]]
+  ['imu_5fleer_0',['imu_leer',['../sensores_8c.html#a239a7e806fff65a4835703bb4905cc5f',1,'imu_leer(float acel[3], float giro[3]):&#160;sensores.c'],['../sensores_8h.html#a239a7e806fff65a4835703bb4905cc5f',1,'imu_leer(float acel[3], float giro[3]):&#160;sensores.c']]],
+  ['interrupts_5finit_1',['interrupts_init',['../TX__Project_8c.html#a85c28cfb1818e4d062c6ed50976ddcc7',1,'interrupts_init(void):&#160;TX_Project.c'],['../RX__Project_8c.html#a85c28cfb1818e4d062c6ed50976ddcc7',1,'interrupts_init(void):&#160;RX_Project.c']]]
 ];

@@ -1,10 +1,10 @@
 <map id="sensores_init" name="sensores_init">
-<area shape="rect" id="Node000001" title="Configura los buses I2C, la IMU, el barómetro, el AS5600 y el ADC." alt="" coords="5,56,113,81"/>
-<area shape="rect" id="Node000002" href="$sensores_8c.html#a6a35a73fcf321ade5aef2422fa0b120e" title="Lee las 12 constantes de calibración del BMP280 (registros 0x88 a 0x9F)." alt="" coords="161,5,323,31"/>
+<area shape="rect" id="Node000001" title="Configura los buses I2C, la IMU (filtro de 20 Hz) y el barómetro." alt="" coords="5,56,113,81"/>
+<area shape="rect" id="Node000002" href="$sensores_8c.html#a6a35a73fcf321ade5aef2422fa0b120e" title=" " alt="" coords="161,5,323,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,53,182,32,183,37,107,58"/>
-<area shape="rect" id="Node000003" href="$sensores_8c.html#a7f1c8139a962f6aa520f200c9a9ced6f" title="Lee varios registros seguidos de un dispositivo I2C." alt="" coords="371,31,453,56"/>
+<area shape="rect" id="Node000003" href="$sensores_8c.html#a7f1c8139a962f6aa520f200c9a9ced6f" title=" " alt="" coords="371,31,453,56"/>
 <area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="113,62,357,45,357,50,114,68"/>
-<area shape="rect" id="Node000004" href="$sensores_8c.html#aa501e2036fa13c53d6996e12cff8c0c0" title="Escribe un registro de 8 bits en un dispositivo I2C." alt="" coords="193,107,291,132"/>
+<area shape="rect" id="Node000004" href="$sensores_8c.html#aa501e2036fa13c53d6996e12cff8c0c0" title=" " alt="" coords="193,107,291,132"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="107,79,183,100,182,105,105,84"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="323,27,358,33,357,38,323,33"/>
 </map>

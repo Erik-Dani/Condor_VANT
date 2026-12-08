@@ -34,16 +34,14 @@ project(TX_Project C CXX ASM)
 pico_sdk_init()
 
 # Archivos compartidos con el RX (driver LoRa, formato de la trama y CRC)
-set(COMUN ${CMAKE_CURRENT_LIST_DIR}/../comun)
 
 add_executable(TX_Project
         TX_Project.c
         sensores.c
-        ${COMUN}/sx1262_driver.c
-        ${COMUN}/crc16.c)
+        sx1262_driver.c)
 
 pico_set_program_name(TX_Project "TX_Project")
-pico_set_program_version(TX_Project "3.0")
+pico_set_program_version(TX_Project "4.0")
 
 # Salida por USB (monitor serial)
 pico_enable_stdio_uart(TX_Project 0)
@@ -53,14 +51,12 @@ target_link_libraries(TX_Project
         pico_stdlib
         hardware_spi
         hardware_i2c
-        hardware_adc
         hardware_gpio
         hardware_pwm
         hardware_irq
         hardware_sync)
 
 target_include_directories(TX_Project PRIVATE
-        ${CMAKE_CURRENT_LIST_DIR}
-        ${COMUN})
+        ${CMAKE_CURRENT_LIST_DIR})
 
 pico_add_extra_outputs(TX_Project)

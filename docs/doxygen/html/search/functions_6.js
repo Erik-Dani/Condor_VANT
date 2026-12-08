@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['filtro_5fcomplementario_0',['filtro_complementario',['../TX__Project_8c.html#a43e391e623ca3e4983bfa2d114c37d98',1,'TX_Project.c']]]
+  ['leer_5fregs_0',['leer_regs',['../sensores_8c.html#a7f1c8139a962f6aa520f200c9a9ced6f',1,'sensores.c']]]
 ];

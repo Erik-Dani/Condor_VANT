@@ -1,5 +1,5 @@
 <map id="dio1Callback" name="dio1Callback">
-<area shape="rect" id="Node000001" title="ISR de DIO1: el SX1262 recibió una trama (RxDone)." alt="" coords="269,5,376,31"/>
+<area shape="rect" id="Node000001" title="ISR de DIO1: avisa que llegó un paquete (RxDone)." alt="" coords="269,5,376,31"/>
 <area shape="rect" id="Node000002" href="$RX__Project_8c.html#a85c28cfb1818e4d062c6ed50976ddcc7" title="Habilita la IRQ de DIO1." alt="" coords="108,5,221,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="256,21,221,21,221,15,256,15"/>
 <area shape="rect" id="Node000003" href="$RX__Project_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Programa principal del RX." alt="" coords="5,5,60,31"/>
