@@ -1,0 +1,41 @@
+<map id="firmware/TX_Project/TX_Project.c" name="firmware/TX_Project/TX_Project.c">
+<area shape="rect" id="Node000001" title="Firmware de a bordo (TX) de Cóndor – VANT: adquiere los sensores y transmite la telemetría por LoRa." alt="" coords="469,5,622,45"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,93,72,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="469,38,297,61,86,96,85,91,297,55,468,33"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="97,93,165,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="469,43,185,96,179,97,178,92,183,91,468,38"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="161,167,244,192"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="469,42,387,62,345,77,304,96,260,126,224,159,221,155,256,122,301,91,343,72,386,57,468,36"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="1013,167,1083,192"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="622,25,727,29,845,40,953,60,995,74,1024,91,1036,105,1043,121,1050,152,1045,153,1038,122,1031,108,1021,95,992,79,951,65,845,45,727,35,622,30"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="268,167,369,192"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="469,42,379,64,343,78,321,95,314,108,312,123,314,153,309,153,306,123,309,106,317,92,340,74,378,59,468,37"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="342,93,458,119"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="512,48,435,89,432,84,509,43"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="394,167,521,192"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="469,31,432,38,394,50,360,68,333,95,328,105,328,115,341,133,366,148,398,160,396,165,364,153,337,136,323,116,322,104,329,92,357,64,392,45,430,33,468,26"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="632,93,763,119"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="583,43,664,84,661,89,581,48"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="787,93,917,119"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="619,43,794,87,793,92,618,48"/>
+<area shape="rect" id="Node000011" href="$sx1262__driver_8h.html" title="Driver del transceptor LoRa SX1262 (módulo LR30&#45;A del kit DX&#45;LR30&#45;900M22SP) por SPI0." alt="" coords="483,93,608,119"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="548,46,548,79,543,79,543,46"/>
+<area shape="rect" id="Node000014" href="$sensores_8h.html" title="Lectura de los sensores de a bordo: GY&#45;91 (IMU MPU9250/6500 + barómetro BMP280), encoder magnético AS..." alt="" coords="1086,93,1178,119"/>
+<area shape="poly" id="edge17_Node000001_Node000014" title=" " alt="" coords="623,33,824,57,1067,91,1073,92,1072,97,1066,96,823,63,622,38"/>
+<area shape="rect" id="Node000015" href="$paquete_8h.html" title="Formato de la trama de telemetría que viaja por LoRa del TX al RX." alt="" coords="1202,93,1289,119"/>
+<area shape="poly" id="edge19_Node000001_Node000015" title=" " alt="" coords="622,29,871,51,1028,69,1189,91,1188,96,1027,74,870,56,622,35"/>
+<area shape="rect" id="Node000016" href="$crc16_8h.html" title="Cálculo del CRC&#45;16/CCITT para verificar la integridad de las tramas (RF&#45;03, RF&#45;06)." alt="" coords="941,93,1011,119"/>
+<area shape="poly" id="edge21_Node000001_Node000016" title=" " alt="" coords="623,36,761,59,928,91,927,96,760,64,622,41"/>
+<area shape="poly" id="edge12_Node000011_Node000004" title=" " alt="" coords="490,121,258,169,257,164,489,116"/>
+<area shape="poly" id="edge11_Node000011_Node000005" title=" " alt="" coords="608,114,620,116,999,169,999,174,620,121,608,120"/>
+<area shape="poly" id="edge14_Node000011_Node000006" title=" " alt="" coords="510,121,369,165,368,160,508,116"/>
+<area shape="poly" id="edge16_Node000011_Node000008" title=" " alt="" coords="533,121,484,160,481,156,530,117"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="800,167,875,192"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="593,116,787,163,786,168,592,121"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="545,167,663,192"/>
+<area shape="poly" id="edge15_Node000011_Node000013" title=" " alt="" coords="557,117,588,155,584,158,553,121"/>
+<area shape="poly" id="edge18_Node000014_Node000005" title=" " alt="" coords="1120,121,1074,160,1071,155,1117,117"/>
+<area shape="poly" id="edge20_Node000015_Node000005" title=" " alt="" coords="1215,121,1094,164,1092,159,1213,116"/>
+<area shape="poly" id="edge22_Node000016_Node000005" title=" " alt="" coords="990,117,1028,155,1025,159,986,121"/>
+<area shape="poly" id="edge23_Node000016_Node000012" title=" " alt="" coords="955,121,873,163,871,158,953,116"/>
+</map>

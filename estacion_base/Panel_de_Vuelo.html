@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cóndor – VANT · Panel de vuelo</title>
+<style>
+  :root {
+    --panel: #26282b;
+    --panel-dark: #1b1c1e;
+    --edge: #3a3d41;
+    --ink: #e9e4d6;
+    --muted: #9a968c;
+    --amber: #ffb02e;
+    --green: #57e08a;
+    --red: #ff5a4f;
+    --mono: "Consolas", "Cascadia Mono", "Menlo", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: #111214;
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 14px;
+  }
+  .cabina { width: min(1180px, 100%); }
+
+  /* Barra superior */
+  .barra {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: var(--panel-dark); border: 1px solid var(--edge);
+    border-radius: 10px 10px 0 0; padding: 10px 14px;
+  }
+  .titulo { font-weight: 600; letter-spacing: 0.12em; font-size: 14px; margin-right: auto; }
+  .titulo small { color: var(--muted); font-weight: 400; letter-spacing: 0.05em; margin-left: 8px; }
+  button {
+    font: inherit; font-size: 13px; color: var(--ink);
+    background: #34373b; border: 1px solid #4a4e53; border-radius: 6px;
+    padding: 7px 12px; cursor: pointer;
+  }
+  button:hover { background: #3f4247; }
+  button.primario { background: #1f5f3a; border-color: #2f8a55; }
+  button.primario:hover { background: #25704a; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  .estado { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; }
+  .led { width: 11px; height: 11px; border-radius: 50%; background: #555; box-shadow: 0 0 0 2px #0006 inset; }
+  .led.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .led.warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+  .led.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
+
+  /* Panel de instrumentos */
+  .panel {
+    background: var(--panel); border-left: 1px solid var(--edge); border-right: 1px solid var(--edge);
+    padding: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  }
+  .instrumento {
+    position: relative; background: #1e1f21; border-radius: 12px; padding: 14px 14px 8px;
+    border: 1px solid #333639;
+  }
+  .instrumento::before, .instrumento::after {
+    content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%;
+    background: #55585c; box-shadow: inset -1px -1px 0 #0008; top: 8px;
+  }
+  .instrumento::before { left: 8px; }
+  .instrumento::after { right: 8px; }
+  canvas { width: 100%; aspect-ratio: 1 / 1; display: block; }
+  .rotulo {
+    text-align: center; font-size: 11px; letter-spacing: 0.16em; color: var(--muted);
+    margin-top: 4px; text-transform: uppercase;
+  }
+
+  /* Franja de datos */
+  .datos {
+    background: var(--panel-dark); border: 1px solid var(--edge); border-radius: 0 0 10px 10px;
+    padding: 12px 14px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px;
+  }
+  .dato { background: #101112; border: 1px solid #2c2e31; border-radius: 6px; padding: 7px 9px; }
+  .dato .k { font-size: 10px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+  .dato .v { font-family: var(--mono); font-size: 18px; color: var(--green); margin-top: 2px; white-space: nowrap; }
+  .dato .v.amber { color: var(--amber); }
+  .dato .v.rojo { color: var(--red); }
+  .dato .v.off { color: #6b6f73; }
+  .dato.ancho { grid-column: span 2; }
+  .linea {
+    grid-column: 1 / -1; font-family: var(--mono); font-size: 12px; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* Ajustes */
+  details { margin-top: 10px; color: var(--muted); font-size: 13px; width: min(1180px, 100%); }
+  details summary { cursor: pointer; }
+  details .ajustes { display: flex; gap: 18px; flex-wrap: wrap; padding: 10px 2px; align-items: center; }
+  label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+
+  @media (max-width: 860px) {
+    .panel { grid-template-columns: repeat(2, 1fr); }
+    .datos { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="cabina">
+
+  <div class="barra">
+    <div class="titulo">CÓNDOR – VANT<small>Panel de vuelo · telemetría LoRa 915 MHz</small></div>
+    <div class="estado"><span class="led" id="led"></span><span id="estadoTxt">Desconectado</span></div>
+    <button class="primario" id="btnConectar">Conectar RX</button>
+    <button id="btnDesconectar" disabled>Desconectar</button>
+    <button id="btnDemo">Modo demo</button>
+    <button id="btnNivelar" title="Con el avión nivelado y quieto, toma la posición actual como horizonte">Nivelar</button>
+    <button id="btnCSV" title="Descarga los datos recibidos">Descargar CSV</button>
+  </div>
+
+  <div class="panel">
+    <div class="instrumento"><canvas id="cvAlt"></canvas><div class="rotulo">Altímetro</div></div>
+    <div class="instrumento"><canvas id="cvAtt"></canvas><div class="rotulo">Horizonte artificial</div></div>
+    <div class="instrumento"><canvas id="cvVsi"></canvas><div class="rotulo">Velocidad vertical</div></div>
+    <div class="instrumento"><canvas id="cvTurn"></canvas><div class="rotulo">Coordinador de giro</div></div>
+    <div class="instrumento"><canvas id="cvEnc"></canvas><div class="rotulo">Tacómetro motor (A2212 2450KV)</div></div>
+    <div class="instrumento"><canvas id="cvG"></canvas><div class="rotulo">Acelerómetro (g)</div></div>
+  </div>
+
+  <div class="datos">
+    <div class="dato"><div class="k">Roll</div><div class="v" id="dRoll">--</div></div>
+    <div class="dato"><div class="k">Pitch</div><div class="v" id="dPitch">--</div></div>
+    <div class="dato"><div class="k">Presión</div><div class="v" id="dPres">--</div></div>
+    <div class="dato"><div class="k">Temperatura</div><div class="v" id="dTemp">--</div></div>
+    <div class="dato"><div class="k">Motor</div><div class="v" id="dRpm">--</div></div>
+    <div class="dato"><div class="k">Batería (mín)</div><div class="v" id="dBat">--</div></div>
+    <div class="dato ancho"><div class="k">Aceleración ax · ay · az (g)</div><div class="v" id="dAcc">--</div></div>
+    <div class="dato ancho"><div class="k">Giro gx · gy · gz (°/s)</div><div class="v" id="dGyr">--</div></div>
+    <div class="dato"><div class="k">Tasa</div><div class="v" id="dHz">--</div></div>
+    <div class="dato"><div class="k">Última trama</div><div class="v" id="dUlt">--</div></div>
+    <div class="dato"><div class="k">Trama #</div><div class="v" id="dPaq">--</div></div>
+    <div class="dato"><div class="k">Perdidas</div><div class="v" id="dPerd">--</div></div>
+    <div class="dato"><div class="k">Descartadas (CRC)</div><div class="v" id="dDesc">--</div></div>
+    <div class="dato"><div class="k">Pérdida de tramas</div><div class="v" id="dPct">--</div></div>
+    <div class="dato"><div class="k">Altura máxima</div><div class="v" id="dAltMax">--</div></div>
+    <div class="dato"><div class="k">Altura actual</div><div class="v" id="dAlt">--</div></div>
+    <div class="linea" id="linea">Última línea recibida: —</div>
+  </div>
+</div>
+
+<details>
+  <summary>Ajustes de orientación del sensor</summary>
+  <div class="ajustes">
+    <label><input type="checkbox" id="chkSwap"> Intercambiar roll y pitch</label>
+    <label><input type="checkbox" id="chkInvR"> Invertir roll</label>
+    <label><input type="checkbox" id="chkInvP"> Invertir pitch</label>
+    <button id="btnBorrarNivel">Borrar nivelación</button>
+    <span id="txtNivel"></span>
+  </div>
+</details>
+
+<script>
+// =====================================================================
+//  Estado de la telemetría
+// =====================================================================
+const dato = {          // Últimos valores recibidos
+  seq: null, ax: 0, ay: 0, az: 1, gx: 0, gy: 0, gz: 0, v: null,
+  pres: null, temp: null, alt: 0, rpm: 0, bat: NaN,
+  roll: 0, pitch: 0, giro: 0, lateral: 0, vs: 0, g: 1,
+};
+const vista = { roll: 0, pitch: 0, alt: 0, vs: 0, giro: 0, lateral: 0, rpm: 0, g: 1 }; // Valores suavizados para dibujar
+let recibidos = 0, perdidos = 0, descartadas = 0, ultimoMs = 0, gMax = 1, gMin = 1;
+let altMax = -Infinity, batMin = Infinity;
+const tiempos = [];      // Para calcular la tasa de paquetes
+const registro = [];     // Filas para el CSV
+let altPrev = null, tPrev = null;
+
+// Nivelación: rotación que lleva la gravedad medida en reposo al eje Z
+let cal = { R: null, swap: false, invR: false, invP: false };
+try { Object.assign(cal, JSON.parse(localStorage.getItem("panelCal") || "{}")); } catch (e) {}
+const guardarCal = () => { try { localStorage.setItem("panelCal", JSON.stringify(cal)); } catch (e) {} };
+
+// =====================================================================
+//  Lectura de líneas del RX
+// =====================================================================
+// Formato del RX (cada dato se reconoce por su nombre, así funciona con las distintas versiones):
+// [RX #12] a=(0.010, -0.020, 1.000) g | w=(0.3, -0.1, 0.2) deg/s | v=(0.0100, -0.0200, 0.9998) | P=851.8 hPa T=28.80 C h=0.76 m | rpm=12500 | bat=7.85 V | desc=0
+// [RX] Trama descartada: CRC no coincide | desc=1
+function leerTres(linea, clave) {
+  const r = linea.match(new RegExp("(?:^|[\\s|])" + clave + "=\\(([^)]*)\\)"));
+  if (!r) return null;
+  const n = r[1].split(",").map(Number);
+  return n.length === 3 && n.every(isFinite) ? n : null;
+}
+function leerUno(linea, clave) {
+  const r = linea.match(new RegExp("(?:^|[\\s|])" + clave + "=(-?[0-9.]+|nan|inf)"));
+  return r ? Number(r[1]) : NaN;
+}
+
+function procesarLinea(linea) {
+  if (!linea) return;
+  document.getElementById("linea").textContent = "Última línea recibida: " + linea;
+
+  // Contador de tramas descartadas por CRC (llega en las líneas válidas y en las de descarte)
+  const desc = leerUno(linea, "desc");
+  if (isFinite(desc)) descartadas = desc;
+
+  const mSeq = linea.match(/\[RX #(\d+)\]/);
+  const a = leerTres(linea, "a"), w = leerTres(linea, "w");
+  if (!mSeq || !a || !w) return;
+  const seq = Number(mSeq[1]);
+  const [ax, ay, az] = a, [gx, gy, gz] = w;
+  const v = leerTres(linea, "v");                 // Dirección "arriba" filtrada (si el TX la envía)
+  const pres = leerUno(linea, "P"), temp = leerUno(linea, "T"), alt = leerUno(linea, "h");
+  const rpmLeido = leerUno(linea, "rpm"), rpm = isFinite(rpmLeido) ? rpmLeido : 0;
+  const bat = leerUno(linea, "bat");
+  const ahora = performance.now();
+
+  if (dato.seq !== null) {
+    const salto = (seq - dato.seq + 65536) % 65536;
+    if (salto > 1 && salto < 1000) perdidos += salto - 1;
+  }
+  Object.assign(dato, { seq, ax, ay, az, gx, gy, gz, pres, temp, alt, rpm, bat, v });
+  if (isFinite(alt)) altMax = Math.max(altMax, alt);
+  if (isFinite(bat) && bat > 1) batMin = Math.min(batMin, bat);
+  recibidos++;
+  ultimoMs = ahora;
+  tiempos.push(ahora);
+  while (tiempos.length && ahora - tiempos[0] > 5000) tiempos.shift();
+
+  calcularActitud();
+
+  // Velocidad vertical a partir de la altura (filtrada)
+  if (altPrev !== null && isFinite(alt)) {
+    const dt = (ahora - tPrev) / 1000;
+    if (dt > 0.05) dato.vs = 0.7 * dato.vs + 0.3 * ((alt - altPrev) / dt);
+  }
+  altPrev = alt; tPrev = ahora;
+
+  registro.push([new Date().toISOString(), seq, ax, ay, az, gx, gy, gz, pres, temp, alt, rpm, bat, descartadas,
+                 dato.roll.toFixed(2), dato.pitch.toFixed(2)]);
+  if (registro.length > 200000) registro.shift();
+}
+
+// Roll y pitch a partir de la dirección "arriba": la filtrada del TX (v) si llega, si no, el acelerómetro
+function calcularActitud() {
+  let a = dato.v ? dato.v.slice() : [dato.ax, dato.ay, dato.az];
+  let w = [dato.gx, dato.gy, dato.gz];
+  if (cal.R) { a = mulMat(cal.R, a); w = mulMat(cal.R, w); }
+  let roll = Math.atan2(a[1], a[2]) * 180 / Math.PI;
+  let pitch = Math.atan2(-a[0], Math.hypot(a[1], a[2])) * 180 / Math.PI;
+  // Por la forma en que va montada la IMU, roll y pitch salen intercambiados: se cruzan por defecto.
+  // La casilla "Intercambiar roll y pitch" deshace el cruce si se monta de otra forma.
+  if (!cal.swap) [roll, pitch] = [pitch, roll];
+  if (cal.invR) roll = -roll;
+  if (cal.invP) pitch = -pitch;
+  dato.roll = roll;
+  dato.pitch = pitch;
+  dato.giro = w[2];                               // °/s alrededor de la vertical
+  let acc = [dato.ax, dato.ay, dato.az];
+  if (cal.R) acc = mulMat(cal.R, acc);
+  dato.lateral = acc[1] / Math.max(0.2, Math.hypot(acc[0], acc[1], acc[2]));
+  dato.g = Math.hypot(dato.ax, dato.ay, dato.az);
+  gMax = Math.max(gMax, dato.g); gMin = Math.min(gMin, dato.g);
+}
+
+function mulMat(R, v) {
+  return [R[0][0]*v[0] + R[0][1]*v[1] + R[0][2]*v[2],
+          R[1][0]*v[0] + R[1][1]*v[1] + R[1][2]*v[2],
+          R[2][0]*v[0] + R[2][1]*v[1] + R[2][2]*v[2]];
+}
+
+// Rotación mínima que lleva el vector u (gravedad medida) al eje Z (fórmula de Rodrigues)
+function rotacionHaciaZ(u) {
+  const n = Math.hypot(...u); u = u.map(x => x / n);
+  const k = [u[1], -u[0], 0];                    // u × z
+  const s = Math.hypot(...k), c = u[2];
+  if (s < 1e-6) return c > 0 ? [[1,0,0],[0,1,0],[0,0,1]] : [[1,0,0],[0,-1,0],[0,0,-1]];
+  const [kx, ky, kz] = k.map(x => x / s);
+  const K = [[0,-kz,ky],[kz,0,-kx],[-ky,kx,0]];
+  const K2 = K.map((f, i) => f.map((_, j) => K[i][0]*K[0][j] + K[i][1]*K[1][j] + K[i][2]*K[2][j]));
+  return [0,1,2].map(i => [0,1,2].map(j => (i === j ? 1 : 0) + s*K[i][j] + (1 - c)*K2[i][j]));
+}
+
+// =====================================================================
+//  Puerto serial (Web Serial: Chrome o Edge)
+// =====================================================================
+let puerto = null, lector = null, cierreLectura = null, leyendo = false;
+
+async function conectar() {
+  if (!("serial" in navigator)) {
+    alert("Este navegador no permite leer el puerto serial. Abre el archivo en Google Chrome o Microsoft Edge.");
+    return;
+  }
+  try {
+    detenerDemo();
+    puerto = await navigator.serial.requestPort();
+    await puerto.open({ baudRate: 115200 });
+    // El Pico solo envía por USB si el PC activa la señal DTR
+    try { await puerto.setSignals({ dataTerminalReady: true, requestToSend: true }); } catch (e) {}
+    ponerEstado("ok", "Conectado");
+    document.getElementById("btnConectar").disabled = true;
+    document.getElementById("btnDesconectar").disabled = false;
+    leer();
+  } catch (e) {
+    if (e.name !== "NotFoundError") {
+      ponerEstado("err", "Error al abrir: " + (e.name === "InvalidStateError" || e.name === "NetworkError"
+        ? "el puerto está ocupado (¿monitor serial abierto?)" : e.message));
+    }
+    puerto = null;
+  }
+}
+
+async function leer() {
+  leyendo = true;
+  const decodificador = new TextDecoderStream();
+  cierreLectura = puerto.readable.pipeTo(decodificador.writable).catch(() => {});
+  lector = decodificador.readable.getReader();
+  let buf = "";
+  try {
+    while (leyendo) {
+      const { value, done } = await lector.read();
+      if (done) break;
+      buf += value;
+      let i;
+      while ((i = buf.indexOf("\n")) >= 0) {
+        procesarLinea(buf.slice(0, i).trim());
+        buf = buf.slice(i + 1);
+      }
+      if (buf.length > 4000) buf = "";
+    }
+  } catch (e) {
+    ponerEstado("err", "Se perdió la conexión");
+  }
+}
+
+async function desconectar() {
+  leyendo = false;
+  try { if (lector) await lector.cancel(); } catch (e) {}
+  try { if (cierreLectura) await cierreLectura; } catch (e) {}
+  try { if (puerto) await puerto.close(); } catch (e) {}
+  puerto = null; lector = null;
+  document.getElementById("btnConectar").disabled = false;
+  document.getElementById("btnDesconectar").disabled = true;
+  ponerEstado("", "Desconectado");
+}
+
+if ("serial" in navigator) {
+  navigator.serial.addEventListener("disconnect", (ev) => {
+    if (puerto && ev.target === puerto) { desconectar(); ponerEstado("err", "RX desconectado"); }
+  });
+}
+
+function ponerEstado(tipo, texto) {
+  document.getElementById("led").className = "led " + tipo;
+  document.getElementById("estadoTxt").textContent = texto;
+}
+
+// =====================================================================
+//  Modo demo: genera líneas con el mismo formato del RX para probar el panel
+// =====================================================================
+let demoTimer = null, demoSeq = 0, demoT0 = 0;
+function iniciarDemo() {
+  if (puerto) return;
+  demoT0 = performance.now();
+  ponerEstado("warn", "Modo demo");
+  document.getElementById("btnDemo").textContent = "Detener demo";
+  demoTimer = setInterval(() => {
+    const t = (performance.now() - demoT0) / 1000;
+    const roll = 28 * Math.sin(t / 3.5), pitch = 9 * Math.sin(t / 5.3 + 1);
+    const r = roll * Math.PI / 180, p = pitch * Math.PI / 180;
+    // Simula el montaje de la IMU (roll y pitch cruzados), igual que el sensor real
+    const ax = -Math.sin(r) * Math.cos(p), ay = Math.sin(p), az = Math.cos(r) * Math.cos(p);
+    const alt = 35 + 30 * Math.sin(t / 12);
+    const pres = 851.8 * Math.pow(1 - alt / 44330, 5.255);
+    const gz = 14 * Math.sin(t / 3.5);
+    const f = (x, d) => x.toFixed(d);
+    const rpm = 14000 + 11000 * Math.sin(t / 6);
+    procesarLinea(`[RX #${demoSeq++}] a=(${f(ax,2)}, ${f(ay,2)}, ${f(az,2)}) g | w=(${f(3*Math.cos(t),1)}, ${f(2*Math.sin(t/2),1)}, ${f(gz,1)}) deg/s | ` +
+                  `v=(${f(ax,3)}, ${f(ay,3)}, ${f(az,3)}) | ` +
+                  `P=${f(pres,2)} hPa T=${f(24.5 + Math.sin(t/30),1)} C h=${f(alt,2)} m | rpm=${f(rpm,0)} | bat=${f(8.2 - t / 400, 2)} V | desc=0`);
+  }, 100);
+}
+function detenerDemo() {
+  if (demoTimer) clearInterval(demoTimer);
+  demoTimer = null;
+  document.getElementById("btnDemo").textContent = "Modo demo";
+  if (!puerto) ponerEstado("", "Desconectado");
+}
+
+// =====================================================================
+//  Botones
+// =====================================================================
+document.getElementById("btnConectar").onclick = conectar;
+document.getElementById("btnDesconectar").onclick = desconectar;
+document.getElementById("btnDemo").onclick = () => demoTimer ? detenerDemo() : iniciarDemo();
+document.getElementById("btnNivelar").onclick = () => {
+  if (!recibidos) { alert("Primero conecta el RX y espera a que lleguen datos."); return; }
+  cal.R = rotacionHaciaZ(dato.v ? dato.v : [dato.ax, dato.ay, dato.az]);
+  guardarCal(); calcularActitud(); mostrarNivel();
+};
+document.getElementById("btnBorrarNivel").onclick = () => { cal.R = null; guardarCal(); calcularActitud(); mostrarNivel(); };
+for (const [id, clave] of [["chkSwap", "swap"], ["chkInvR", "invR"], ["chkInvP", "invP"]]) {
+  const c = document.getElementById(id);
+  c.checked = !!cal[clave];
+  c.onchange = () => { cal[clave] = c.checked; guardarCal(); calcularActitud(); };
+}
+function mostrarNivel() {
+  document.getElementById("txtNivel").textContent = cal.R ? "Nivelación guardada" : "Sin nivelación (se asume el GY-91 plano, chip hacia arriba)";
+}
+mostrarNivel();
+document.getElementById("btnCSV").onclick = () => {
+  if (!registro.length) { alert("Todavía no hay datos para descargar."); return; }
+  const cab = "hora,trama,ax_g,ay_g,az_g,gx_dps,gy_dps,gz_dps,presion_hpa,temp_c,altura_m,rpm,bateria_v,descartadas,roll_deg,pitch_deg";
+  const csv = cab + "\n" + registro.map(f => f.join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = "telemetria_" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-") + ".csv";
+  a.click();
+};
+document.getElementById("cvG").onclick = () => { gMax = gMin = dato.g; }; // Clic en el acelerómetro: reinicia máx/mín
+
+// =====================================================================
+//  Dibujo de los instrumentos (todo en un espacio de 300 x 300)
+// =====================================================================
+const BLANCO = "#f1ece0", GRIS = "#8f8b82", AMBAR = "#ffb02e";
+const rad = (d) => d * Math.PI / 180;
+
+function preparar(cv) {
+  const lado = Math.round(cv.getBoundingClientRect().width * (window.devicePixelRatio || 1));
+  if (cv.width !== lado) { cv.width = lado; cv.height = lado; }
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(lado / 300, 0, 0, lado / 300, 0, 0);
+  ctx.clearRect(0, 0, 300, 300);
+  return ctx;
+}
+
+function caratula(ctx) {
+  ctx.beginPath(); ctx.arc(150, 150, 146, 0, 2 * Math.PI); ctx.fillStyle = "#3b3e42"; ctx.fill();
+  ctx.beginPath(); ctx.arc(150, 150, 138, 0, 2 * Math.PI); ctx.fillStyle = "#0d0d0e"; ctx.fill();
+}
+
+function aro(ctx) {
+  ctx.beginPath(); ctx.arc(150, 150, 138, 0, 2 * Math.PI);
+  ctx.lineWidth = 3; ctx.strokeStyle = "#55585c"; ctx.stroke();
+}
+
+// Marca en la carátula: 'a' en grados medidos desde las 12 en sentido horario
+function marca(ctx, a, r1, r2, ancho, color) {
+  const c = rad(a - 90);
+  ctx.beginPath();
+  ctx.moveTo(150 + r1 * Math.cos(c), 150 + r1 * Math.sin(c));
+  ctx.lineTo(150 + r2 * Math.cos(c), 150 + r2 * Math.sin(c));
+  ctx.lineWidth = ancho; ctx.strokeStyle = color || BLANCO; ctx.lineCap = "butt"; ctx.stroke();
+}
+
+function texto(ctx, t, x, y, tam, color, peso) {
+  ctx.fillStyle = color || BLANCO;
+  ctx.font = `${peso || 600} ${tam}px "Segoe UI", system-ui, sans-serif`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(t, x, y);
+}
+
+function numeroEnCarátula(ctx, t, a, r, tam) {
+  const c = rad(a - 90);
+  texto(ctx, t, 150 + r * Math.cos(c), 150 + r * Math.sin(c), tam);
+}
+
+function aguja(ctx, a, largo, ancho, color, cola) {
+  ctx.save(); ctx.translate(150, 150); ctx.rotate(rad(a));
+  ctx.beginPath();
+  ctx.moveTo(-ancho / 2, cola || 18); ctx.lineTo(-ancho / 2, -largo + 12);
+  ctx.lineTo(0, -largo); ctx.lineTo(ancho / 2, -largo + 12); ctx.lineTo(ancho / 2, cola || 18);
+  ctx.closePath(); ctx.fillStyle = color || BLANCO; ctx.fill();
+  ctx.restore();
+}
+
+function eje(ctx) {
+  ctx.beginPath(); ctx.arc(150, 150, 9, 0, 2 * Math.PI); ctx.fillStyle = "#2b2d30"; ctx.fill();
+  ctx.beginPath(); ctx.arc(150, 150, 4, 0, 2 * Math.PI); ctx.fillStyle = GRIS; ctx.fill();
+}
+
+function ventanilla(ctx, t, x, y, w, color) {
+  ctx.fillStyle = "#000"; ctx.fillRect(x - w / 2, y - 13, w, 26);
+  ctx.strokeStyle = "#4a4d51"; ctx.lineWidth = 1.5; ctx.strokeRect(x - w / 2, y - 13, w, 26);
+  ctx.font = `600 15px ${getComputedStyle(document.body).getPropertyValue("--mono")}`;
+  ctx.fillStyle = color || "#57e08a"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(t, x, y + 1);
+}
+
+function sinDatos(ctx) {
+  if (performance.now() - ultimoMs < 2500 && recibidos) return;
+  ctx.save();
+  ctx.fillStyle = "rgba(0,0,0,0.55)";
+  ctx.beginPath(); ctx.arc(150, 150, 137, 0, 2 * Math.PI); ctx.fill();
+  ctx.fillStyle = "#ff5a4f"; ctx.fillRect(85, 136, 130, 28);
+  texto(ctx, "SIN DATOS", 150, 151, 15, "#111", 700);
+  ctx.restore();
+}
+
+// ---------- Horizonte artificial ----------
+function dibujarHorizonte() {
+  const ctx = preparar(document.getElementById("cvAtt"));
+  caratula(ctx);
+  const roll = vista.roll, pitch = Math.max(-80, Math.min(80, vista.pitch));
+  const pxPorGrado = 3.2;
+
+  ctx.save();
+  ctx.beginPath(); ctx.arc(150, 150, 137, 0, 2 * Math.PI); ctx.clip();
+  ctx.translate(150, 150); ctx.rotate(rad(-roll)); ctx.translate(0, pitch * pxPorGrado);
+  ctx.fillStyle = "#2f6db5"; ctx.fillRect(-400, -800, 800, 800);   // Cielo
+  ctx.fillStyle = "#7b4a22"; ctx.fillRect(-400, 0, 800, 800);      // Tierra
+  ctx.beginPath(); ctx.moveTo(-400, 0); ctx.lineTo(400, 0);
+  ctx.lineWidth = 2.5; ctx.strokeStyle = BLANCO; ctx.stroke();
+  // Escala de cabeceo
+  for (let d = -40; d <= 40; d += 5) {
+    if (d === 0) continue;
+    const y = -d * pxPorGrado, largo = d % 10 === 0 ? 34 : 16;
+    ctx.beginPath(); ctx.moveTo(-largo, y); ctx.lineTo(largo, y);
+    ctx.lineWidth = 2; ctx.strokeStyle = BLANCO; ctx.stroke();
+    if (d % 10 === 0) { texto(ctx, Math.abs(d), -largo - 14, y, 12); texto(ctx, Math.abs(d), largo + 14, y, 12); }
+  }
+  ctx.restore();
+
+  // Escala de alabeo fija (arriba)
+  for (const a of [-60, -45, -30, -20, -10, 10, 20, 30, 45, 60]) {
+    marca(ctx, a, 122, Math.abs(a) % 30 === 0 ? 106 : 113, 2.5);
+  }
+  ctx.beginPath(); ctx.moveTo(150, 30); ctx.lineTo(142, 16); ctx.lineTo(158, 16); ctx.closePath();
+  ctx.fillStyle = BLANCO; ctx.fill();
+  // Indicador de alabeo que gira con el avión
+  ctx.save(); ctx.translate(150, 150); ctx.rotate(rad(-roll));
+  ctx.beginPath(); ctx.moveTo(0, -104); ctx.lineTo(-9, -90); ctx.lineTo(9, -90); ctx.closePath();
+  ctx.fillStyle = AMBAR; ctx.fill();
+  ctx.restore();
+
+  // Símbolo del avión (fijo)
+  ctx.lineWidth = 6; ctx.strokeStyle = AMBAR; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(78, 150); ctx.lineTo(120, 150); ctx.lineTo(132, 162); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(222, 150); ctx.lineTo(180, 150); ctx.lineTo(168, 162); ctx.stroke();
+  ctx.beginPath(); ctx.arc(150, 150, 5, 0, 2 * Math.PI); ctx.fillStyle = AMBAR; ctx.fill();
+  aro(ctx);
+  sinDatos(ctx);
+}
+
+// ---------- Altímetro (una vuelta = 100 m) ----------
+function dibujarAltimetro() {
+  const ctx = preparar(document.getElementById("cvAlt"));
+  caratula(ctx);
+  for (let i = 0; i < 50; i++) marca(ctx, i * 7.2, 132, i % 5 === 0 ? 112 : 122, i % 5 === 0 ? 3 : 1.5);
+  for (let i = 0; i < 10; i++) numeroEnCarátula(ctx, i, i * 36, 96, 22);
+  texto(ctx, "ALT", 150, 92, 12, GRIS);
+  texto(ctx, "× 10 m", 150, 108, 11, GRIS, 400);
+  aguja(ctx, (vista.alt / 1000) * 360, 70, 11, BLANCO);  // Aguja corta: 1000 m por vuelta
+  aguja(ctx, (vista.alt / 100) * 360, 118, 6, BLANCO);   // Aguja larga: 100 m por vuelta
+  ventanilla(ctx, (vista.alt >= 0 ? "+" : "") + vista.alt.toFixed(1) + " m", 150, 184, 90);
+  ventanilla(ctx, dato.pres !== null ? dato.pres.toFixed(1) + " hPa" : "--- hPa", 150, 212, 90, "#ffb02e");
+  eje(ctx); aro(ctx); sinDatos(ctx);
+}
+
+// ---------- Velocidad vertical (-10 a +10 m/s) ----------
+function dibujarVsi() {
+  const ctx = preparar(document.getElementById("cvVsi"));
+  caratula(ctx);
+  const ang = (v) => -90 + Math.max(-10, Math.min(10, v)) * 16.5; // 0 m/s a las 9
+  for (let v = -10; v <= 10; v += 1) marca(ctx, ang(v), 132, v % 5 === 0 ? 110 : 122, v % 5 === 0 ? 3 : 1.5);
+  for (const v of [-10, -5, 0, 5, 10]) numeroEnCarátula(ctx, Math.abs(v), ang(v), 94, 20);
+  texto(ctx, "SUBE ▲", 196, 116, 11, GRIS); texto(ctx, "BAJA ▼", 196, 184, 11, GRIS);
+  texto(ctx, "m/s", 196, 150, 12, GRIS, 400);
+  aguja(ctx, ang(vista.vs), 118, 7, BLANCO);
+  ventanilla(ctx, (vista.vs >= 0 ? "+" : "") + vista.vs.toFixed(1), 150, 214, 70);
+  eje(ctx); aro(ctx); sinDatos(ctx);
+}
+
+// ---------- Coordinador de giro (giro de 3 °/s = marca estándar) ----------
+function dibujarGiro() {
+  const ctx = preparar(document.getElementById("cvTurn"));
+  caratula(ctx);
+  const inclin = Math.max(-40, Math.min(40, vista.giro / 3 * 20)); // 3 °/s -> 20°
+  for (const a of [-20, 0, 20]) { marca(ctx, 270 + a, 132, 112, 4); marca(ctx, 90 + a, 132, 112, 4); }
+  texto(ctx, "I", 70, 196, 18, BLANCO); texto(ctx, "D", 230, 196, 18, BLANCO);
+  texto(ctx, "2 MIN", 150, 70, 12, GRIS);
+  texto(ctx, vista.giro.toFixed(1) + " °/s", 150, 92, 14, "#57e08a");
+  // Avioncito que se inclina con la tasa de giro
+  ctx.save(); ctx.translate(150, 150); ctx.rotate(rad(inclin));
+  ctx.fillStyle = BLANCO;
+  ctx.fillRect(-92, -4, 184, 8);
+  ctx.beginPath(); ctx.arc(0, 0, 13, 0, 2 * Math.PI); ctx.fill();
+  ctx.fillRect(-3, -28, 6, 22);
+  ctx.restore();
+  // Tubo con la bola (aceleración lateral)
+  ctx.save();
+  ctx.beginPath(); ctx.ellipse(150, 222, 64, 15, 0, 0, 2 * Math.PI);
+  ctx.fillStyle = "#1c1d1f"; ctx.fill(); ctx.strokeStyle = "#5c5f63"; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.strokeStyle = BLANCO; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(137, 207); ctx.lineTo(137, 237); ctx.moveTo(163, 207); ctx.lineTo(163, 237); ctx.stroke();
+  const bx = 150 + Math.max(-50, Math.min(50, -vista.lateral * 160));
+  ctx.beginPath(); ctx.arc(bx, 222, 11, 0, 2 * Math.PI); ctx.fillStyle = "#0b0b0b"; ctx.fill();
+  ctx.strokeStyle = "#777"; ctx.lineWidth = 1; ctx.stroke();
+  ctx.restore();
+  aro(ctx); sinDatos(ctx);
+}
+
+// ---------- Tacómetro: RPM del motor, escala 0 a 300 (× 100 RPM = 0 a 30.000 RPM) ----------
+function dibujarEncoder() {
+  const ctx = preparar(document.getElementById("cvEnc"));
+  caratula(ctx);
+  const valor = vista.rpm / 100;                                  // 0 a 300 en la carátula
+  const ang = (x) => -135 + Math.max(0, Math.min(310, x)) * 0.9;  // 0..300 en 270°
+  // Zona verde (0 a 250: uso normal con hélice) y roja (280 a 300: máximo del motor)
+  ctx.beginPath(); ctx.arc(150, 150, 134, rad(ang(0) - 90), rad(ang(250) - 90));
+  ctx.lineWidth = 6; ctx.strokeStyle = "#2f9a59"; ctx.stroke();
+  ctx.beginPath(); ctx.arc(150, 150, 134, rad(ang(280) - 90), rad(ang(300) - 90));
+  ctx.strokeStyle = "#c8382f"; ctx.stroke();
+  for (let x = 0; x <= 300; x += 10) marca(ctx, ang(x), 130, x % 50 === 0 ? 110 : 122, x % 50 === 0 ? 3 : 1.5);
+  for (let x = 0; x <= 300; x += 50) numeroEnCarátula(ctx, x, ang(x), 92, 17);
+  texto(ctx, "RPM", 150, 102, 14, GRIS);
+  texto(ctx, "× 100", 150, 120, 11, GRIS, 400);
+  aguja(ctx, ang(valor), 118, 7, AMBAR);
+  ventanilla(ctx, Math.round(vista.rpm) + " rpm", 150, 196, 112);
+  eje(ctx); aro(ctx); sinDatos(ctx);
+}
+
+// ---------- Acelerómetro: magnitud total en g (-1 a 4 g) ----------
+function dibujarG() {
+  const ctx = preparar(document.getElementById("cvG"));
+  caratula(ctx);
+  const ang = (g) => -135 + (Math.max(-1, Math.min(4, g)) + 1) * 54; // -1 g .. +4 g en 270°
+  for (let g = -1; g <= 4; g += 0.5) marca(ctx, ang(g), 132, g % 1 === 0 ? 110 : 122, g % 1 === 0 ? 3 : 1.5);
+  for (let g = -1; g <= 4; g++) numeroEnCarátula(ctx, g, ang(g), 94, 20);
+  // Zona verde de vuelo normal (0,5 a 1,5 g)
+  ctx.beginPath(); ctx.arc(150, 150, 134, rad(ang(0.5) - 90), rad(ang(1.5) - 90));
+  ctx.lineWidth = 6; ctx.strokeStyle = "#2f9a59"; ctx.stroke();
+  texto(ctx, "G", 150, 104, 16, GRIS);
+  aguja(ctx, ang(gMax), 128, 3, "#ff5a4f", -100);
+  aguja(ctx, ang(vista.g), 118, 7, BLANCO);
+  ventanilla(ctx, vista.g.toFixed(2) + " g", 150, 200, 86);
+  texto(ctx, `máx ${gMax.toFixed(2)} · mín ${gMin.toFixed(2)}`, 150, 232, 11, GRIS, 400);
+  eje(ctx); aro(ctx); sinDatos(ctx);
+}
+
+// =====================================================================
+//  Lazo de animación: suaviza los valores y redibuja
+// =====================================================================
+function suavizar(actual, objetivo, k) { return actual + (objetivo - actual) * k; }
+function suavizarAngulo(actual, objetivo, k) {
+  const d = ((objetivo - actual + 540) % 360) - 180;
+  return (actual + d * k + 360) % 360;
+}
+const fmt = (x, d) => (isFinite(x) ? x.toFixed(d) : "--");
+
+function cuadro() {
+  const k = 0.18;
+  vista.roll = suavizar(vista.roll, dato.roll, k);
+  vista.pitch = suavizar(vista.pitch, dato.pitch, k);
+  vista.alt = suavizar(vista.alt, isFinite(dato.alt) ? dato.alt : 0, k);
+  vista.vs = suavizar(vista.vs, dato.vs, k);
+  vista.giro = suavizar(vista.giro, dato.giro, k);
+  vista.lateral = suavizar(vista.lateral, dato.lateral, k);
+  vista.g = suavizar(vista.g, dato.g, k);
+  vista.rpm = suavizar(vista.rpm, isFinite(dato.rpm) ? dato.rpm : 0, k);
+
+  dibujarAltimetro(); dibujarHorizonte(); dibujarVsi();
+  dibujarGiro(); dibujarEncoder(); dibujarG();
+
+  // Franja de datos
+  const hay = recibidos > 0;
+  document.getElementById("dRoll").textContent = hay ? fmt(dato.roll, 1) + "°" : "--";
+  document.getElementById("dPitch").textContent = hay ? fmt(dato.pitch, 1) + "°" : "--";
+  document.getElementById("dPres").textContent = hay ? fmt(dato.pres, 2) + " hPa" : "--";
+  document.getElementById("dTemp").textContent = hay ? fmt(dato.temp, 1) + " °C" : "--";
+  document.getElementById("dRpm").textContent = hay ? Math.round(dato.rpm) + " rpm" : "--";
+  document.getElementById("dPaq").textContent = hay ? `#${dato.seq}` : "--";
+  document.getElementById("dPerd").textContent = hay ? String(perdidos) : "--";
+  document.getElementById("dDesc").textContent = hay || descartadas ? String(descartadas) : "--";
+  const pct = recibidos ? 100 * perdidos / (recibidos + perdidos) : 0;
+  const dPct = document.getElementById("dPct");
+  dPct.textContent = hay ? pct.toFixed(1) + " %" : "--";
+  dPct.className = "v" + (hay && pct >= 2 ? " amber" : "");          // RNF-04: pérdida < 2 %
+  const dAltMax = document.getElementById("dAltMax");
+  dAltMax.textContent = hay && isFinite(altMax) ? altMax.toFixed(1) + " m" : "--";
+  dAltMax.className = "v" + (hay && altMax > 122 ? " amber" : "");   // RN-03: máximo 122 m
+  document.getElementById("dAlt").textContent = hay ? fmt(dato.alt, 2) + " m" : "--";
+  const dBat = document.getElementById("dBat");
+  if (hay && isFinite(dato.bat)) {
+    dBat.textContent = `${dato.bat.toFixed(2)} V (${batMin.toFixed(2)})`;
+    dBat.className = "v" + (dato.bat < 7.0 ? " rojo" : dato.bat < 7.4 ? " amber" : "");  // RNF-09: final ≥ 7,0 V
+  } else { dBat.textContent = "--"; dBat.className = "v"; }
+  document.getElementById("dAcc").textContent = hay ? `${fmt(dato.ax, 2)} · ${fmt(dato.ay, 2)} · ${fmt(dato.az, 2)}` : "--";
+  document.getElementById("dGyr").textContent = hay ? `${fmt(dato.gx, 1)} · ${fmt(dato.gy, 1)} · ${fmt(dato.gz, 1)}` : "--";
+  const hz = tiempos.length > 1 ? (tiempos.length - 1) / ((tiempos[tiempos.length - 1] - tiempos[0]) / 1000) : 0;
+  document.getElementById("dHz").textContent = hay ? hz.toFixed(1) + " Hz" : "--";
+  const hace = (performance.now() - ultimoMs) / 1000;
+  const dUlt = document.getElementById("dUlt");
+  dUlt.textContent = hay ? hace.toFixed(1) + " s" : "--";
+  dUlt.className = "v" + (hay && hace > 2 ? " amber" : "");
+  if (puerto && hay && hace > 3) ponerEstado("warn", "Conectado · sin paquetes");
+  else if (puerto && hay) ponerEstado("ok", "Conectado · recibiendo");
+
+  requestAnimationFrame(cuadro);
+}
+requestAnimationFrame(cuadro);
+</script>
+</body>
+</html>

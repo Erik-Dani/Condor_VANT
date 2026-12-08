@@ -1,0 +1,7 @@
+<map id="firmware/TX_Project/sensores.h" name="firmware/TX_Project/sensores.h">
+<area shape="rect" id="Node000001" title="Lectura de los sensores de a bordo: GY&#45;91 (IMU MPU9250/6500 + barómetro BMP280), encoder magnético AS..." alt="" coords="93,5,247,45"/>
+<area shape="rect" id="Node000002" href="$TX__Project_8c.html" title="Firmware de a bordo (TX) de Cóndor – VANT: adquiere los sensores y transmite la telemetría por LoRa." alt="" coords="5,93,159,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,57,103,95,100,91,139,53"/>
+<area shape="rect" id="Node000003" href="$sensores_8c.html" title="Implementación de la lectura del GY&#45;91, el AS5600 y la batería." alt="" coords="183,93,336,133"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="202,53,241,91,238,95,198,57"/>
+</map>

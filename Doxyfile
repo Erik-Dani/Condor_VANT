@@ -1,0 +1,26 @@
+# Doxyfile de Cóndor – VANT. Generar con:  doxygen Doxyfile   (salida en docs/doxygen/html/index.html)
+PROJECT_NAME           = "Cóndor – VANT"
+PROJECT_BRIEF          = "Telemetría LoRa de una avioneta RC con Raspberry Pi Pico"
+PROJECT_NUMBER         = 3.0
+OUTPUT_DIRECTORY       = docs/doxygen
+OUTPUT_LANGUAGE        = Spanish
+INPUT                  = firmware/README.md firmware/TX_Project firmware/RX_Project firmware/comun
+FILE_PATTERNS          = *.c *.h *.md
+RECURSIVE              = NO
+EXCLUDE_PATTERNS       = */build/*
+USE_MDFILE_AS_MAINPAGE = firmware/README.md
+OPTIMIZE_OUTPUT_FOR_C  = YES
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_LOGFILE           = docs/doxygen/advertencias.txt

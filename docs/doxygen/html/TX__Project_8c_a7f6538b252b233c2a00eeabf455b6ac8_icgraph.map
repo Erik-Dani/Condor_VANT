@@ -1,0 +1,7 @@
+<map id="gpio_callback" name="gpio_callback">
+<area shape="rect" id="Node000001" title="ISR de GPIO (el SDK usa una sola función para todos los pines)." alt="" coords="269,5,380,31"/>
+<area shape="rect" id="Node000002" href="$TX__Project_8c.html#a85c28cfb1818e4d062c6ed50976ddcc7" title="Habilita las IRQ de GPIO: DIO1 del LoRa y el botón de inyección de errores." alt="" coords="108,5,221,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="256,21,222,21,222,15,256,15"/>
+<area shape="rect" id="Node000003" href="$TX__Project_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Programa principal del TX." alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>

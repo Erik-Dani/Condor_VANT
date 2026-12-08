@@ -1,0 +1,7 @@
+<map id="firmware/comun/paquete.h" name="firmware/comun/paquete.h">
+<area shape="rect" id="Node000001" title="Formato de la trama de telemetría que viaja por LoRa del TX al RX." alt="" coords="73,5,271,31"/>
+<area shape="rect" id="Node000002" href="$RX__Project_8c.html" title="Firmware de la estación base (RX) de Cóndor – VANT: recibe las tramas LoRa, verifica su CRC&#45;16 y enví..." alt="" coords="5,79,160,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,42,106,81,102,77,147,38"/>
+<area shape="rect" id="Node000003" href="$TX__Project_8c.html" title="Firmware de a bordo (TX) de Cóndor – VANT: adquiere los sensores y transmite la telemetría por LoRa." alt="" coords="185,79,338,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="197,38,242,77,238,81,194,42"/>
+</map>
