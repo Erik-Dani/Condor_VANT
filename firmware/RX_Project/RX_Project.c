@@ -111,7 +111,7 @@ int main(void) {
 
                 sx1262_get_rx_buffer_status(&largo, &inicio);   // Tamaño y posición en la RAM del SX1262
                 sx1262_read_buffer(inicio, buffer, largo);      // Copia la trama al Pico
-                sx1262_clear_irq_status(SX126X_IRQ_RX_DONE);    // Limpia la IRQ interna
+                sx1262_clear_irq_status(SX126X_IRQ_ALL);        // Limpia las IRQ internas (DIO1 baja)
 
                 paquete_t p;
                 bool valida = false;
@@ -133,6 +133,12 @@ int main(void) {
                 restore_interrupts(status);
 
                 gpio_set_irq_enabled(PIN_DIO1, GPIO_IRQ_EDGE_RISE, true);   // Reactiva DIO1
+
+                // Si llegó otra trama mientras la IRQ estaba apagada, su flanco se perdió y DIO1
+                // quedó en alto: sin esta revisión el RX se quedaría esperando para siempre.
+                if (gpio_get(PIN_DIO1)) {
+                    gFlags.B.dio1RxDone = true;
+                }
             }
         }
 
