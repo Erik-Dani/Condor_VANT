@@ -1,0 +1,5 @@
+<map id="interrupts_init" name="interrupts_init">
+<area shape="rect" id="Node000001" title="Habilita la IRQ de DIO1." alt="" coords="5,5,119,31"/>
+<area shape="rect" id="Node000002" href="$RX__Project_8c.html#a4fb0d69b6880c7571dfe1a80cb5dcfa6" title="ISR de DIO1: el SX1262 recibió una trama (RxDone)." alt="" coords="167,5,273,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,15,153,15,153,21,119,21"/>
+</map>

@@ -1,0 +1,700 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Cóndor – VANT: Referencia del archivo firmware/comun/sx1262_driver.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Cóndor – VANT<span id="projectnumber">&#160;3.0</span>
+   </div>
+   <div id="projectbrief">Telemetría LoRa de una avioneta RC con Raspberry Pi Pico</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_d9edf6c004b4a7ff14fe9ae7a92214ee.html">firmware</a></li><li class="navelem"><a class="el" href="dir_e9364b5b707cc23a0262a43eb2d002a5.html">comun</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Funciones</a>  </div>
+  <div class="headertitle"><div class="title">Referencia del archivo sx1262_driver.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación del driver del SX1262: capa de bajo nivel (SPI, BUSY, RESET) y configuración de alto nivel para transmisión y recepción LoRa.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="sx1262__driver_8h_source.html">sx1262_driver.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependencias incluidas en sx1262_driver.c:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c__incl.svg" width="100%" height="448"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div>
+<p><a href="sx1262__driver_8c_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a12d7c77498812cfb92e85b9d64f0d7e6" id="r_a12d7c77498812cfb92e85b9d64f0d7e6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sx1262__driver_8c.html#a12d7c77498812cfb92e85b9d64f0d7e6">sx1262_is_busy</a> (void)</td></tr>
+<tr class="separator:a12d7c77498812cfb92e85b9d64f0d7e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3475577f2a38b96368ee24e45f44152" id="r_ab3475577f2a38b96368ee24e45f44152"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152">sx1262_select</a> (bool select)</td></tr>
+<tr class="separator:ab3475577f2a38b96368ee24e45f44152"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af0ba5ed7200555992def6a45abda7dab" id="r_af0ba5ed7200555992def6a45abda7dab"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sx1262__driver_8c.html#af0ba5ed7200555992def6a45abda7dab">sx1262_wait_busy</a> (void)</td></tr>
+<tr class="separator:af0ba5ed7200555992def6a45abda7dab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a0f13bb81ab2fd2a6f3d8eb655d5bd2" id="r_a3a0f13bb81ab2fd2a6f3d8eb655d5bd2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sx1262__driver_8c.html#a3a0f13bb81ab2fd2a6f3d8eb655d5bd2">sx1262_hal_init</a> (void)</td></tr>
+<tr class="separator:a3a0f13bb81ab2fd2a6f3d8eb655d5bd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac302aea5f9b0bb934f64bf73b92e65d7" id="r_ac302aea5f9b0bb934f64bf73b92e65d7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sx1262__driver_8c.html#ac302aea5f9b0bb934f64bf73b92e65d7">sx1262_reset</a> (void)</td></tr>
+<tr class="separator:ac302aea5f9b0bb934f64bf73b92e65d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af035be9408483c6ee19020fcc069d0f9" id="r_af035be9408483c6ee19020fcc069d0f9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a> (uint8_t opcode, const uint8_t *buffer, size_t size)</td></tr>
+<tr class="separator:af035be9408483c6ee19020fcc069d0f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac5952b45f04f51fe0da6cca83262ef02" id="r_ac5952b45f04f51fe0da6cca83262ef02"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sx1262__driver_8c.html#ac5952b45f04f51fe0da6cca83262ef02">sx1262_write_buffer</a> (uint8_t offset, const uint8_t *data, size_t length)</td></tr>
+<tr class="separator:ac5952b45f04f51fe0da6cca83262ef02"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac53d49ffc05b05c572136aaecd632d16" id="r_ac53d49ffc05b05c572136aaecd632d16"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sx1262__driver_8c.html#ac53d49ffc05b05c572136aaecd632d16">sx1262_read_buffer</a> (uint8_t offset, uint8_t *buffer, size_t size)</td></tr>
+<tr class="separator:ac53d49ffc05b05c572136aaecd632d16"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2dcaf8eac8fffaf3663ec31b21048a36" id="r_a2dcaf8eac8fffaf3663ec31b21048a36"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sx1262__driver_8c.html#a2dcaf8eac8fffaf3663ec31b21048a36">sx1262_get_rx_buffer_status</a> (uint8_t *payload_len, uint8_t *start_ptr)</td></tr>
+<tr class="separator:a2dcaf8eac8fffaf3663ec31b21048a36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa4f0fd41465788ecef6c7597bfc63812" id="r_aa4f0fd41465788ecef6c7597bfc63812"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sx1262__driver_8c.html#aa4f0fd41465788ecef6c7597bfc63812">sx1262_get_irq_status</a> (void)</td></tr>
+<tr class="separator:aa4f0fd41465788ecef6c7597bfc63812"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f838cff771099c299412d02c6e53163" id="r_a5f838cff771099c299412d02c6e53163"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sx1262__driver_8c.html#a5f838cff771099c299412d02c6e53163">sx1262_clear_irq_status</a> (uint16_t irq_mask)</td></tr>
+<tr class="separator:a5f838cff771099c299412d02c6e53163"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa65b4fa6e64b767b95bd5dbe670dbc06" id="r_aa65b4fa6e64b767b95bd5dbe670dbc06"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sx1262__driver_8c.html#aa65b4fa6e64b767b95bd5dbe670dbc06">sx1262_init_lora_tx</a> (uint8_t payload_len)</td></tr>
+<tr class="separator:aa65b4fa6e64b767b95bd5dbe670dbc06"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad6d72b93d1fbb462f910f785fca4dc7b" id="r_ad6d72b93d1fbb462f910f785fca4dc7b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sx1262__driver_8c.html#ad6d72b93d1fbb462f910f785fca4dc7b">sx1262_send_packet</a> (const uint8_t *data, uint8_t length)</td></tr>
+<tr class="separator:ad6d72b93d1fbb462f910f785fca4dc7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f11d793c0ac87071b01e3bbfb835071" id="r_a7f11d793c0ac87071b01e3bbfb835071"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sx1262__driver_8c.html#a7f11d793c0ac87071b01e3bbfb835071">sx1262_finish_tx</a> (void)</td></tr>
+<tr class="separator:a7f11d793c0ac87071b01e3bbfb835071"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee9e3529b7d721f278de363db44276f8" id="r_aee9e3529b7d721f278de363db44276f8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sx1262__driver_8c.html#aee9e3529b7d721f278de363db44276f8">sx1262_init_lora_rx</a> (void)</td></tr>
+<tr class="separator:aee9e3529b7d721f278de363db44276f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21ad3648d42926e677b37454debc0b95" id="r_a21ad3648d42926e677b37454debc0b95"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sx1262__driver_8c.html#a21ad3648d42926e677b37454debc0b95">sx1262_start_rx_continuous</a> (void)</td></tr>
+<tr class="separator:a21ad3648d42926e677b37454debc0b95"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación del driver del SX1262: capa de bajo nivel (SPI, BUSY, RESET) y configuración de alto nivel para transmisión y recepción LoRa. </p>
+<dl class="section author"><dt>Autor</dt><dd>Erik Danilo Chavaco Hurtado, María Angélica Osorio Rincón </dd></dl>
+<dl class="section date"><dt>Fecha</dt><dd>2026-12 </dd></dl>
+
+<p class="definition">Definición en el archivo <a class="el" href="sx1262__driver_8c_source.html">sx1262_driver.c</a>.</p>
+</div><h2 class="groupheader">Documentación de funciones</h2>
+<a id="a5f838cff771099c299412d02c6e53163" name="a5f838cff771099c299412d02c6e53163"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f838cff771099c299412d02c6e53163">&#9670;&#160;</a></span>sx1262_clear_irq_status()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sx1262_clear_irq_status </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>irq_mask</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Limpia IRQs internas </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sx1262__driver_8c_source.html#l00131">131</a> del archivo <a class="el" href="sx1262__driver_8c_source.html">sx1262_driver.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_a5f838cff771099c299412d02c6e53163_cgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_a5f838cff771099c299412d02c6e53163_icgraph.svg" width="471" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a7f11d793c0ac87071b01e3bbfb835071" name="a7f11d793c0ac87071b01e3bbfb835071"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f11d793c0ac87071b01e3bbfb835071">&#9670;&#160;</a></span>sx1262_finish_tx()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sx1262_finish_tx </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Finaliza TX y limpia IRQ </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sx1262__driver_8c_source.html#l00189">189</a> del archivo <a class="el" href="sx1262__driver_8c_source.html">sx1262_driver.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_a7f11d793c0ac87071b01e3bbfb835071_cgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_a7f11d793c0ac87071b01e3bbfb835071_icgraph.svg" width="244" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aa4f0fd41465788ecef6c7597bfc63812" name="aa4f0fd41465788ecef6c7597bfc63812"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4f0fd41465788ecef6c7597bfc63812">&#9670;&#160;</a></span>sx1262_get_irq_status()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t sx1262_get_irq_status </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Lee IRQs internas del chip </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sx1262__driver_8c_source.html#l00117">117</a> del archivo <a class="el" href="sx1262__driver_8c_source.html">sx1262_driver.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_aa4f0fd41465788ecef6c7597bfc63812_cgraph.svg" width="543" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a2dcaf8eac8fffaf3663ec31b21048a36" name="a2dcaf8eac8fffaf3663ec31b21048a36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2dcaf8eac8fffaf3663ec31b21048a36">&#9670;&#160;</a></span>sx1262_get_rx_buffer_status()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sx1262_get_rx_buffer_status </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t *&#160;</td>
+          <td class="paramname"><em>payload_len</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *&#160;</td>
+          <td class="paramname"><em>start_ptr</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Obtiene tamaño y puntero RX </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sx1262__driver_8c_source.html#l00100">100</a> del archivo <a class="el" href="sx1262__driver_8c_source.html">sx1262_driver.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_a2dcaf8eac8fffaf3663ec31b21048a36_cgraph.svg" width="538" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_a2dcaf8eac8fffaf3663ec31b21048a36_icgraph.svg" width="276" height="51"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a3a0f13bb81ab2fd2a6f3d8eb655d5bd2" name="a3a0f13bb81ab2fd2a6f3d8eb655d5bd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a0f13bb81ab2fd2a6f3d8eb655d5bd2">&#9670;&#160;</a></span>sx1262_hal_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sx1262_hal_init </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Inicializa GPIOs y SPI </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sx1262__driver_8c_source.html#l00029">29</a> del archivo <a class="el" href="sx1262__driver_8c_source.html">sx1262_driver.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_a3a0f13bb81ab2fd2a6f3d8eb655d5bd2_icgraph.svg" width="238" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aee9e3529b7d721f278de363db44276f8" name="aee9e3529b7d721f278de363db44276f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee9e3529b7d721f278de363db44276f8">&#9670;&#160;</a></span>sx1262_init_lora_rx()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sx1262_init_lora_rx </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configura LoRa para RX </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sx1262__driver_8c_source.html#l00195">195</a> del archivo <a class="el" href="sx1262__driver_8c_source.html">sx1262_driver.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_aee9e3529b7d721f278de363db44276f8_cgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_aee9e3529b7d721f278de363db44276f8_icgraph.svg" width="263" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aa65b4fa6e64b767b95bd5dbe670dbc06" name="aa65b4fa6e64b767b95bd5dbe670dbc06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa65b4fa6e64b767b95bd5dbe670dbc06">&#9670;&#160;</a></span>sx1262_init_lora_tx()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sx1262_init_lora_tx </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>max_payload_len</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configura LoRa para TX </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sx1262__driver_8c_source.html#l00140">140</a> del archivo <a class="el" href="sx1262__driver_8c_source.html">sx1262_driver.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_aa65b4fa6e64b767b95bd5dbe670dbc06_cgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_aa65b4fa6e64b767b95bd5dbe670dbc06_icgraph.svg" width="263" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a12d7c77498812cfb92e85b9d64f0d7e6" name="a12d7c77498812cfb92e85b9d64f0d7e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12d7c77498812cfb92e85b9d64f0d7e6">&#9670;&#160;</a></span>sx1262_is_busy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool sx1262_is_busy </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Consulta pin BUSY </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sx1262__driver_8c_source.html#l00012">12</a> del archivo <a class="el" href="sx1262__driver_8c_source.html">sx1262_driver.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_a12d7c77498812cfb92e85b9d64f0d7e6_icgraph.svg" width="100%" height="554"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ac53d49ffc05b05c572136aaecd632d16" name="ac53d49ffc05b05c572136aaecd632d16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac53d49ffc05b05c572136aaecd632d16">&#9670;&#160;</a></span>sx1262_read_buffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sx1262_read_buffer </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>offset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *&#160;</td>
+          <td class="paramname"><em>buffer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Lee de RAM </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sx1262__driver_8c_source.html#l00088">88</a> del archivo <a class="el" href="sx1262__driver_8c_source.html">sx1262_driver.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_ac53d49ffc05b05c572136aaecd632d16_cgraph.svg" width="526" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_ac53d49ffc05b05c572136aaecd632d16_icgraph.svg" width="264" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ac302aea5f9b0bb934f64bf73b92e65d7" name="ac302aea5f9b0bb934f64bf73b92e65d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac302aea5f9b0bb934f64bf73b92e65d7">&#9670;&#160;</a></span>sx1262_reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sx1262_reset </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reset físico del chip </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sx1262__driver_8c_source.html#l00058">58</a> del archivo <a class="el" href="sx1262__driver_8c_source.html">sx1262_driver.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_ac302aea5f9b0bb934f64bf73b92e65d7_cgraph.svg" width="484" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_ac302aea5f9b0bb934f64bf73b92e65d7_icgraph.svg" width="420" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ab3475577f2a38b96368ee24e45f44152" name="ab3475577f2a38b96368ee24e45f44152"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3475577f2a38b96368ee24e45f44152">&#9670;&#160;</a></span>sx1262_select()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void sx1262_select </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>select</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="sx1262__driver_8c_source.html#l00017">17</a> del archivo <a class="el" href="sx1262__driver_8c_source.html">sx1262_driver.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_ab3475577f2a38b96368ee24e45f44152_icgraph.svg" width="100%" height="578"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ad6d72b93d1fbb462f910f785fca4dc7b" name="ad6d72b93d1fbb462f910f785fca4dc7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6d72b93d1fbb462f910f785fca4dc7b">&#9670;&#160;</a></span>sx1262_send_packet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sx1262_send_packet </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>length</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Carga datos y transmite </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sx1262__driver_8c_source.html#l00178">178</a> del archivo <a class="el" href="sx1262__driver_8c_source.html">sx1262_driver.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_ad6d72b93d1fbb462f910f785fca4dc7b_cgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_ad6d72b93d1fbb462f910f785fca4dc7b_icgraph.svg" width="271" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a21ad3648d42926e677b37454debc0b95" name="a21ad3648d42926e677b37454debc0b95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21ad3648d42926e677b37454debc0b95">&#9670;&#160;</a></span>sx1262_start_rx_continuous()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sx1262_start_rx_continuous </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Inicia escucha continua RX SX1262_DRIVER_H </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sx1262__driver_8c_source.html#l00227">227</a> del archivo <a class="el" href="sx1262__driver_8c_source.html">sx1262_driver.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_a21ad3648d42926e677b37454debc0b95_cgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_a21ad3648d42926e677b37454debc0b95_icgraph.svg" width="318" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="af0ba5ed7200555992def6a45abda7dab" name="af0ba5ed7200555992def6a45abda7dab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0ba5ed7200555992def6a45abda7dab">&#9670;&#160;</a></span>sx1262_wait_busy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void sx1262_wait_busy </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="sx1262__driver_8c_source.html#l00022">22</a> del archivo <a class="el" href="sx1262__driver_8c_source.html">sx1262_driver.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_af0ba5ed7200555992def6a45abda7dab_cgraph.svg" width="327" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_af0ba5ed7200555992def6a45abda7dab_icgraph.svg" width="100%" height="554"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ac5952b45f04f51fe0da6cca83262ef02" name="ac5952b45f04f51fe0da6cca83262ef02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5952b45f04f51fe0da6cca83262ef02">&#9670;&#160;</a></span>sx1262_write_buffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sx1262_write_buffer </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>offset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const uint8_t *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>length</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Escribe en RAM </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sx1262__driver_8c_source.html#l00078">78</a> del archivo <a class="el" href="sx1262__driver_8c_source.html">sx1262_driver.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_ac5952b45f04f51fe0da6cca83262ef02_cgraph.svg" width="530" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_ac5952b45f04f51fe0da6cca83262ef02_icgraph.svg" width="474" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="af035be9408483c6ee19020fcc069d0f9" name="af035be9408483c6ee19020fcc069d0f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af035be9408483c6ee19020fcc069d0f9">&#9670;&#160;</a></span>sx1262_write_command()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sx1262_write_command </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>opcode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const uint8_t *&#160;</td>
+          <td class="paramname"><em>buffer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Envía comando SPI </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sx1262__driver_8c_source.html#l00067">67</a> del archivo <a class="el" href="sx1262__driver_8c_source.html">sx1262_driver.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_af035be9408483c6ee19020fcc069d0f9_cgraph.svg" width="556" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sx1262__driver_8c_af035be9408483c6ee19020fcc069d0f9_icgraph.svg" width="100%" height="476"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

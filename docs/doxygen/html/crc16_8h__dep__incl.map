@@ -1,0 +1,9 @@
+<map id="firmware/comun/crc16.h" name="firmware/comun/crc16.h">
+<area shape="rect" id="Node000001" title="Cálculo del CRC&#45;16/CCITT para verificar la integridad de las tramas (RF&#45;03, RF&#45;06)." alt="" coords="172,5,351,31"/>
+<area shape="rect" id="Node000002" href="$RX__Project_8c.html" title="Firmware de la estación base (RX) de Cóndor – VANT: recibe las tramas LoRa, verifica su CRC&#45;16 y enví..." alt="" coords="5,79,160,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="224,39,127,81,125,76,222,34"/>
+<area shape="rect" id="Node000003" href="$TX__Project_8c.html" title="Firmware de a bordo (TX) de Cóndor – VANT: adquiere los sensores y transmite la telemetría por LoRa." alt="" coords="185,79,338,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="264,44,264,79,259,79,259,44"/>
+<area shape="rect" id="Node000004" href="$crc16_8c.html" title="Implementación bit a bit del CRC&#45;16/CCITT (polinomio 0x1021, inicio 0xFFFF)." alt="" coords="363,86,541,111"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="303,33,425,84,423,88,301,38"/>
+</map>

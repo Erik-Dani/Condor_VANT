@@ -1,0 +1,55 @@
+# Cumplimiento de requisitos
+
+Estados:
+- **Implementado:** el firmware o el panel ya lo hace; falta registrar la medición de su prueba (PR-xx) en la demostración.
+- **Verificado:** comprobado con una prueba (se indica cuál).
+- **Modificado:** se cumple de otra forma que la propuesta; se indica por qué.
+- **Retirado:** se eliminó, aplicando una simplificación prevista en la propuesta.
+- **Comercial:** lo cumple el equipo HT-10A / F-10A; se verifica, no se diseña.
+- **Por medir:** depende de ensayos con la aeronave completa.
+
+> Completen la columna **Resultado medido** a medida que hagan cada prueba.
+
+## Requisitos funcionales
+
+| ID | Requisito | Estado | Cómo se cumple | Prueba | Resultado medido |
+|---|---|---|---|---|---|
+| RF-01 | Aceleración y velocidad angular en 3 ejes a 10 Hz | **Modificado** | GY-91 (MPU9250/6500) en lugar de MPU6050: muestreo a 1 kHz, promedio y envío a 10 Hz. WHO_AM_I = 0x71 o 0x70 (no 0x68) | PR-02 | |
+| RF-02 | Altitud relativa con el BMP280 | Implementado | Fórmula barométrica sobre la presión compensada; referencia = presión al encender | PR-03 | |
+| RF-03 | CRC-16 al final de cada trama | **Verificado (software)** | CRC-16/CCITT sobre 30 bytes; valor de referencia 0x29B1 correcto; detecta 240 de 240 errores de un bit | PR-01 | |
+| RF-04 | PWM del F-10A según las palancas del HT-10A | Comercial | Receptor F-10A | PR-04 | |
+| RF-05 | Mostrar altitud, velocidad vertical, aceleración, batería y tramas descartadas | **Modificado** | Panel de vuelo web propio en lugar de LabVIEW: muestra todo lo pedido más horizonte artificial, giro, RPM y pérdida de tramas | PR-06 | |
+| RF-06 | Descartar tramas con CRC inválido y contarlas | Implementado | El RX recalcula el CRC; si no coincide no imprime la trama y suma `desc`. Botón en GP12 para inyectar 1 o 20 tramas corruptas | PR-01 | |
+| RF-07 | Failsafe del receptor | Comercial | Receptor F-10A | PR-05 | |
+| RF-08 | Calibrar la IMU y fijar la altura 0 al encender | Implementado | 1 s de calibración del sesgo del giroscopio + presión de referencia | PR-02 | |
+| RF-09 | Tensión de la batería en cada trama | Implementado | Divisor 2 kΩ / 1 kΩ hacia el ADC0 (GP26), promedio de ~100 lecturas por trama | PR-03 | |
+| RF-10 | Distancia al suelo con el HC-SR04 | **Retirado** | Simplificación n.º 2 de la propuesta: alcance de ~4 m y la altura ya la mide el barómetro | — | — |
+| RF-11 | Guardar cada trama válida en CSV con marca de tiempo | Implementado | Botón "Descargar CSV" del panel; las tramas descartadas no se guardan | PR-06 | |
+| RF-12 (nuevo) | Medir las RPM del motor | Implementado | AS5600 en el eje del A2212/5T 2450KV, leído a 1 kHz; mide hasta ~58 000 RPM | Nueva | |
+
+## Requisitos no funcionales
+
+| ID | Requisito | Estado | Cómo se cumple | Prueba | Resultado medido |
+|---|---|---|---|---|---|
+| RNF-01 | Una trama cada 100 ms (10 Hz) | Implementado | Timer de 1 ms; envío cada 100 ms; trama de 32 bytes = 76 ms en el aire (SF7, BW 125 kHz) | PR-06 | |
+| RNF-02 | Electrónica a bordo ≤ 350 g | Por medir | | PR-10 | |
+| RNF-03 | Telemetría en banda distinta a 2,4 GHz | **Verificado (inspección)** | El firmware configura el SX1262 en 915 MHz | PR-11 | |
+| RNF-04 | Pérdida de tramas < 2 % con el motor al 100 % | Implementado | El panel calcula la pérdida con el número de trama y la marca en ámbar si llega al 2 % | PR-07 | |
+| RNF-05 | Pérdida < 2 % hasta 100 m | Por medir | | PR-08 | |
+| RNF-06 | Control sin failsafe hasta 100 m | Comercial | | PR-08 | |
+| RNF-07 | Latencia del control ≤ 50 ms | Comercial | | PR-04 | |
+| RNF-08 | Masa total ≤ 800 g | Por medir | | PR-10 | |
+| RNF-09 | Vuelo ≥ 5 min con tensión final ≥ 7,0 V | Implementado (medición) | El panel muestra la batería y su mínimo; ámbar bajo 7,4 V y rojo bajo 7,0 V | PR-10 | |
+| RNF-10 | Soportes antivibración: −30 % en la desviación de az | Implementado | Además de los soportes: filtro interno de 20 Hz, promedio y filtro complementario. En simulación, el error del roll bajó de 22° a 0,7° | PR-09 | |
+| RNF-11 | Desviación de la altitud ≤ 1 m con el motor al 80 % | Implementado | Filtro x16 del BMP280 + espuma sobre el sensor | PR-09 | |
+| RNF-12 | Sin reinicios con el motor de 0 a 100 % | Implementado | Desacople en cada módulo, ferrita en el BEC, regulador propio para el LoRa | PR-07 | |
+
+## Requisitos ambientales y normativos
+
+| ID | Requisito | Estado | Cómo se cumple | Prueba |
+|---|---|---|---|---|
+| RA-01 a RA-04 | Temperatura, viento, lluvia, baterías en bolsa ignífuga | Lista de verificación | Procedimiento previo al vuelo | PR-12 |
+| RN-01 | Banda de uso libre 915–928 MHz | **Verificado (inspección)** | 915 MHz configurado en el firmware | PR-11 |
+| RN-02 | Potencia radiada dentro del límite | Por confirmar | +22 dBm (158 mW) configurados; comparar con el anexo de la Res. ANE 105 de 2020 | PR-11 |
+| RN-03 | Línea de vista y altura ≤ 122 m | Implementado (medición) | El panel registra la altura máxima y la marca en ámbar sobre 122 m | PR-12 |
+| RN-04 | Sin sobrevolar personas ni zonas restringidas | Lista de verificación | Visor Geográfico UAS + autorización de la universidad | PR-12 |

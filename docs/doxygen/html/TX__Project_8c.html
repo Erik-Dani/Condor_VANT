@@ -1,0 +1,681 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Cóndor – VANT: Referencia del archivo firmware/TX_Project/TX_Project.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Cóndor – VANT<span id="projectnumber">&#160;3.0</span>
+   </div>
+   <div id="projectbrief">Telemetría LoRa de una avioneta RC con Raspberry Pi Pico</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_d9edf6c004b4a7ff14fe9ae7a92214ee.html">firmware</a></li><li class="navelem"><a class="el" href="dir_0efc9028324a100cf930f74c88649710.html">TX_Project</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Estructuras de datos</a> &#124;
+<a href="#define-members">defines</a> &#124;
+<a href="#func-members">Funciones</a> &#124;
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle"><div class="title">Referencia del archivo TX_Project.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Firmware de a bordo (TX) de Cóndor – VANT: adquiere los sensores y transmite la telemetría por LoRa.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;math.h&gt;</code><br />
+<code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &quot;pico/stdlib.h&quot;</code><br />
+<code>#include &quot;hardware/irq.h&quot;</code><br />
+<code>#include &quot;hardware/gpio.h&quot;</code><br />
+<code>#include &quot;hardware/pwm.h&quot;</code><br />
+<code>#include &quot;hardware/sync.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="sx1262__driver_8h_source.html">sx1262_driver.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="sensores_8h_source.html">sensores.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="paquete_8h_source.html">paquete.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="crc16_8h_source.html">crc16.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependencias incluidas en TX_Project.c:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="TX__Project_8c__incl.svg" width="100%" height="448"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div>
+<p><a href="TX__Project_8c_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estructuras de datos</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">union &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="uniontxFlags__t.html">txFlags_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registro de banderas de eventos: las levantan las ISR y las atiende el lazo principal.  <a href="uniontxFlags__t.html#details">Más...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:af5e2e3205161fa672638f2ee58b90929" id="r_af5e2e3205161fa672638f2ee58b90929"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_8c.html#af5e2e3205161fa672638f2ee58b90929">PIN_PWM_TIMER</a>&#160;&#160;&#160;2</td></tr>
+<tr class="separator:af5e2e3205161fa672638f2ee58b90929"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c471eeb260dd64a0bbb53bf3d54136a" id="r_a9c471eeb260dd64a0bbb53bf3d54136a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_8c.html#a9c471eeb260dd64a0bbb53bf3d54136a">PIN_BOTON</a>&#160;&#160;&#160;12</td></tr>
+<tr class="separator:a9c471eeb260dd64a0bbb53bf3d54136a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7234958a9561639bc6750e6984443d39" id="r_a7234958a9561639bc6750e6984443d39"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_8c.html#a7234958a9561639bc6750e6984443d39">MS_POR_ENVIO</a>&#160;&#160;&#160;100</td></tr>
+<tr class="separator:a7234958a9561639bc6750e6984443d39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad22c94c78a741ad767300c9b586ac4f8" id="r_ad22c94c78a741ad767300c9b586ac4f8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_8c.html#ad22c94c78a741ad767300c9b586ac4f8">ALFA</a>&#160;&#160;&#160;0.998f</td></tr>
+<tr class="separator:ad22c94c78a741ad767300c9b586ac4f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f85cf93a811b09882d0d9f729a6643b" id="r_a3f85cf93a811b09882d0d9f729a6643b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_8c.html#a3f85cf93a811b09882d0d9f729a6643b">SENTIDO_GIRO</a>&#160;&#160;&#160;1</td></tr>
+<tr class="separator:a3f85cf93a811b09882d0d9f729a6643b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a7f6538b252b233c2a00eeabf455b6ac8" id="r_a7f6538b252b233c2a00eeabf455b6ac8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_8c.html#a7f6538b252b233c2a00eeabf455b6ac8">gpio_callback</a> (uint gpio, uint32_t events)</td></tr>
+<tr class="memdesc:a7f6538b252b233c2a00eeabf455b6ac8"><td class="mdescLeft">&#160;</td><td class="mdescRight">ISR de GPIO (el SDK usa una sola función para todos los pines).  <br /></td></tr>
+<tr class="separator:a7f6538b252b233c2a00eeabf455b6ac8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a539b8d71999709ed32bec6f856786ce5" id="r_a539b8d71999709ed32bec6f856786ce5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_8c.html#a539b8d71999709ed32bec6f856786ce5">pwm_timer_isr</a> (void)</td></tr>
+<tr class="memdesc:a539b8d71999709ed32bec6f856786ce5"><td class="mdescLeft">&#160;</td><td class="mdescRight">ISR del timer PWM: se ejecuta cada 1 ms.  <br /></td></tr>
+<tr class="separator:a539b8d71999709ed32bec6f856786ce5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85c28cfb1818e4d062c6ed50976ddcc7" id="r_a85c28cfb1818e4d062c6ed50976ddcc7"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_8c.html#a85c28cfb1818e4d062c6ed50976ddcc7">interrupts_init</a> (void)</td></tr>
+<tr class="memdesc:a85c28cfb1818e4d062c6ed50976ddcc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Habilita las IRQ de GPIO: DIO1 del LoRa y el botón de inyección de errores.  <br /></td></tr>
+<tr class="separator:a85c28cfb1818e4d062c6ed50976ddcc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9edb17317ec2bc35af83afc3c8e1aa55" id="r_a9edb17317ec2bc35af83afc3c8e1aa55"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_8c.html#a9edb17317ec2bc35af83afc3c8e1aa55">timer_init_pwm</a> (void)</td></tr>
+<tr class="memdesc:a9edb17317ec2bc35af83afc3c8e1aa55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configura el slice PWM de GP2 como temporizador con IRQ cada 1 ms.  <br /></td></tr>
+<tr class="separator:a9edb17317ec2bc35af83afc3c8e1aa55"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43e391e623ca3e4983bfa2d114c37d98" id="r_a43e391e623ca3e4983bfa2d114c37d98"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_8c.html#a43e391e623ca3e4983bfa2d114c37d98">filtro_complementario</a> (float arriba[3], const float acel[3], const float giro[3], float dt)</td></tr>
+<tr class="memdesc:a43e391e623ca3e4983bfa2d114c37d98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtro complementario sobre el vector "arriba" (contrario a la gravedad, en ejes del sensor).  <br /></td></tr>
+<tr class="separator:a43e391e623ca3e4983bfa2d114c37d98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1154b915ae6dd4cb902f54713a17ff2d" id="r_a1154b915ae6dd4cb902f54713a17ff2d"><td class="memItemLeft" align="right" valign="top">static int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_8c.html#a1154b915ae6dd4cb902f54713a17ff2d">a_int16</a> (float x)</td></tr>
+<tr class="memdesc:a1154b915ae6dd4cb902f54713a17ff2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convierte un float a int16 redondeando y limitando al rango del tipo.  <br /></td></tr>
+<tr class="separator:a1154b915ae6dd4cb902f54713a17ff2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a840291bc02cba5474a4cb46a9b9566fe" id="r_a840291bc02cba5474a4cb46a9b9566fe"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_8c.html#a840291bc02cba5474a4cb46a9b9566fe">main</a> (void)</td></tr>
+<tr class="memdesc:a840291bc02cba5474a4cb46a9b9566fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Programa principal del TX.  <br /></td></tr>
+<tr class="separator:a840291bc02cba5474a4cb46a9b9566fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a8e895d281d2a92e35db3eadb1922dea9" id="r_a8e895d281d2a92e35db3eadb1922dea9"><td class="memItemLeft" align="right" valign="top">static volatile <a class="el" href="uniontxFlags__t.html">txFlags_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_8c.html#a8e895d281d2a92e35db3eadb1922dea9">gFlags</a> = { .W = 0 }</td></tr>
+<tr class="separator:a8e895d281d2a92e35db3eadb1922dea9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a77f2dd8d5a1532acd92221b30601c0db" id="r_a77f2dd8d5a1532acd92221b30601c0db"><td class="memItemLeft" align="right" valign="top">static volatile bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_8c.html#a77f2dd8d5a1532acd92221b30601c0db">tx_in_progress</a> = false</td></tr>
+<tr class="separator:a77f2dd8d5a1532acd92221b30601c0db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71279d15491e1d066d0efbe3b0458207" id="r_a71279d15491e1d066d0efbe3b0458207"><td class="memItemLeft" align="right" valign="top">static volatile uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_8c.html#a71279d15491e1d066d0efbe3b0458207">boton_bajada_us</a> = 0</td></tr>
+<tr class="separator:a71279d15491e1d066d0efbe3b0458207"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3721c9c4c5a12dbf6529ee3fe80a201b" id="r_a3721c9c4c5a12dbf6529ee3fe80a201b"><td class="memItemLeft" align="right" valign="top">static volatile uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_8c.html#a3721c9c4c5a12dbf6529ee3fe80a201b">boton_tramas</a> = 0</td></tr>
+<tr class="separator:a3721c9c4c5a12dbf6529ee3fe80a201b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Firmware de a bordo (TX) de Cóndor – VANT: adquiere los sensores y transmite la telemetría por LoRa. </p>
+<p>Arquitectura: interrupciones (IRQ) + polling.</p><ul>
+<li>Las ISR solo levantan banderas en <a class="el" href="TX__Project_8c.html#a8e895d281d2a92e35db3eadb1922dea9">gFlags</a>.</li>
+<li>El lazo principal revisa las banderas una por una, hace el trabajo y las baja en sección crítica.</li>
+<li>Sin banderas pendientes, el procesador duerme con __wfi() hasta la siguiente IRQ.</li>
+</ul>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">IRQ   </th><th class="markdownTableHeadNone">Bandera   </th><th class="markdownTableHeadNone">Trabajo en main    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Timer PWM (GP2), cada 1 ms   </td><td class="markdownTableBodyNone">tick1ms   </td><td class="markdownTableBodyNone">Lee encoder, IMU y batería; actualiza el filtro    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Timer PWM, cada 100 ms   </td><td class="markdownTableBodyNone">timerTxStart   </td><td class="markdownTableBodyNone">Arma la trama con promedios, RPM y CRC; la transmite    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">GPIO DIO1 (GP22)   </td><td class="markdownTableBodyNone">dio1TxDone   </td><td class="markdownTableBodyNone">Cierra la transmisión y reactiva la IRQ de DIO1    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">GPIO botón (GP12)   </td><td class="markdownTableBodyNone">botonError   </td><td class="markdownTableBodyNone">Programa tramas corruptas para la prueba PR-01   </td></tr>
+</table>
+<dl class="section author"><dt>Autor</dt><dd>Erik Danilo Chavaco Hurtado, María Angélica Osorio Rincón </dd></dl>
+<dl class="section date"><dt>Fecha</dt><dd>2026-12 </dd></dl>
+
+<p class="definition">Definición en el archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+</div><h2 class="groupheader">Documentación de «define»</h2>
+<a id="ad22c94c78a741ad767300c9b586ac4f8" name="ad22c94c78a741ad767300c9b586ac4f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad22c94c78a741ad767300c9b586ac4f8">&#9670;&#160;</a></span>ALFA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ALFA&#160;&#160;&#160;0.998f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Filtro complementario: peso del giroscopio por muestra (constante de tiempo ≈ 0,5 s). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00039">39</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+
+</div>
+</div>
+<a id="a7234958a9561639bc6750e6984443d39" name="a7234958a9561639bc6750e6984443d39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7234958a9561639bc6750e6984443d39">&#9670;&#160;</a></span>MS_POR_ENVIO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MS_POR_ENVIO&#160;&#160;&#160;100</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Periodo de transmisión: 100 ms = 10 tramas por segundo (RNF-01). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00038">38</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+
+</div>
+</div>
+<a id="a9c471eeb260dd64a0bbb53bf3d54136a" name="a9c471eeb260dd64a0bbb53bf3d54136a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c471eeb260dd64a0bbb53bf3d54136a">&#9670;&#160;</a></span>PIN_BOTON</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_BOTON&#160;&#160;&#160;12</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Botón de inyección de errores a GND (GP12, pin físico 16). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00037">37</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+
+</div>
+</div>
+<a id="af5e2e3205161fa672638f2ee58b90929" name="af5e2e3205161fa672638f2ee58b90929"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5e2e3205161fa672638f2ee58b90929">&#9670;&#160;</a></span>PIN_PWM_TIMER</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_PWM_TIMER&#160;&#160;&#160;2</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Slice PWM usado como temporizador de 1 ms (GP2, sin conectar). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00036">36</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+
+</div>
+</div>
+<a id="a3f85cf93a811b09882d0d9f729a6643b" name="a3f85cf93a811b09882d0d9f729a6643b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f85cf93a811b09882d0d9f729a6643b">&#9670;&#160;</a></span>SENTIDO_GIRO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SENTIDO_GIRO&#160;&#160;&#160;1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Poner -1 si con el motor girando las RPM salen en 0 o sin sentido. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00040">40</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Documentación de funciones</h2>
+<a id="a1154b915ae6dd4cb902f54713a17ff2d" name="a1154b915ae6dd4cb902f54713a17ff2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1154b915ae6dd4cb902f54713a17ff2d">&#9670;&#160;</a></span>a_int16()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int16_t a_int16 </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Convierte un float a int16 redondeando y limitando al rango del tipo. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Valor ya escalado. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Valor entre -32768 y 32767. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00166">166</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="TX__Project_8c_a1154b915ae6dd4cb902f54713a17ff2d_icgraph.svg" width="184" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a43e391e623ca3e4983bfa2d114c37d98" name="a43e391e623ca3e4983bfa2d114c37d98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43e391e623ca3e4983bfa2d114c37d98">&#9670;&#160;</a></span>filtro_complementario()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void filtro_complementario </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>arriba</em>[3], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float&#160;</td>
+          <td class="paramname"><em>acel</em>[3], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float&#160;</td>
+          <td class="paramname"><em>giro</em>[3], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Filtro complementario sobre el vector "arriba" (contrario a la gravedad, en ejes del sensor). </p>
+<ul>
+<li>El giroscopio lo hace girar con el avión: es suave y la vibración casi no lo afecta, pero se desvía.</li>
+<li>El acelerómetro lo corrige poco a poco hacia la gravedad medida: es ruidoso, pero no se desvía. Si mide lejos de 1 g (golpe o aceleración fuerte), esa muestra no se usa para corregir.</li>
+</ul>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">arriba</td><td>Vector unitario "arriba"; se actualiza. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">acel</td><td>Aceleración medida [g]. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">giro</td><td>Velocidad angular sin sesgo [°/s]. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">dt</td><td>Tiempo entre muestras [s]. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00142">142</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="TX__Project_8c_a43e391e623ca3e4983bfa2d114c37d98_icgraph.svg" width="280" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a7f6538b252b233c2a00eeabf455b6ac8" name="a7f6538b252b233c2a00eeabf455b6ac8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f6538b252b233c2a00eeabf455b6ac8">&#9670;&#160;</a></span>gpio_callback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void gpio_callback </td>
+          <td>(</td>
+          <td class="paramtype">uint&#160;</td>
+          <td class="paramname"><em>gpio</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>events</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>ISR de GPIO (el SDK usa una sola función para todos los pines). </p>
+<ul>
+<li>DIO1 (flanco de subida): el SX1262 terminó la transmisión.</li>
+<li>Botón (flancos de bajada y subida): mide cuánto se mantuvo presionado. Corto = 1 trama corrupta; largo (más de 1 s) = 20 tramas corruptas. <dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">gpio</td><td>Pin que generó la interrupción. </td></tr>
+    <tr><td class="paramname">events</td><td>Flancos detectados. </td></tr>
+  </table>
+  </dd>
+</dl>
+</li>
+</ul>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00068">68</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="TX__Project_8c_a7f6538b252b233c2a00eeabf455b6ac8_icgraph.svg" width="386" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a85c28cfb1818e4d062c6ed50976ddcc7" name="a85c28cfb1818e4d062c6ed50976ddcc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85c28cfb1818e4d062c6ed50976ddcc7">&#9670;&#160;</a></span>interrupts_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void interrupts_init </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Habilita las IRQ de GPIO: DIO1 del LoRa y el botón de inyección de errores. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00109">109</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="TX__Project_8c_a85c28cfb1818e4d062c6ed50976ddcc7_cgraph.svg" width="283" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="TX__Project_8c_a85c28cfb1818e4d062c6ed50976ddcc7_icgraph.svg" width="227" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a840291bc02cba5474a4cb46a9b9566fe" name="a840291bc02cba5474a4cb46a9b9566fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a840291bc02cba5474a4cb46a9b9566fe">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Programa principal del TX. </p>
+<ol type="1">
+<li>Inicializa sensores y LoRa.</li>
+<li>Calibra el giroscopio con el avión quieto (1 s) y fija la altura 0 (RF-08).</li>
+<li>Habilita las IRQ y entra al lazo de eventos (polling de banderas + __wfi). <dl class="section return"><dt>Devuelve</dt><dd>No retorna. </dd></dl>
+</li>
+</ol>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00180">180</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="TX__Project_8c_a840291bc02cba5474a4cb46a9b9566fe_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a539b8d71999709ed32bec6f856786ce5" name="a539b8d71999709ed32bec6f856786ce5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a539b8d71999709ed32bec6f856786ce5">&#9670;&#160;</a></span>pwm_timer_isr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pwm_timer_isr </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>ISR del timer PWM: se ejecuta cada 1 ms. </p>
+<p>Levanta tick1ms en cada llamada y timerTxStart cada <a class="el" href="TX__Project_8c.html#a7234958a9561639bc6750e6984443d39">MS_POR_ENVIO</a> ms (solo si no hay una transmisión en curso). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00093">93</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="TX__Project_8c_a539b8d71999709ed32bec6f856786ce5_icgraph.svg" width="404" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a9edb17317ec2bc35af83afc3c8e1aa55" name="a9edb17317ec2bc35af83afc3c8e1aa55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9edb17317ec2bc35af83afc3c8e1aa55">&#9670;&#160;</a></span>timer_init_pwm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void timer_init_pwm </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Configura el slice PWM de GP2 como temporizador con IRQ cada 1 ms. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00118">118</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="TX__Project_8c_a9edb17317ec2bc35af83afc3c8e1aa55_cgraph.svg" width="302" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="TX__Project_8c_a9edb17317ec2bc35af83afc3c8e1aa55_icgraph.svg" width="238" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<h2 class="groupheader">Documentación de variables</h2>
+<a id="a71279d15491e1d066d0efbe3b0458207" name="a71279d15491e1d066d0efbe3b0458207"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71279d15491e1d066d0efbe3b0458207">&#9670;&#160;</a></span>boton_bajada_us</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint32_t boton_bajada_us = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Momento en que se presionó el botón. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00056">56</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+
+</div>
+</div>
+<a id="a3721c9c4c5a12dbf6529ee3fe80a201b" name="a3721c9c4c5a12dbf6529ee3fe80a201b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3721c9c4c5a12dbf6529ee3fe80a201b">&#9670;&#160;</a></span>boton_tramas</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint8_t boton_tramas = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Tramas a corromper pedidas por el botón (1 o 20). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00057">57</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+
+</div>
+</div>
+<a id="a8e895d281d2a92e35db3eadb1922dea9" name="a8e895d281d2a92e35db3eadb1922dea9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e895d281d2a92e35db3eadb1922dea9">&#9670;&#160;</a></span>gFlags</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile <a class="el" href="uniontxFlags__t.html">txFlags_t</a> gFlags = { .W = 0 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Banderas de eventos pendientes. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00054">54</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+
+</div>
+</div>
+<a id="a77f2dd8d5a1532acd92221b30601c0db" name="a77f2dd8d5a1532acd92221b30601c0db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77f2dd8d5a1532acd92221b30601c0db">&#9670;&#160;</a></span>tx_in_progress</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool tx_in_progress = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Hay una transmisión LoRa en curso. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00055">55</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

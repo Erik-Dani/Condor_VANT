@@ -1,0 +1,5 @@
+<map id="baro_leer_calibracion" name="baro_leer_calibracion">
+<area shape="rect" id="Node000001" title="Lee las 12 constantes de calibración del BMP280 (registros 0x88 a 0x9F)." alt="" coords="5,5,167,31"/>
+<area shape="rect" id="Node000002" href="$sensores_8c.html#a7f1c8139a962f6aa520f200c9a9ced6f" title="Lee varios registros seguidos de un dispositivo I2C." alt="" coords="215,5,297,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,15,201,15,201,21,167,21"/>
+</map>

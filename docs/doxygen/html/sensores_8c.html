@@ -1,0 +1,862 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Cóndor – VANT: Referencia del archivo firmware/TX_Project/sensores.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Cóndor – VANT<span id="projectnumber">&#160;3.0</span>
+   </div>
+   <div id="projectbrief">Telemetría LoRa de una avioneta RC con Raspberry Pi Pico</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_d9edf6c004b4a7ff14fe9ae7a92214ee.html">firmware</a></li><li class="navelem"><a class="el" href="dir_0efc9028324a100cf930f74c88649710.html">TX_Project</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Funciones</a> &#124;
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle"><div class="title">Referencia del archivo sensores.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación de la lectura del GY-91, el AS5600 y la batería.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;math.h&gt;</code><br />
+<code>#include &quot;pico/stdlib.h&quot;</code><br />
+<code>#include &quot;hardware/i2c.h&quot;</code><br />
+<code>#include &quot;hardware/adc.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="sensores_8h_source.html">sensores.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependencias incluidas en sensores.c:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sensores_8c__incl.svg" width="100%" height="448"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div>
+<p><a href="sensores_8c_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:aa501e2036fa13c53d6996e12cff8c0c0" id="r_aa501e2036fa13c53d6996e12cff8c0c0"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#aa501e2036fa13c53d6996e12cff8c0c0">escribir_reg</a> (i2c_inst_t *i2c, uint8_t dir, uint8_t reg, uint8_t valor)</td></tr>
+<tr class="memdesc:aa501e2036fa13c53d6996e12cff8c0c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escribe un registro de 8 bits en un dispositivo I2C.  <br /></td></tr>
+<tr class="separator:aa501e2036fa13c53d6996e12cff8c0c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f1c8139a962f6aa520f200c9a9ced6f" id="r_a7f1c8139a962f6aa520f200c9a9ced6f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#a7f1c8139a962f6aa520f200c9a9ced6f">leer_regs</a> (i2c_inst_t *i2c, uint8_t dir, uint8_t reg, uint8_t *datos, int n)</td></tr>
+<tr class="memdesc:a7f1c8139a962f6aa520f200c9a9ced6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee varios registros seguidos de un dispositivo I2C.  <br /></td></tr>
+<tr class="separator:a7f1c8139a962f6aa520f200c9a9ced6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a35a73fcf321ade5aef2422fa0b120e" id="r_a6a35a73fcf321ade5aef2422fa0b120e"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#a6a35a73fcf321ade5aef2422fa0b120e">baro_leer_calibracion</a> (void)</td></tr>
+<tr class="memdesc:a6a35a73fcf321ade5aef2422fa0b120e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee las 12 constantes de calibración del BMP280 (registros 0x88 a 0x9F).  <br /></td></tr>
+<tr class="separator:a6a35a73fcf321ade5aef2422fa0b120e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8cccf87121deb5bf24fcd0c4e08043d" id="r_ac8cccf87121deb5bf24fcd0c4e08043d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#ac8cccf87121deb5bf24fcd0c4e08043d">sensores_init</a> (void)</td></tr>
+<tr class="memdesc:ac8cccf87121deb5bf24fcd0c4e08043d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configura los buses I2C, la IMU, el barómetro, el AS5600 y el ADC.  <br /></td></tr>
+<tr class="separator:ac8cccf87121deb5bf24fcd0c4e08043d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a239a7e806fff65a4835703bb4905cc5f" id="r_a239a7e806fff65a4835703bb4905cc5f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#a239a7e806fff65a4835703bb4905cc5f">imu_leer</a> (float acel[3], float giro[3])</td></tr>
+<tr class="memdesc:a239a7e806fff65a4835703bb4905cc5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee una muestra de la IMU.  <br /></td></tr>
+<tr class="separator:a239a7e806fff65a4835703bb4905cc5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae93d600ac32cc434c2842653bb2d693a" id="r_ae93d600ac32cc434c2842653bb2d693a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#ae93d600ac32cc434c2842653bb2d693a">baro_leer</a> (float *presion_hpa, float *temperatura_c, float *altura_m)</td></tr>
+<tr class="memdesc:ae93d600ac32cc434c2842653bb2d693a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee el barómetro y calcula la altura relativa al punto de encendido.  <br /></td></tr>
+<tr class="separator:ae93d600ac32cc434c2842653bb2d693a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d61acfe814234b65ef692f2b551bd89" id="r_a6d61acfe814234b65ef692f2b551bd89"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#a6d61acfe814234b65ef692f2b551bd89">encoder_leer</a> (void)</td></tr>
+<tr class="memdesc:a6d61acfe814234b65ef692f2b551bd89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee el ángulo del eje del motor.  <br /></td></tr>
+<tr class="separator:a6d61acfe814234b65ef692f2b551bd89"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad9f679c41a0ba0859625c8531dcb4e3c" id="r_ad9f679c41a0ba0859625c8531dcb4e3c"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#ad9f679c41a0ba0859625c8531dcb4e3c">bateria_leer_adc</a> (void)</td></tr>
+<tr class="memdesc:ad9f679c41a0ba0859625c8531dcb4e3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee el ADC de la batería.  <br /></td></tr>
+<tr class="separator:ad9f679c41a0ba0859625c8531dcb4e3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:aea6fe68ffb3ec093ee8abd48c0c10f61" id="r_aea6fe68ffb3ec093ee8abd48c0c10f61"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#aea6fe68ffb3ec093ee8abd48c0c10f61">presion_inicial</a> = 0</td></tr>
+<tr class="separator:aea6fe68ffb3ec093ee8abd48c0c10f61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr><td colspan="2"><div class="groupHeader">Constantes de calibración de fábrica del BMP280</div></td></tr>
+<tr class="memitem:ae1eece397f9aa6c0553cb3c5f162af0e" id="r_ae1eece397f9aa6c0553cb3c5f162af0e"><td class="memItemLeft" align="right" valign="top">static uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#ae1eece397f9aa6c0553cb3c5f162af0e">T1</a></td></tr>
+<tr class="separator:ae1eece397f9aa6c0553cb3c5f162af0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa5a0a62e3c8558bb4fb851941f4f3ff3" id="r_aa5a0a62e3c8558bb4fb851941f4f3ff3"><td class="memItemLeft" align="right" valign="top">static uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#aa5a0a62e3c8558bb4fb851941f4f3ff3">P1</a></td></tr>
+<tr class="separator:aa5a0a62e3c8558bb4fb851941f4f3ff3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac846c26bb908c51b5dd651b013e14fd1" id="r_ac846c26bb908c51b5dd651b013e14fd1"><td class="memItemLeft" align="right" valign="top">static int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#ac846c26bb908c51b5dd651b013e14fd1">T2</a></td></tr>
+<tr class="separator:ac846c26bb908c51b5dd651b013e14fd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae81d8e64f8207807822e4516be5fd294" id="r_ae81d8e64f8207807822e4516be5fd294"><td class="memItemLeft" align="right" valign="top">static int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#ae81d8e64f8207807822e4516be5fd294">T3</a></td></tr>
+<tr class="separator:ae81d8e64f8207807822e4516be5fd294"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a258e716b3a32f4b76ddea96413f2ee0c" id="r_a258e716b3a32f4b76ddea96413f2ee0c"><td class="memItemLeft" align="right" valign="top">static int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#a258e716b3a32f4b76ddea96413f2ee0c">P2</a></td></tr>
+<tr class="separator:a258e716b3a32f4b76ddea96413f2ee0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f45fe2f47ce2e6a1da0ed08303da6cf" id="r_a1f45fe2f47ce2e6a1da0ed08303da6cf"><td class="memItemLeft" align="right" valign="top">static int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#a1f45fe2f47ce2e6a1da0ed08303da6cf">P3</a></td></tr>
+<tr class="separator:a1f45fe2f47ce2e6a1da0ed08303da6cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee9be98f6811afa548f0b5b90f3df9b7" id="r_aee9be98f6811afa548f0b5b90f3df9b7"><td class="memItemLeft" align="right" valign="top">static int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#aee9be98f6811afa548f0b5b90f3df9b7">P4</a></td></tr>
+<tr class="separator:aee9be98f6811afa548f0b5b90f3df9b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad473ffb639fab7054a7c3b5b7f91ccff" id="r_ad473ffb639fab7054a7c3b5b7f91ccff"><td class="memItemLeft" align="right" valign="top">static int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#ad473ffb639fab7054a7c3b5b7f91ccff">P5</a></td></tr>
+<tr class="separator:ad473ffb639fab7054a7c3b5b7f91ccff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a162d2864fcbb8d4f9f05c8899f417f50" id="r_a162d2864fcbb8d4f9f05c8899f417f50"><td class="memItemLeft" align="right" valign="top">static int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#a162d2864fcbb8d4f9f05c8899f417f50">P6</a></td></tr>
+<tr class="separator:a162d2864fcbb8d4f9f05c8899f417f50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a50df72582c7b893da8601f2c3d8fd4ac" id="r_a50df72582c7b893da8601f2c3d8fd4ac"><td class="memItemLeft" align="right" valign="top">static int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#a50df72582c7b893da8601f2c3d8fd4ac">P7</a></td></tr>
+<tr class="separator:a50df72582c7b893da8601f2c3d8fd4ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5106a0431562a07fb434cd3ee242195a" id="r_a5106a0431562a07fb434cd3ee242195a"><td class="memItemLeft" align="right" valign="top">static int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#a5106a0431562a07fb434cd3ee242195a">P8</a></td></tr>
+<tr class="separator:a5106a0431562a07fb434cd3ee242195a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2cb77e740af60ffbe2dc03099a012fe4" id="r_a2cb77e740af60ffbe2dc03099a012fe4"><td class="memItemLeft" align="right" valign="top">static int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#a2cb77e740af60ffbe2dc03099a012fe4">P9</a></td></tr>
+<tr class="separator:a2cb77e740af60ffbe2dc03099a012fe4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación de la lectura del GY-91, el AS5600 y la batería. </p>
+<dl class="section author"><dt>Autor</dt><dd>Erik Danilo Chavaco Hurtado, María Angélica Osorio Rincón </dd></dl>
+<dl class="section date"><dt>Fecha</dt><dd>2026-12 </dd></dl>
+
+<p class="definition">Definición en el archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+</div><h2 class="groupheader">Documentación de funciones</h2>
+<a id="ae93d600ac32cc434c2842653bb2d693a" name="ae93d600ac32cc434c2842653bb2d693a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae93d600ac32cc434c2842653bb2d693a">&#9670;&#160;</a></span>baro_leer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void baro_leer </td>
+          <td>(</td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>presion_hpa</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>temperatura_c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>altura_m</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lee el barómetro y calcula la altura relativa al punto de encendido. </p>
+<p>La primera llamada fija la presión de referencia (altura 0 m). </p><dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">presion_hpa</td><td>Presión [hPa]. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">temperatura_c</td><td>Temperatura [°C]. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">altura_m</td><td>Altura relativa [m]. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00108">108</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sensores_8c_ae93d600ac32cc434c2842653bb2d693a_cgraph.svg" width="224" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sensores_8c_ae93d600ac32cc434c2842653bb2d693a_icgraph.svg" width="196" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a6a35a73fcf321ade5aef2422fa0b120e" name="a6a35a73fcf321ade5aef2422fa0b120e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a35a73fcf321ade5aef2422fa0b120e">&#9670;&#160;</a></span>baro_leer_calibracion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void baro_leer_calibracion </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lee las 12 constantes de calibración del BMP280 (registros 0x88 a 0x9F). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00048">48</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sensores_8c_a6a35a73fcf321ade5aef2422fa0b120e_cgraph.svg" width="303" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sensores_8c_a6a35a73fcf321ade5aef2422fa0b120e_icgraph.svg" width="431" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ad9f679c41a0ba0859625c8531dcb4e3c" name="ad9f679c41a0ba0859625c8531dcb4e3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9f679c41a0ba0859625c8531dcb4e3c">&#9670;&#160;</a></span>bateria_leer_adc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t bateria_leer_adc </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lee el ADC de la batería. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Valor crudo de 12 bits (0..4095 = 0..3,3 V en el pin). </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00143">143</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sensores_8c_ad9f679c41a0ba0859625c8531dcb4e3c_icgraph.svg" width="244" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a6d61acfe814234b65ef692f2b551bd89" name="a6d61acfe814234b65ef692f2b551bd89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d61acfe814234b65ef692f2b551bd89">&#9670;&#160;</a></span>encoder_leer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t encoder_leer </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lee el ángulo del eje del motor. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Ángulo crudo de 12 bits: 0..4095 equivale a 0..360°. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00136">136</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sensores_8c_a6d61acfe814234b65ef692f2b551bd89_cgraph.svg" width="248" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sensores_8c_a6d61acfe814234b65ef692f2b551bd89_icgraph.svg" width="220" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aa501e2036fa13c53d6996e12cff8c0c0" name="aa501e2036fa13c53d6996e12cff8c0c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa501e2036fa13c53d6996e12cff8c0c0">&#9670;&#160;</a></span>escribir_reg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void escribir_reg </td>
+          <td>(</td>
+          <td class="paramtype">i2c_inst_t *&#160;</td>
+          <td class="paramname"><em>i2c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>dir</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>reg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>valor</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Escribe un registro de 8 bits en un dispositivo I2C. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i2c</td><td>Bus (i2c0 o i2c1). </td></tr>
+    <tr><td class="paramname">dir</td><td>Dirección I2C del dispositivo. </td></tr>
+    <tr><td class="paramname">reg</td><td>Registro. </td></tr>
+    <tr><td class="paramname">valor</td><td>Valor a escribir. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00022">22</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sensores_8c_aa501e2036fa13c53d6996e12cff8c0c0_icgraph.svg" width="368" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a239a7e806fff65a4835703bb4905cc5f" name="a239a7e806fff65a4835703bb4905cc5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a239a7e806fff65a4835703bb4905cc5f">&#9670;&#160;</a></span>imu_leer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void imu_leer </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>acel</em>[3], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>giro</em>[3]&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lee una muestra de la IMU. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">acel</td><td>Aceleración en X, Y, Z [g]. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">giro</td><td>Velocidad angular en X, Y, Z [°/s]. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00096">96</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sensores_8c_a239a7e806fff65a4835703bb4905cc5f_cgraph.svg" width="220" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sensores_8c_a239a7e806fff65a4835703bb4905cc5f_icgraph.svg" width="192" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a7f1c8139a962f6aa520f200c9a9ced6f" name="a7f1c8139a962f6aa520f200c9a9ced6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f1c8139a962f6aa520f200c9a9ced6f">&#9670;&#160;</a></span>leer_regs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void leer_regs </td>
+          <td>(</td>
+          <td class="paramtype">i2c_inst_t *&#160;</td>
+          <td class="paramname"><em>i2c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>dir</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>reg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *&#160;</td>
+          <td class="paramname"><em>datos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>n</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lee varios registros seguidos de un dispositivo I2C. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">i2c</td><td>Bus (i2c0 o i2c1). </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">dir</td><td>Dirección I2C del dispositivo. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">reg</td><td>Primer registro. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">datos</td><td>Buffer de destino. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">n</td><td>Número de bytes. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00035">35</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sensores_8c_a7f1c8139a962f6aa520f200c9a9ced6f_icgraph.svg" width="562" height="219"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ac8cccf87121deb5bf24fcd0c4e08043d" name="ac8cccf87121deb5bf24fcd0c4e08043d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8cccf87121deb5bf24fcd0c4e08043d">&#9670;&#160;</a></span>sensores_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sensores_init </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configura los buses I2C, la IMU, el barómetro, el AS5600 y el ADC. </p>
+<p>Imprime por USB el WHO_AM_I de la IMU y el ID del barómetro para verificar la conexión. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00057">57</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sensores_8c_ac8cccf87121deb5bf24fcd0c4e08043d_cgraph.svg" width="459" height="138"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sensores_8c_ac8cccf87121deb5bf24fcd0c4e08043d_icgraph.svg" width="222" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<h2 class="groupheader">Documentación de variables</h2>
+<a id="aa5a0a62e3c8558bb4fb851941f4f3ff3" name="aa5a0a62e3c8558bb4fb851941f4f3ff3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5a0a62e3c8558bb4fb851941f4f3ff3">&#9670;&#160;</a></span>P1</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t P1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00042">42</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+
+</div>
+</div>
+<a id="a258e716b3a32f4b76ddea96413f2ee0c" name="a258e716b3a32f4b76ddea96413f2ee0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a258e716b3a32f4b76ddea96413f2ee0c">&#9670;&#160;</a></span>P2</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t P2</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00043">43</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+
+</div>
+</div>
+<a id="a1f45fe2f47ce2e6a1da0ed08303da6cf" name="a1f45fe2f47ce2e6a1da0ed08303da6cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f45fe2f47ce2e6a1da0ed08303da6cf">&#9670;&#160;</a></span>P3</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t P3</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00043">43</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+
+</div>
+</div>
+<a id="aee9be98f6811afa548f0b5b90f3df9b7" name="aee9be98f6811afa548f0b5b90f3df9b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee9be98f6811afa548f0b5b90f3df9b7">&#9670;&#160;</a></span>P4</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t P4</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00043">43</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+
+</div>
+</div>
+<a id="ad473ffb639fab7054a7c3b5b7f91ccff" name="ad473ffb639fab7054a7c3b5b7f91ccff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad473ffb639fab7054a7c3b5b7f91ccff">&#9670;&#160;</a></span>P5</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t P5</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00043">43</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+
+</div>
+</div>
+<a id="a162d2864fcbb8d4f9f05c8899f417f50" name="a162d2864fcbb8d4f9f05c8899f417f50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a162d2864fcbb8d4f9f05c8899f417f50">&#9670;&#160;</a></span>P6</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t P6</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00043">43</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+
+</div>
+</div>
+<a id="a50df72582c7b893da8601f2c3d8fd4ac" name="a50df72582c7b893da8601f2c3d8fd4ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50df72582c7b893da8601f2c3d8fd4ac">&#9670;&#160;</a></span>P7</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t P7</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00043">43</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+
+</div>
+</div>
+<a id="a5106a0431562a07fb434cd3ee242195a" name="a5106a0431562a07fb434cd3ee242195a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5106a0431562a07fb434cd3ee242195a">&#9670;&#160;</a></span>P8</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t P8</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00043">43</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+
+</div>
+</div>
+<a id="a2cb77e740af60ffbe2dc03099a012fe4" name="a2cb77e740af60ffbe2dc03099a012fe4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cb77e740af60ffbe2dc03099a012fe4">&#9670;&#160;</a></span>P9</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t P9</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00043">43</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+
+</div>
+</div>
+<a id="aea6fe68ffb3ec093ee8abd48c0c10f61" name="aea6fe68ffb3ec093ee8abd48c0c10f61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea6fe68ffb3ec093ee8abd48c0c10f61">&#9670;&#160;</a></span>presion_inicial</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float presion_inicial = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Presión al encender, referencia de altura 0 m. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00045">45</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+
+</div>
+</div>
+<a id="ae1eece397f9aa6c0553cb3c5f162af0e" name="ae1eece397f9aa6c0553cb3c5f162af0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1eece397f9aa6c0553cb3c5f162af0e">&#9670;&#160;</a></span>T1</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t T1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00042">42</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+
+</div>
+</div>
+<a id="ac846c26bb908c51b5dd651b013e14fd1" name="ac846c26bb908c51b5dd651b013e14fd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac846c26bb908c51b5dd651b013e14fd1">&#9670;&#160;</a></span>T2</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t T2</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00043">43</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+
+</div>
+</div>
+<a id="ae81d8e64f8207807822e4516be5fd294" name="ae81d8e64f8207807822e4516be5fd294"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae81d8e64f8207807822e4516be5fd294">&#9670;&#160;</a></span>T3</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t T3</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00043">43</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

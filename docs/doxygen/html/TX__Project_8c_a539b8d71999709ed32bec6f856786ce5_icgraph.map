@@ -1,0 +1,7 @@
+<map id="pwm_timer_isr" name="pwm_timer_isr">
+<area shape="rect" id="Node000001" title="ISR del timer PWM: se ejecuta cada 1 ms." alt="" coords="280,5,399,31"/>
+<area shape="rect" id="Node000002" href="$TX__Project_8c.html#a9edb17317ec2bc35af83afc3c8e1aa55" title="Configura el slice PWM de GP2 como temporizador con IRQ cada 1 ms." alt="" coords="108,5,232,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="266,21,232,21,232,15,266,15"/>
+<area shape="rect" id="Node000003" href="$TX__Project_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Programa principal del TX." alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
