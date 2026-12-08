@@ -38,6 +38,7 @@
 #define MS_POR_ENVIO   100     /**< Periodo de transmisión: 100 ms = 10 tramas por segundo (RNF-01). */
 #define ALFA           0.998f  /**< Filtro complementario: peso del giroscopio por muestra (constante de tiempo ≈ 0,5 s). */
 #define SENTIDO_GIRO   1       /**< Poner -1 si con el motor girando las RPM salen en 0 o sin sentido. */
+#define RPM_MINIMO     100     /**< Por debajo de este valor se envía 0 RPM (motor quieto). */
 
 /** @brief Registro de banderas de eventos: las levantan las ISR y las atiende el lazo principal. */
 typedef union {
@@ -217,7 +218,7 @@ int main(void) {
     uint32_t suma_bat = 0;                      // Suma de lecturas del ADC de la batería
     int muestras = 0;
     uint16_t angulo_anterior = encoder_leer();  // Última lectura del encoder (0..4095)
-    uint32_t pasos = 0;                         // Pasos que avanzó el motor desde el último envío
+    int32_t pasos = 0;                          // Pasos que avanzó el motor desde el último envío
     uint8_t tramas_a_corromper = 0;             // Pendientes de la prueba PR-01
 
     while (1) {
@@ -225,11 +226,14 @@ int main(void) {
 
             // 1. Cada 1 ms: encoder, IMU y batería
             if (gFlags.B.tick1ms) {
-                // Encoder: cuánto avanzó el eje (el motor gira en un solo sentido).
+                // Encoder: cuánto avanzó el eje desde la lectura anterior.
                 // "& 0x0FFF" deja el avance entre 0 y 4095 aunque el ángulo pase de 4095 a 0.
+                // Un avance de 3584 o más es en realidad un pequeño retroceso (ruido con el motor
+                // quieto): se resta, así el ruido hacia adelante y hacia atrás se cancela.
                 uint16_t angulo = encoder_leer();
-                uint16_t avance = (SENTIDO_GIRO * ((int)angulo - (int)angulo_anterior)) & 0x0FFF;
-                if (avance < 4000) pasos += avance;   // Más de 4000 = pequeño retroceso por ruido (motor quieto)
+                int32_t avance = (SENTIDO_GIRO * ((int)angulo - (int)angulo_anterior)) & 0x0FFF;
+                if (avance >= 3584) avance -= 4096;
+                pasos += avance;
                 angulo_anterior = angulo;
 
                 // IMU: quitar el sesgo del giroscopio, acumular para el promedio y actualizar el filtro
@@ -267,6 +271,7 @@ int main(void) {
 
                 // RPM: 4096 pasos = 1 vuelta; vueltas en 100 ms x (60000 / 100) = vueltas por minuto
                 float rpm = pasos / 4096.0f * (60000.0f / MS_POR_ENVIO);
+                if (rpm < RPM_MINIMO) rpm = 0;        // Ruido o motor quieto
                 paquete.rpm = (rpm > 65535.0f) ? 65535 : (uint16_t)lroundf(rpm);
 
                 // Batería: promedio del ADC -> voltios en el pin -> voltios de la batería

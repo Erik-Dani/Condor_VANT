@@ -5,7 +5,7 @@ var indexSectionsWithContent =
   2: "cprst",
   3: "_abcdefgilmpst",
   4: "_bdgptw",
-  5: "abgimps",
+  5: "abgimprs",
   6: "cdfv–"
 };
 
