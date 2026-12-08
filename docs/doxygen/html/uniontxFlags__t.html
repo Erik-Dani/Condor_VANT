@@ -76,7 +76,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Registro de banderas de eventos: las levantan las ISR y las atiende el lazo principal.  
+<p>Banderas de eventos: las levantan las IRQ y las atiende main.  
  <a href="uniontxFlags__t.html#details">Más...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -87,21 +87,23 @@ Campos de datos</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aae36179d9e4c2cd772adf6753d71e827" id="r_aae36179d9e4c2cd772adf6753d71e827"><td class="memItemLeft" >&#160;&#160;&#160;bool&#160;&#160;&#160;<a class="el" href="uniontxFlags__t.html#a1dba0166c6d623983faa12b8ec853a9f">tick1ms</a>: 1&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:aae36179d9e4c2cd772adf6753d71e827"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac5101ffe7c9da85d13f5ab6daf0afa28" id="r_ac5101ffe7c9da85d13f5ab6daf0afa28"><td class="memItemLeft" >&#160;&#160;&#160;bool&#160;&#160;&#160;<a class="el" href="uniontxFlags__t.html#a4e09416a59becc3555e5b50472489227">tick10ms</a>: 1&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:ac5101ffe7c9da85d13f5ab6daf0afa28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a244b13b73dc465ffdd01c1c6b88da42b" id="r_a244b13b73dc465ffdd01c1c6b88da42b"><td class="memItemLeft" >&#160;&#160;&#160;bool&#160;&#160;&#160;<a class="el" href="uniontxFlags__t.html#a18ac0464e5f5dc22f94bdbaee7f7452b">tick100ms</a>: 1&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a244b13b73dc465ffdd01c1c6b88da42b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2c9915b2d38e88cb61dabb0ebf3f3c96" id="r_a2c9915b2d38e88cb61dabb0ebf3f3c96"><td class="memItemLeft" >&#160;&#160;&#160;bool&#160;&#160;&#160;<a class="el" href="uniontxFlags__t.html#af3e8cbdd1d5f94b233fb5a6ee7529731">timerTxStart</a>: 1&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:a2c9915b2d38e88cb61dabb0ebf3f3c96"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae9809abd09a8eaa19cc08f6a6a3e936d" id="r_ae9809abd09a8eaa19cc08f6a6a3e936d"><td class="memItemLeft" >&#160;&#160;&#160;bool&#160;&#160;&#160;<a class="el" href="uniontxFlags__t.html#a56242b8133d659371982e840accc91d3">dio1TxDone</a>: 1&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:ae9809abd09a8eaa19cc08f6a6a3e936d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad808a7277bfac7556fe2a864688a224c" id="r_ad808a7277bfac7556fe2a864688a224c"><td class="memItemLeft" >&#160;&#160;&#160;bool&#160;&#160;&#160;<a class="el" href="uniontxFlags__t.html#ab37467f3663565fd198df2ae1c047e2a">botonError</a>: 1&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:ad808a7277bfac7556fe2a864688a224c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3c04fe3d13d7212f948bc20781ab9ae0" id="r_a3c04fe3d13d7212f948bc20781ab9ae0"><td class="memItemLeft" >&#160;&#160;&#160;uint8_t&#160;&#160;&#160;: 4&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a3c04fe3d13d7212f948bc20781ab9ae0" id="r_a3c04fe3d13d7212f948bc20781ab9ae0"><td class="memItemLeft" >&#160;&#160;&#160;uint8_t&#160;&#160;&#160;: 3&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:a3c04fe3d13d7212f948bc20781ab9ae0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab619745bf916924d2c63b8d522d0820a" id="r_ab619745bf916924d2c63b8d522d0820a"><td class="memItemLeft" valign="top">}&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="uniontxFlags__t.html#ab619745bf916924d2c63b8d522d0820a">B</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:ab619745bf916924d2c63b8d522d0820a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
-<div class="textblock"><p>Registro de banderas de eventos: las levantan las ISR y las atiende el lazo principal. </p>
+<div class="textblock"><p>Banderas de eventos: las levantan las IRQ y las atiende main. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00044">44</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00033">33</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
 </div><h2 class="groupheader">Documentación de campos</h2>
 <a id="a3ad9630840eb5df1395621341d4daa9d" name="a3ad9630840eb5df1395621341d4daa9d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3ad9630840eb5df1395621341d4daa9d">&#9670;&#160;</a></span>__pad0__</h2>
@@ -116,7 +118,7 @@ Campos de datos</h2></td></tr>
 </div><div class="memdoc">
 <p>Bits sin usar. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00051">51</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00041">41</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
 
 </div>
 </div>
@@ -135,23 +137,6 @@ Campos de datos</h2></td></tr>
 
 </div>
 </div>
-<a id="ab37467f3663565fd198df2ae1c047e2a" name="ab37467f3663565fd198df2ae1c047e2a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab37467f3663565fd198df2ae1c047e2a">&#9670;&#160;</a></span>botonError</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool txFlags_t::botonError</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Botón: se pidió inyectar tramas corruptas. </p>
-
-<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00050">50</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
-
-</div>
-</div>
 <a id="a56242b8133d659371982e840accc91d3" name="a56242b8133d659371982e840accc91d3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a56242b8133d659371982e840accc91d3">&#9670;&#160;</a></span>dio1TxDone</h2>
 
@@ -165,7 +150,41 @@ Campos de datos</h2></td></tr>
 </div><div class="memdoc">
 <p>DIO1: el LoRa terminó de transmitir. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00049">49</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00040">40</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+
+</div>
+</div>
+<a id="a18ac0464e5f5dc22f94bdbaee7f7452b" name="a18ac0464e5f5dc22f94bdbaee7f7452b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18ac0464e5f5dc22f94bdbaee7f7452b">&#9670;&#160;</a></span>tick100ms</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool txFlags_t::tick100ms</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Timer: toca leer el barómetro y calcular las RPM. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00038">38</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+
+</div>
+</div>
+<a id="a4e09416a59becc3555e5b50472489227" name="a4e09416a59becc3555e5b50472489227"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e09416a59becc3555e5b50472489227">&#9670;&#160;</a></span>tick10ms</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool txFlags_t::tick10ms</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Timer: toca leer la IMU. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00037">37</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
 
 </div>
 </div>
@@ -180,9 +199,9 @@ Campos de datos</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Timer: toca leer encoder, IMU y batería. </p>
+<p>Timer: toca leer el encoder. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00047">47</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00036">36</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
 
 </div>
 </div>
@@ -197,9 +216,9 @@ Campos de datos</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Timer: toca transmitir una trama. </p>
+<p>Timer: toca transmitir un paquete. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00048">48</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00039">39</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
 
 </div>
 </div>
@@ -216,7 +235,7 @@ Campos de datos</h2></td></tr>
 </div><div class="memdoc">
 <p>Todas las banderas juntas (distinto de 0 = hay trabajo). </p>
 
-<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00045">45</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00034">34</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
 
 </div>
 </div>

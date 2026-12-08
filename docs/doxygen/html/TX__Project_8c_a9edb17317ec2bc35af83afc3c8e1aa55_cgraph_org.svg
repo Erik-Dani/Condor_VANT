@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="TX__Project_8c.html#a539b8d71999709ed32bec6f856786ce5" target="_top" xlink:title="ISR del timer PWM: se ejecuta cada 1 ms.">
+<g id="a_Node000002"><a xlink:href="TX__Project_8c.html#a539b8d71999709ed32bec6f856786ce5" target="_top" xlink:title="ISR del timer PWM: se ejecuta cada 1 ms y levanta las banderas de cada tarea.">
 <polygon fill="white" stroke="#666666" points="218,-19 129,-19 129,0 218,0 218,-19"/>
 <text text-anchor="middle" x="173.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">pwm_timer_isr</text>
 </a>

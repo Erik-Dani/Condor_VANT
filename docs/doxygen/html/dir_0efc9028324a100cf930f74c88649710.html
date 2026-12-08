@@ -80,19 +80,28 @@ $(function() {
 <div class="dynheader">
 Gráfico de dependencias de directorios de TX_Project:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="dir_0efc9028324a100cf930f74c88649710_dep.svg" width="144" height="178"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="dir_0efc9028324a100cf930f74c88649710_dep.svg" width="144" height="104"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="files" name="files"></a>
 Archivos</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><a href="TX__Project_2paquete_8h_source.html"><span class="icondoc"></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_2paquete_8h.html">paquete.h</a></td></tr>
+<tr class="memdesc:TX__Project_2paquete_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Datos que viajan por LoRa del TX al RX. <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><a href="sensores_8c_source.html"><span class="icondoc"></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html">sensores.c</a></td></tr>
-<tr class="memdesc:sensores_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Implementación de la lectura del GY-91, el AS5600 y la batería. <br /></td></tr>
+<tr class="memdesc:sensores_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lectura por polling (I2C) del GY-91 (IMU MPU9250/6500 + barómetro BMP280) y del encoder AS5600. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><a href="sensores_8h_source.html"><span class="icondoc"></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8h.html">sensores.h</a></td></tr>
-<tr class="memdesc:sensores_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lectura de los sensores de a bordo: GY-91 (IMU MPU9250/6500 + barómetro BMP280), encoder magnético AS5600 en el eje del motor y tensión de la batería por ADC. <br /></td></tr>
+<tr class="memdesc:sensores_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lectura por polling (I2C) del GY-91 (IMU + barómetro) y del encoder AS5600. <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><a href="TX__Project_2sx1262__driver_8c_source.html"><span class="icondoc"></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_2sx1262__driver_8c.html">sx1262_driver.c</a></td></tr>
+<tr class="memdesc:TX__Project_2sx1262__driver_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Implementación del driver del SX1262: capa de bajo nivel (SPI, BUSY, RESET) y configuración de alto nivel para transmisión y recepción LoRa. <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><a href="TX__Project_2sx1262__driver_8h_source.html"><span class="icondoc"></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_2sx1262__driver_8h.html">sx1262_driver.h</a></td></tr>
+<tr class="memdesc:TX__Project_2sx1262__driver_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Driver del transceptor LoRa SX1262 (módulo LR30-A del kit DX-LR30-900M22SP) por SPI0. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><a href="TX__Project_8c_source.html"><span class="icondoc"></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TX__Project_8c.html">TX_Project.c</a></td></tr>
-<tr class="memdesc:TX__Project_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Firmware de a bordo (TX) de Cóndor – VANT: adquiere los sensores y transmite la telemetría por LoRa. <br /></td></tr>
+<tr class="memdesc:TX__Project_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">TX del Cóndor – VANT: lee la IMU, el barómetro y el encoder y envía un paquete por LoRa. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 </div><!-- contents -->

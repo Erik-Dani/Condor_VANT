@@ -1,10 +1,8 @@
 var searchData=
 [
-  ['a2212_205t_202450kv_0',['RPM del motor (A2212/5T 2450KV)',['../index.html#autotoc_md6',1,'']]],
-  ['a_5fint16_1',['a_int16',['../TX__Project_8c.html#a1154b915ae6dd4cb902f54713a17ff2d',1,'TX_Project.c']]],
-  ['alfa_2',['ALFA',['../TX__Project_8c.html#ad22c94c78a741ad767300c9b586ac4f8',1,'TX_Project.c']]],
-  ['arquitectura_3a_20interrupciones_20polling_3',['Arquitectura: interrupciones + polling',['../index.html#autotoc_md1',1,'']]],
-  ['as5600_5faddr_4',['AS5600_ADDR',['../sensores_8h.html#a79c944624e3af027bb19525848f96b47',1,'sensores.h']]],
-  ['as5600_5fscl_5',['AS5600_SCL',['../sensores_8h.html#a2dce909d5af339d1227b4604c3bd0417',1,'sensores.h']]],
-  ['as5600_5fsda_6',['AS5600_SDA',['../sensores_8h.html#abafde65ea9b824d8ceab6cdb7cf232d8',1,'sensores.h']]]
+  ['b_0',['b',['../uniontxFlags__t.html#ab619745bf916924d2c63b8d522d0820a',1,'txFlags_t::B'],['../unionrxFlags__t.html#ac70aa16b3b5df2664909ec88b919d496',1,'rxFlags_t::B']]],
+  ['baro_5faddr_1',['BARO_ADDR',['../sensores_8h.html#a26d7b33580d0192f1c28372f6411f27c',1,'sensores.h']]],
+  ['baro_5fleer_2',['baro_leer',['../sensores_8c.html#aee1add1023cf95c08a2940f9f040a2fe',1,'baro_leer(paquete_t *p):&#160;sensores.c'],['../sensores_8h.html#aee1add1023cf95c08a2940f9f040a2fe',1,'baro_leer(paquete_t *p):&#160;sensores.c']]],
+  ['baro_5fleer_5fcalibracion_3',['baro_leer_calibracion',['../sensores_8c.html#a6a35a73fcf321ade5aef2422fa0b120e',1,'sensores.c']]],
+  ['bytes_4',['Paquete de telemetría (54 bytes)',['../index.html#autotoc_md4',1,'']]]
 ];

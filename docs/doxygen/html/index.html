@@ -75,43 +75,43 @@ $(function() {
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="mainpage"></a> Firmware en C (Pico SDK 2.x) para dos Raspberry Pi Pico:</p>
 <ul>
-<li><b>TX (a bordo):</b> lee la IMU y el barómetro del GY-91, el encoder AS5600 del motor y la tensión de la batería; filtra, arma una trama de 32 bytes con CRC-16 y la transmite por LoRa (SX1262) 10 veces por segundo.</li>
-<li><b>RX (estación base):</b> recibe la trama, verifica el CRC-16, descarta las tramas corruptas y envía las válidas al computador por USB, donde las muestra el panel de vuelo.</li>
+<li><b>TX (a bordo):</b> lee la IMU y el barómetro del GY-91 y el encoder AS5600 del motor; filtra el roll y el pitch y transmite un paquete por LoRa (SX1262) cada 500 ms.</li>
+<li><b>RX (estación base):</b> recibe el paquete y lo envía al computador por USB, donde lo muestra el panel de vuelo.</li>
 </ul>
 <h1><a class="anchor" id="autotoc_md0"></a>
 Estructura</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Carpeta / archivo   </th><th class="markdownTableHeadNone">Contenido    </th></tr>
+<th class="markdownTableHeadNone">Archivo   </th><th class="markdownTableHeadNone">Contenido    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code><a class="el" href="TX__Project_8c.html" title="Firmware de a bordo (TX) de Cóndor – VANT: adquiere los sensores y transmite la telemetría por LoRa.">TX_Project/TX_Project.c</a></code>   </td><td class="markdownTableBodyNone">Programa del TX: ISR, banderas, filtro complementario, armado y envío de la trama    </td></tr>
+<td class="markdownTableBodyNone"><code><a class="el" href="TX__Project_8c.html" title="TX del Cóndor – VANT: lee la IMU, el barómetro y el encoder y envía un paquete por LoRa.">TX_Project/TX_Project.c</a></code>   </td><td class="markdownTableBodyNone">Programa del TX: ISR, banderas, filtro complementario, RPM y envío del paquete    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code><a class="el" href="sensores_8c.html" title="Implementación de la lectura del GY-91, el AS5600 y la batería.">TX_Project/sensores.c</a>/.h</code>   </td><td class="markdownTableBodyNone">GY-91 (IMU + BMP280), AS5600 y ADC de la batería    </td></tr>
+<td class="markdownTableBodyNone"><code><a class="el" href="sensores_8c.html" title="Lectura por polling (I2C) del GY-91 (IMU MPU9250/6500 + barómetro BMP280) y del encoder AS5600.">TX_Project/sensores.c</a>/.h</code>   </td><td class="markdownTableBodyNone">GY-91 (IMU MPU9250/6500 + BMP280) y AS5600 por I2C    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code><a class="el" href="RX__Project_8c.html" title="Firmware de la estación base (RX) de Cóndor – VANT: recibe las tramas LoRa, verifica su CRC-16 y enví...">RX_Project/RX_Project.c</a></code>   </td><td class="markdownTableBodyNone">Programa del RX: recepción, verificación del CRC y salida por USB    </td></tr>
+<td class="markdownTableBodyNone"><code><a class="el" href="RX__Project_8c.html" title="RX del Cóndor – VANT: recibe los paquetes LoRa y los envía por USB al panel de vuelo.">RX_Project/RX_Project.c</a></code>   </td><td class="markdownTableBodyNone">Programa del RX: recepción y salida por USB    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code><a class="el" href="paquete_8h.html" title="Formato de la trama de telemetría que viaja por LoRa del TX al RX.">comun/paquete.h</a></code>   </td><td class="markdownTableBodyNone">Formato de la trama (compartido por TX y RX)    </td></tr>
+<td class="markdownTableBodyNone"><code>paquete.h</code> (en los dos)   </td><td class="markdownTableBodyNone">Formato del paquete. Debe ser igual en TX y RX    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code><a class="el" href="crc16_8c.html" title="Implementación bit a bit del CRC-16/CCITT (polinomio 0x1021, inicio 0xFFFF).">comun/crc16.c</a>/.h</code>   </td><td class="markdownTableBodyNone">CRC-16/CCITT (compartido)    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code><a class="el" href="sx1262__driver_8c.html" title="Implementación del driver del SX1262: capa de bajo nivel (SPI, BUSY, RESET) y configuración de alto n...">comun/sx1262_driver.c</a>/.h</code>   </td><td class="markdownTableBodyNone">Driver del SX1262 por SPI (compartido)   </td></tr>
+<td class="markdownTableBodyNone"><code>sx1262_driver.c/.h</code> (en los dos)   </td><td class="markdownTableBodyNone">Driver del SX1262 por SPI (versión original, sin cambios en el código)   </td></tr>
 </table>
 <h1><a class="anchor" id="autotoc_md1"></a>
 Arquitectura: interrupciones + polling</h1>
-<p>Las rutinas de interrupción <b>solo levantan banderas</b> en una unión <code><a class="el" href="uniontxFlags__t.html" title="Registro de banderas de eventos: las levantan las ISR y las atiende el lazo principal.">txFlags_t</a></code> / <code><a class="el" href="unionrxFlags__t.html" title="Registro de banderas de eventos: las levanta la ISR y las atiende el lazo principal.">rxFlags_t</a></code>. El lazo principal revisa las banderas una por una (polling), hace el trabajo y las baja dentro de una sección crítica (<code>save_and_disable_interrupts</code> / <code>restore_interrupts</code>). Sin banderas, la CPU duerme con <code>__wfi()</code>.</p>
+<p>Las rutinas de interrupción <b>solo levantan banderas</b> en una unión <code><a class="el" href="uniontxFlags__t.html" title="Banderas de eventos: las levantan las IRQ y las atiende main.">txFlags_t</a></code> / <code><a class="el" href="unionrxFlags__t.html" title="Banderas de eventos: las levanta la IRQ y las atiende main.">rxFlags_t</a></code>. El lazo principal revisa las banderas una por una (polling), hace el trabajo y las baja dentro de una sección crítica (<code>save_and_disable_interrupts</code> / <code>restore_interrupts</code>). Sin banderas, la CPU duerme con <code>__wfi()</code>.</p>
 <h2><a class="anchor" id="autotoc_md2"></a>
 TX</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">IRQ   </th><th class="markdownTableHeadNone">Bandera   </th><th class="markdownTableHeadNone">Trabajo en el lazo principal    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Timer PWM (GP2), cada 1 ms   </td><td class="markdownTableBodyNone"><code>tick1ms</code>   </td><td class="markdownTableBodyNone">Lee encoder, IMU y batería; acumula promedios; actualiza el filtro complementario    </td></tr>
+<td class="markdownTableBodyNone">Timer PWM (GP2), cada 1 ms   </td><td class="markdownTableBodyNone"><code>tick1ms</code>   </td><td class="markdownTableBodyNone">Lee el encoder y suma los pasos que avanzó el eje    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Timer PWM, cada 100 ms   </td><td class="markdownTableBodyNone"><code>timerTxStart</code>   </td><td class="markdownTableBodyNone">Promedios, RPM, barómetro, escalado a enteros, CRC-16 y envío por LoRa    </td></tr>
+<td class="markdownTableBodyNone">Timer PWM, cada 10 ms   </td><td class="markdownTableBodyNone"><code>tick10ms</code>   </td><td class="markdownTableBodyNone">Lee la IMU, quita el sesgo del giroscopio, acumula promedios y actualiza el filtro    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">GPIO DIO1 (GP22)   </td><td class="markdownTableBodyNone"><code>dio1TxDone</code>   </td><td class="markdownTableBodyNone">Cierra la transmisión y reactiva la IRQ de DIO1    </td></tr>
+<td class="markdownTableBodyNone">Timer PWM, cada 100 ms   </td><td class="markdownTableBodyNone"><code>tick100ms</code>   </td><td class="markdownTableBodyNone">Promedios de la IMU, RPM y barómetro    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">GPIO botón (GP12)   </td><td class="markdownTableBodyNone"><code>botonError</code>   </td><td class="markdownTableBodyNone">Programa tramas corruptas para la prueba de descarte por CRC (PR-01)   </td></tr>
+<td class="markdownTableBodyNone">Timer PWM, cada 500 ms   </td><td class="markdownTableBodyNone"><code>timerTxStart</code>   </td><td class="markdownTableBodyNone">Envía el paquete por LoRa    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">GPIO DIO1 (GP22)   </td><td class="markdownTableBodyNone"><code>dio1TxDone</code>   </td><td class="markdownTableBodyNone">Cierra la transmisión y reactiva la IRQ de DIO1   </td></tr>
 </table>
 <h2><a class="anchor" id="autotoc_md3"></a>
 RX</h2>
@@ -119,22 +119,23 @@ RX</h2>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">IRQ   </th><th class="markdownTableHeadNone">Bandera   </th><th class="markdownTableHeadNone">Trabajo en el lazo principal    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">GPIO DIO1 (GP22)   </td><td class="markdownTableBodyNone"><code>dio1RxDone</code>   </td><td class="markdownTableBodyNone">Lee la trama, verifica el CRC-16 y la imprime o la descarta (contador)   </td></tr>
+<td class="markdownTableBodyNone">GPIO DIO1 (GP22)   </td><td class="markdownTableBodyNone"><code>dio1RxDone</code>   </td><td class="markdownTableBodyNone">Lee el paquete del SX1262, lo imprime por USB y parpadea el LED   </td></tr>
 </table>
+<p>Al reactivar la IRQ de DIO1 se revisa el nivel del pin: si quedó en alto (llegó otro evento mientras la IRQ estaba apagada) se vuelve a levantar la bandera, para no perder el aviso.</p>
 <h1><a class="anchor" id="autotoc_md4"></a>
-Trama de telemetría (32 bytes)</h1>
-<p>Ver <code>paquete_t</code> en <code><a class="el" href="paquete_8h.html" title="Formato de la trama de telemetría que viaja por LoRa del TX al RX.">paquete.h</a></code>. Enteros escalados: aceleración en mg, giro en 0,1 °/s, vector "arriba" × 10000, presión en 0,1 hPa, temperatura en 0,01 °C, altura en cm, RPM y batería en mV. Los dos últimos bytes son el CRC-16 de los 30 anteriores. Con LoRa SF7 / BW 125 kHz tarda 76 ms en el aire.</p>
+Paquete de telemetría (54 bytes)</h1>
+<p>Ver <code>paquete_t</code> en <code>paquete.h</code>: número de paquete y valores <code>float</code> de aceleración [g], velocidad angular [°/s], vector "arriba" filtrado, presión [hPa], temperatura [°C], altura [m] y RPM. Con LoRa SF7 / BW 125 kHz tarda unos 107 ms en el aire.</p>
 <h1><a class="anchor" id="autotoc_md5"></a>
-Filtrado contra la vibración del motor</h1>
+Roll y pitch: filtrado contra la vibración del motor</h1>
 <ol type="1">
 <li>Filtro pasa-bajos interno de la IMU a ~20 Hz.</li>
 <li>Calibración del sesgo del giroscopio al encender (1 s, avión quieto).</li>
-<li>Promedio de ~100 muestras por trama (IMU a 1 kHz).</li>
-<li>Filtro complementario a 1 kHz sobre el vector "arriba": giroscopio (suave) + 0,2 % de acelerómetro por muestra (sin deriva).</li>
+<li>Filtro complementario a 100 Hz sobre el vector "arriba": el giroscopio lo hace girar (suave) y el acelerómetro lo corrige un 2 % hacia la gravedad (sin deriva). Las muestras lejos de 1 g no se usan.</li>
+<li>El panel calcula el roll y el pitch a partir de ese vector.</li>
 </ol>
 <h1><a class="anchor" id="autotoc_md6"></a>
 RPM del motor (A2212/5T 2450KV)</h1>
-<p>El AS5600 entrega 4096 pasos por vuelta. Cada 1 ms se suma el avance del eje, tomado módulo 4096 (<code>&amp; 0x0FFF</code>). Un avance de 3584 pasos o más se interpreta como un pequeño retroceso y se resta: así el ruido del sensor con el motor quieto se cancela en lugar de acumularse. Se pueden medir hasta unas 52 000 RPM (el motor llega a ~20 600 RPM con 2S). RPM = pasos / 4096 × (60000 / 100); por debajo de 100 RPM se envía 0.</p>
+<p>El AS5600 entrega 4096 pasos por vuelta. Cada 1 ms se suma el avance del eje con signo (corrigiendo el salto de 4095 a 0), así el ruido del sensor con el motor quieto se cancela. Cada 100 ms: RPM = |pasos| / 4096 × 600, que es proporcional a la velocidad de giro. Por debajo de 100 RPM se envía 0. Mide hasta unas 30 000 RPM (el motor llega a ~20 600 RPM con 2S).</p>
 <h1><a class="anchor" id="autotoc_md7"></a>
 Compilar</h1>
 <p>Abrir <code>TX_Project</code> o <code>RX_Project</code> en VS Code con la extensión Raspberry Pi Pico y compilar, o desde la terminal:</p>

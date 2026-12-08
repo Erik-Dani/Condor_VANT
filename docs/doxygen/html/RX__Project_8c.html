@@ -83,7 +83,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Firmware de la estación base (RX) de Cóndor – VANT: recibe las tramas LoRa, verifica su CRC-16 y envía las válidas al computador por USB.  
+<p>RX del Cóndor – VANT: recibe los paquetes LoRa y los envía por USB al panel de vuelo.  
 <a href="#details">Más...</a></p>
 <div class="textblock"><code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
@@ -92,9 +92,8 @@ $(function() {
 <code>#include &quot;pico/stdlib.h&quot;</code><br />
 <code>#include &quot;hardware/gpio.h&quot;</code><br />
 <code>#include &quot;hardware/sync.h&quot;</code><br />
-<code>#include &quot;<a class="el" href="sx1262__driver_8h_source.html">sx1262_driver.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="paquete_8h_source.html">paquete.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="crc16_8h_source.html">crc16.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="RX__Project_2sx1262__driver_8h_source.html">sx1262_driver.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="RX__Project_2paquete_8h_source.html">paquete.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Gráfico de dependencias incluidas en RX_Project.c:</div>
 <div class="dyncontent">
@@ -106,7 +105,7 @@ Gráfico de dependencias incluidas en RX_Project.c:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Estructuras de datos</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">union &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="unionrxFlags__t.html">rxFlags_t</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registro de banderas de eventos: las levanta la ISR y las atiende el lazo principal.  <a href="unionrxFlags__t.html#details">Más...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Banderas de eventos: las levanta la IRQ y las atiende main.  <a href="unionrxFlags__t.html#details">Más...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
@@ -117,14 +116,11 @@ defines</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Funciones</h2></td></tr>
 <tr class="memitem:a4fb0d69b6880c7571dfe1a80cb5dcfa6" id="r_a4fb0d69b6880c7571dfe1a80cb5dcfa6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RX__Project_8c.html#a4fb0d69b6880c7571dfe1a80cb5dcfa6">dio1Callback</a> (uint gpio, uint32_t events)</td></tr>
-<tr class="memdesc:a4fb0d69b6880c7571dfe1a80cb5dcfa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">ISR de DIO1: el SX1262 recibió una trama (RxDone).  <br /></td></tr>
+<tr class="memdesc:a4fb0d69b6880c7571dfe1a80cb5dcfa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">ISR de DIO1: avisa que llegó un paquete (RxDone).  <br /></td></tr>
 <tr class="separator:a4fb0d69b6880c7571dfe1a80cb5dcfa6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a85c28cfb1818e4d062c6ed50976ddcc7" id="r_a85c28cfb1818e4d062c6ed50976ddcc7"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RX__Project_8c.html#a85c28cfb1818e4d062c6ed50976ddcc7">interrupts_init</a> (void)</td></tr>
 <tr class="memdesc:a85c28cfb1818e4d062c6ed50976ddcc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Habilita la IRQ de DIO1.  <br /></td></tr>
 <tr class="separator:a85c28cfb1818e4d062c6ed50976ddcc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae65ed86c0acb9dff294ad17134445942" id="r_ae65ed86c0acb9dff294ad17134445942"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RX__Project_8c.html#ae65ed86c0acb9dff294ad17134445942">imprimir_trama</a> (const <a class="el" href="paquete_8h.html#aff79e3e62ae0be44f2affc130d158d2e">paquete_t</a> *p, uint32_t descartadas)</td></tr>
-<tr class="memdesc:ae65ed86c0acb9dff294ad17134445942"><td class="mdescLeft">&#160;</td><td class="mdescRight">Envía por USB una trama válida, convertida a unidades físicas.  <br /></td></tr>
-<tr class="separator:ae65ed86c0acb9dff294ad17134445942"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a840291bc02cba5474a4cb46a9b9566fe" id="r_a840291bc02cba5474a4cb46a9b9566fe"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RX__Project_8c.html#a840291bc02cba5474a4cb46a9b9566fe">main</a> (void)</td></tr>
 <tr class="memdesc:a840291bc02cba5474a4cb46a9b9566fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Programa principal del RX.  <br /></td></tr>
 <tr class="separator:a840291bc02cba5474a4cb46a9b9566fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -135,18 +131,12 @@ Variables</h2></td></tr>
 <tr class="separator:a9edf21bbb5172e7f826c094e26ad3d81"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
-<div class="textblock"><p>Firmware de la estación base (RX) de Cóndor – VANT: recibe las tramas LoRa, verifica su CRC-16 y envía las válidas al computador por USB. </p>
-<p>Arquitectura: interrupciones (IRQ) + polling.</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">IRQ   </th><th class="markdownTableHeadNone">Bandera   </th><th class="markdownTableHeadNone">Trabajo en main    </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">GPIO DIO1 (GP22)   </td><td class="markdownTableBodyNone">dio1RxDone   </td><td class="markdownTableBodyNone">Lee la trama, verifica el CRC, la imprime o la descarta   </td></tr>
-</table>
-<p>Línea que se envía por USB por cada trama válida (la lee el panel de vuelo): </p><div class="fragment"><div class="line">[RX #12] a=(0.010, -0.020, 1.000) g | w=(0.3, -0.1, 0.2) deg/s | v=(0.0100, -0.0200, 0.9998) | P=851.8 hPa T=28.80 C h=0.76 m | rpm=12500 | bat=7.85 V | desc=0</div>
-</div><!-- fragment --><p> Por cada trama descartada (RF-06): </p><div class="fragment"><div class="line">[RX] Trama descartada: CRC no coincide | desc=1</div>
-</div><!-- fragment --><dl class="section author"><dt>Autor</dt><dd>Erik Danilo Chavaco Hurtado, María Angélica Osorio Rincón </dd></dl>
-<dl class="section date"><dt>Fecha</dt><dd>2026-12 </dd></dl>
+<div class="textblock"><p>RX del Cóndor – VANT: recibe los paquetes LoRa y los envía por USB al panel de vuelo. </p>
+<p>Estructura IRQ + polling (igual que la versión original):</p><ul>
+<li>La ISR de DIO1 solo levanta una bandera en <a class="el" href="TX__Project_8c.html#a8e895d281d2a92e35db3eadb1922dea9">gFlags</a>.</li>
+<li>main la atiende, imprime el paquete y la baja.</li>
+<li>Sin banderas pendientes, el Pico duerme con __wfi() hasta la siguiente IRQ. </li>
+</ul>
 
 <p class="definition">Definición en el archivo <a class="el" href="RX__Project_8c_source.html">RX_Project.c</a>.</p>
 </div><h2 class="groupheader">Documentación de «define»</h2>
@@ -161,9 +151,9 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>LED de la placa del Pico: cambia de estado con cada trama válida. </p>
+<p>LED de la placa del Pico: cambia de estado con cada paquete. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project_8c_source.html#l00037">37</a> del archivo <a class="el" href="RX__Project_8c_source.html">RX_Project.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project_8c_source.html#l00022">22</a> del archivo <a class="el" href="RX__Project_8c_source.html">RX_Project.c</a>.</p>
 
 </div>
 </div>
@@ -194,7 +184,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>ISR de DIO1: el SX1262 recibió una trama (RxDone). </p>
+<p>ISR de DIO1: avisa que llegó un paquete (RxDone). </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">gpio</td><td>Pin que generó la interrupción. </td></tr>
@@ -203,63 +193,11 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project_8c_source.html#l00055">55</a> del archivo <a class="el" href="RX__Project_8c_source.html">RX_Project.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project_8c_source.html#l00040">40</a> del archivo <a class="el" href="RX__Project_8c_source.html">RX_Project.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas a esta función:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" frameborder="0" src="RX__Project_8c_a4fb0d69b6880c7571dfe1a80cb5dcfa6_icgraph.svg" width="382" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="ae65ed86c0acb9dff294ad17134445942" name="ae65ed86c0acb9dff294ad17134445942"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae65ed86c0acb9dff294ad17134445942">&#9670;&#160;</a></span>imprimir_trama()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void imprimir_trama </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="paquete_8h.html#aff79e3e62ae0be44f2affc130d158d2e">paquete_t</a> *&#160;</td>
-          <td class="paramname"><em>p</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint32_t&#160;</td>
-          <td class="paramname"><em>descartadas</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Envía por USB una trama válida, convertida a unidades físicas. </p>
-<dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">p</td><td>Trama recibida. </td></tr>
-    <tr><td class="paramname">descartadas</td><td>Total de tramas descartadas hasta ahora. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">Definición en la línea <a class="el" href="RX__Project_8c_source.html#l00072">72</a> del archivo <a class="el" href="RX__Project_8c_source.html">RX_Project.c</a>.</p>
-<div class="dynheader">
-Gráfico de llamadas a esta función:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="RX__Project_8c_ae65ed86c0acb9dff294ad17134445942_icgraph.svg" width="238" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -290,7 +228,7 @@ Gráfico de llamadas a esta función:</div>
 
 <p>Habilita la IRQ de DIO1. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project_8c_source.html#l00063">63</a> del archivo <a class="el" href="RX__Project_8c_source.html">RX_Project.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project_8c_source.html#l00048">48</a> del archivo <a class="el" href="RX__Project_8c_source.html">RX_Project.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas de esta función:</div>
 <div class="dyncontent">
@@ -321,13 +259,13 @@ Gráfico de llamadas a esta función:</div>
 </div><div class="memdoc">
 
 <p>Programa principal del RX. </p>
-<p>Inicializa el LoRa en recepción continua y atiende la bandera de DIO1. </p><dl class="section return"><dt>Devuelve</dt><dd>No retorna. </dd></dl>
+<dl class="section return"><dt>Devuelve</dt><dd>No retorna. </dd></dl>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project_8c_source.html#l00089">89</a> del archivo <a class="el" href="RX__Project_8c_source.html">RX_Project.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project_8c_source.html#l00056">56</a> del archivo <a class="el" href="RX__Project_8c_source.html">RX_Project.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas de esta función:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="RX__Project_8c_a840291bc02cba5474a4cb46a9b9566fe_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="RX__Project_8c_a840291bc02cba5474a4cb46a9b9566fe_cgraph.svg" width="100%" height="552"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -354,7 +292,7 @@ Gráfico de llamadas de esta función:</div>
 </div><div class="memdoc">
 <p>Banderas de eventos pendientes. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project_8c_source.html#l00048">48</a> del archivo <a class="el" href="RX__Project_8c_source.html">RX_Project.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project_8c_source.html#l00033">33</a> del archivo <a class="el" href="RX__Project_8c_source.html">RX_Project.c</a>.</p>
 
 </div>
 </div>

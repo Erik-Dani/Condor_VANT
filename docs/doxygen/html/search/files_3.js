@@ -1,7 +1,4 @@
 var searchData=
 [
-  ['sensores_2ec_0',['sensores.c',['../sensores_8c.html',1,'']]],
-  ['sensores_2eh_1',['sensores.h',['../sensores_8h.html',1,'']]],
-  ['sx1262_5fdriver_2ec_2',['sx1262_driver.c',['../sx1262__driver_8c.html',1,'']]],
-  ['sx1262_5fdriver_2eh_3',['sx1262_driver.h',['../sx1262__driver_8h.html',1,'']]]
+  ['tx_5fproject_2ec_0',['TX_Project.c',['../TX__Project_8c.html',1,'']]]
 ];

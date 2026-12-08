@@ -21,7 +21,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Configura los buses I2C, la IMU, el barómetro, el AS5600 y el ADC.">
+<g id="a_Node000001"><a xlink:title="Configura los buses I2C, la IMU (filtro de 20 Hz) y el barómetro.">
 <polygon fill="#999999" stroke="#666666" points="81,-57 0,-57 0,-38 81,-38 81,-57"/>
 <text text-anchor="middle" x="40.5" y="-45" font-family="Helvetica,sans-Serif" font-size="10.00">sensores_init</text>
 </a>
@@ -30,7 +30,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="sensores_8c.html#a6a35a73fcf321ade5aef2422fa0b120e" target="_top" xlink:title="Lee las 12 constantes de calibración del BMP280 (registros 0x88 a 0x9F).">
+<g id="a_Node000002"><a xlink:href="sensores_8c.html#a6a35a73fcf321ade5aef2422fa0b120e" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="238,-95 117,-95 117,-76 238,-76 238,-95"/>
 <text text-anchor="middle" x="177.5" y="-83" font-family="Helvetica,sans-Serif" font-size="10.00">baro_leer_calibracion</text>
 </a>
@@ -48,7 +48,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="sensores_8c.html#a7f1c8139a962f6aa520f200c9a9ced6f" target="_top" xlink:title="Lee varios registros seguidos de un dispositivo I2C.">
+<g id="a_Node000003"><a xlink:href="sensores_8c.html#a7f1c8139a962f6aa520f200c9a9ced6f" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="336,-76 274,-76 274,-57 336,-57 336,-76"/>
 <text text-anchor="middle" x="305" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">leer_regs</text>
 </a>
@@ -66,7 +66,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="sensores_8c.html#aa501e2036fa13c53d6996e12cff8c0c0" target="_top" xlink:title="Escribe un registro de 8 bits en un dispositivo I2C.">
+<g id="a_Node000004"><a xlink:href="sensores_8c.html#aa501e2036fa13c53d6996e12cff8c0c0" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="214.5,-19 140.5,-19 140.5,0 214.5,0 214.5,-19"/>
 <text text-anchor="middle" x="177.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">escribir_reg</text>
 </a>

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['encoder_5fleer_0',['encoder_leer',['../sensores_8c.html#a6d61acfe814234b65ef692f2b551bd89',1,'encoder_leer(void):&#160;sensores.c'],['../sensores_8h.html#a6d61acfe814234b65ef692f2b551bd89',1,'encoder_leer(void):&#160;sensores.c']]],
-  ['escribir_5freg_1',['escribir_reg',['../sensores_8c.html#aa501e2036fa13c53d6996e12cff8c0c0',1,'sensores.c']]],
-  ['estructura_2',['Estructura',['../index.html#autotoc_md0',1,'']]]
+  ['filtrado_20contra_20la_20vibración_20del_20motor_0',['Roll y pitch: filtrado contra la vibración del motor',['../index.html#autotoc_md5',1,'']]],
+  ['filtro_5fcomplementario_1',['filtro_complementario',['../TX__Project_8c.html#a43e391e623ca3e4983bfa2d114c37d98',1,'TX_Project.c']]],
+  ['firmware_20de_20cóndor_20–_20vant_2',['Firmware de Cóndor – VANT',['../index.html',1,'']]]
 ];

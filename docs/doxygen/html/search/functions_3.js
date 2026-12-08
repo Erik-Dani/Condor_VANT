@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['crc16_0',['crc16',['../crc16_8c.html#a866511ca073b10baf8ef6be206b04748',1,'crc16(const uint8_t *datos, size_t largo):&#160;crc16.c'],['../crc16_8h.html#a866511ca073b10baf8ef6be206b04748',1,'crc16(const uint8_t *datos, size_t largo):&#160;crc16.c']]]
+  ['encoder_5fleer_0',['encoder_leer',['../sensores_8c.html#a6d61acfe814234b65ef692f2b551bd89',1,'encoder_leer(void):&#160;sensores.c'],['../sensores_8h.html#a6d61acfe814234b65ef692f2b551bd89',1,'encoder_leer(void):&#160;sensores.c']]],
+  ['escribir_5freg_1',['escribir_reg',['../sensores_8c.html#aa501e2036fa13c53d6996e12cff8c0c0',1,'sensores.c']]]
 ];

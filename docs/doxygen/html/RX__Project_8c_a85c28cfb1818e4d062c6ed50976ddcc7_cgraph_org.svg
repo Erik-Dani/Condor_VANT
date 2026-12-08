@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="RX__Project_8c.html#a4fb0d69b6880c7571dfe1a80cb5dcfa6" target="_top" xlink:title="ISR de DIO1: el SX1262 recibió una trama (RxDone).">
+<g id="a_Node000002"><a xlink:href="RX__Project_8c.html#a4fb0d69b6880c7571dfe1a80cb5dcfa6" target="_top" xlink:title="ISR de DIO1: avisa que llegó un paquete (RxDone).">
 <polygon fill="white" stroke="#666666" points="201,-19 121,-19 121,0 201,0 201,-19"/>
 <text text-anchor="middle" x="161" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">dio1Callback</text>
 </a>

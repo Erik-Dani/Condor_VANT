@@ -21,7 +21,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Lee varios registros seguidos de un dispositivo I2C.">
+<g id="a_Node000001"><a xlink:title=" ">
 <polygon fill="#999999" stroke="#666666" points="413,-95 351,-95 351,-76 413,-76 413,-95"/>
 <text text-anchor="middle" x="382" y="-83" font-family="Helvetica,sans-Serif" font-size="10.00">leer_regs</text>
 </a>
@@ -30,7 +30,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="sensores_8c.html#ae93d600ac32cc434c2842653bb2d693a" target="_top" xlink:title="Lee el barómetro y calcula la altura relativa al punto de encendido.">
+<g id="a_Node000002"><a xlink:href="sensores_8c.html#aee1add1023cf95c08a2940f9f040a2fe" target="_top" xlink:title="Lee presión, temperatura y altura relativa (la primera lectura es la altura 0).">
 <polygon fill="white" stroke="#666666" points="148.5,-151 86.5,-151 86.5,-132 148.5,-132 148.5,-151"/>
 <text text-anchor="middle" x="117.5" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">baro_leer</text>
 </a>
@@ -48,7 +48,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="sensores_8c.html#a6a35a73fcf321ade5aef2422fa0b120e" target="_top" xlink:title="Lee las 12 constantes de calibración del BMP280 (registros 0x88 a 0x9F).">
+<g id="a_Node000004"><a xlink:href="sensores_8c.html#a6a35a73fcf321ade5aef2422fa0b120e" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="315,-133 194,-133 194,-114 315,-114 315,-133"/>
 <text text-anchor="middle" x="254.5" y="-121" font-family="Helvetica,sans-Serif" font-size="10.00">baro_leer_calibracion</text>
 </a>
@@ -66,7 +66,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="sensores_8c.html#ac8cccf87121deb5bf24fcd0c4e08043d" target="_top" xlink:title="Configura los buses I2C, la IMU, el barómetro, el AS5600 y el ADC.">
+<g id="a_Node000005"><a xlink:href="sensores_8c.html#ac8cccf87121deb5bf24fcd0c4e08043d" target="_top" xlink:title="Configura los buses I2C, la IMU (filtro de 20 Hz) y el barómetro.">
 <polygon fill="white" stroke="#666666" points="158,-95 77,-95 77,-76 158,-76 158,-95"/>
 <text text-anchor="middle" x="117.5" y="-83" font-family="Helvetica,sans-Serif" font-size="10.00">sensores_init</text>
 </a>
@@ -84,7 +84,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="sensores_8c.html#a6d61acfe814234b65ef692f2b551bd89" target="_top" xlink:title="Lee el ángulo del eje del motor.">
+<g id="a_Node000006"><a xlink:href="sensores_8c.html#a6d61acfe814234b65ef692f2b551bd89" target="_top" xlink:title="Ángulo crudo del AS5600: 0..4095 = 0..360°.">
 <polygon fill="white" stroke="#666666" points="157.5,-58 77.5,-58 77.5,-39 157.5,-39 157.5,-58"/>
 <text text-anchor="middle" x="117.5" y="-46" font-family="Helvetica,sans-Serif" font-size="10.00">encoder_leer</text>
 </a>
@@ -102,7 +102,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="sensores_8c.html#a239a7e806fff65a4835703bb4905cc5f" target="_top" xlink:title="Lee una muestra de la IMU.">
+<g id="a_Node000007"><a xlink:href="sensores_8c.html#a239a7e806fff65a4835703bb4905cc5f" target="_top" xlink:title="Lee la IMU.">
 <polygon fill="white" stroke="#666666" points="284,-19 225,-19 225,0 284,0 284,-19"/>
 <text text-anchor="middle" x="254.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">imu_leer</text>
 </a>

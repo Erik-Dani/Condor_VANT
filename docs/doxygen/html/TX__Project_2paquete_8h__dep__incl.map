@@ -1,0 +1,10 @@
+<map id="firmware/TX_Project/paquete.h" name="firmware/TX_Project/paquete.h">
+<area shape="rect" id="Node000001" title="Datos que viajan por LoRa del TX al RX." alt="" coords="63,5,216,45"/>
+<area shape="rect" id="Node000002" href="$TX__Project_8c.html" title="TX del Cóndor – VANT: lee la IMU, el barómetro y el encoder y envía un paquete por LoRa." alt="" coords="5,181,159,221"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,59,111,94,88,182,83,181,106,92,121,57"/>
+<area shape="rect" id="Node000003" href="$sensores_8h.html" title="Lectura por polling (I2C) del GY&#45;91 (IMU + barómetro) y del encoder AS5600." alt="" coords="120,93,273,133"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="162,56,186,92,182,95,158,58"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="162,144,109,183,106,179,159,140"/>
+<area shape="rect" id="Node000004" href="$sensores_8c.html" title="Lectura por polling (I2C) del GY&#45;91 (IMU MPU9250/6500 + barómetro BMP280) y del encoder AS5600." alt="" coords="183,181,336,221"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="221,143,248,180,243,183,217,146"/>
+</map>

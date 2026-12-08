@@ -1,17 +1,17 @@
 <map id="firmware/TX_Project/sensores.c" name="firmware/TX_Project/sensores.c">
-<area shape="rect" id="Node000001" title="Implementación de la lectura del GY&#45;91, el AS5600 y la batería." alt="" coords="230,5,383,45"/>
+<area shape="rect" id="Node000001" title="Lectura por polling (I2C) del GY&#45;91 (IMU MPU9250/6500 + barómetro BMP280) y del encoder AS5600." alt="" coords="163,5,317,45"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,93,72,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="243,48,86,94,85,88,242,43"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,48,82,91,80,86,191,43"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="97,93,165,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="266,48,170,90,168,85,263,43"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="215,48,159,87,156,83,212,43"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="189,93,291,119"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="293,47,261,84,257,81,289,44"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="243,46,243,79,237,79,237,46"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="315,93,434,119"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="325,44,358,81,354,84,321,47"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="459,93,581,119"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="359,43,476,86,475,91,357,48"/>
-<area shape="rect" id="Node000007" href="$sensores_8h.html" title="Lectura de los sensores de a bordo: GY&#45;91 (IMU MPU9250/6500 + barómetro BMP280), encoder magnético AS..." alt="" coords="606,93,698,119"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="384,41,593,89,592,94,383,47"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="617,167,687,192"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="655,119,655,153,649,153,649,119"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="274,43,344,84,342,89,271,48"/>
+<area shape="rect" id="Node000006" href="$sensores_8h.html" title="Lectura por polling (I2C) del GY&#45;91 (IMU + barómetro) y del encoder AS5600." alt="" coords="458,93,550,119"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="304,43,453,87,451,92,302,48"/>
+<area shape="rect" id="Node000007" href="$TX__Project_2paquete_8h.html" title="Datos que viajan por LoRa del TX al RX." alt="" coords="461,167,547,192"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="507,119,507,153,501,153,501,119"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="469,240,539,265"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="507,192,507,226,501,226,501,192"/>
 </map>

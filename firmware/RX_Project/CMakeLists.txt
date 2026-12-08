@@ -34,15 +34,13 @@ project(RX_Project C CXX ASM)
 pico_sdk_init()
 
 # Archivos compartidos con el TX (driver LoRa, formato de la trama y CRC)
-set(COMUN ${CMAKE_CURRENT_LIST_DIR}/../comun)
 
 add_executable(RX_Project
         RX_Project.c
-        ${COMUN}/sx1262_driver.c
-        ${COMUN}/crc16.c)
+        sx1262_driver.c)
 
 pico_set_program_name(RX_Project "RX_Project")
-pico_set_program_version(RX_Project "3.0")
+pico_set_program_version(RX_Project "4.0")
 
 # Salida por USB hacia el computador
 pico_enable_stdio_uart(RX_Project 0)
@@ -58,7 +56,6 @@ target_link_libraries(RX_Project
         hardware_sync)
 
 target_include_directories(RX_Project PRIVATE
-        ${CMAKE_CURRENT_LIST_DIR}
-        ${COMUN})
+        ${CMAKE_CURRENT_LIST_DIR})
 
 pico_add_extra_outputs(RX_Project)

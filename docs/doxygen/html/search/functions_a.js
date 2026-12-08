@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['main_0',['main',['../TX__Project_8c.html#a840291bc02cba5474a4cb46a9b9566fe',1,'main(void):&#160;TX_Project.c'],['../RX__Project_8c.html#a840291bc02cba5474a4cb46a9b9566fe',1,'main(void):&#160;RX_Project.c']]]
+  ['timer_5finit_5fpwm_0',['timer_init_pwm',['../TX__Project_8c.html#a9edb17317ec2bc35af83afc3c8e1aa55',1,'TX_Project.c']]]
 ];

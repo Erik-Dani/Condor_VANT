@@ -34,8 +34,6 @@ El TX se alimenta con los 5 V del BEC del ESC, tomados de un canal libre del rec
 | | MISO / NSS / SCK / MOSI | GP16 / GP17 / GP18 / GP19 (pines 21 / 22 / 24 / 25) | Cables cortos (< 10 cm) |
 | | BUSY / NRST / DIO1 | GP20 / GP21 / GP22 (pines 26 / 27 / 29) | |
 | | TXEN / RXEN | GP14 / GP15 (pines 19 / 20) | |
-| **Batería LiPo 2S** | + | GP26 = ADC0 / pin 31, por divisor | 2 kΩ (batería → GP26) y 1 kΩ (GP26 → GND): divide por 3 (8,4 V → 2,8 V) |
-| **Botón de prueba** (PR-01) | Un terminal | GP12 / pin 16 | Pull-up interno; el otro terminal a GND |
 
 GP2 queda sin conectar: su slice PWM se usa como temporizador interno de 1 ms.
 
@@ -66,8 +64,7 @@ Se alimenta por el USB del computador. El LoRa solo recibe, así que se alimenta
 | AS5600 con imán diametral | 1 | RPM del motor |
 | Regulador AMS1117-3.3 | 1 | Alimentación del LoRa del TX |
 | Condensadores 100 nF / 1 µF / 10 µF / 100 µF / 470 µF | 9 / 1 / 5 / 1 / 3 | Desacople y reserva |
-| Resistencias 1 kΩ / 2 kΩ / 4,7 kΩ | 1 / 1 / 2 | Divisor de batería y pull-ups |
+| Resistencias 4,7 kΩ | 2 | Pull-ups del I2C del AS5600 |
 | Ferrita | 1 | Filtro del BEC |
-| Pulsador | 1 | Prueba de descarte por CRC |
 | Placa perforada, conectores JST, cable de silicona, epoxi | — | Montaje |
 | Motor A2212/5T 2450KV + ESC, receptor F-10A, transmisor HT-10A, 5 servos | — | Aeronave (control comercial) |

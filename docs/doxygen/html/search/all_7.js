@@ -1,10 +1,6 @@
 var searchData=
 [
-  ['de_20cóndor_20–_20vant_0',['Firmware de Cóndor – VANT',['../index.html',1,'']]],
-  ['de_20telemetría_2032_20bytes_1',['Trama de telemetría (32 bytes)',['../index.html#autotoc_md4',1,'']]],
-  ['del_20motor_2',['Filtrado contra la vibración del motor',['../index.html#autotoc_md5',1,'']]],
-  ['del_20motor_20a2212_205t_202450kv_3',['RPM del motor (A2212/5T 2450KV)',['../index.html#autotoc_md6',1,'']]],
-  ['dio1callback_4',['dio1Callback',['../RX__Project_8c.html#a4fb0d69b6880c7571dfe1a80cb5dcfa6',1,'RX_Project.c']]],
-  ['dio1rxdone_5',['dio1RxDone',['../unionrxFlags__t.html#a0d2e61b492c22e44e9b7231c71fae1e5',1,'rxFlags_t']]],
-  ['dio1txdone_6',['dio1TxDone',['../uniontxFlags__t.html#a56242b8133d659371982e840accc91d3',1,'txFlags_t']]]
+  ['encoder_5fleer_0',['encoder_leer',['../sensores_8c.html#a6d61acfe814234b65ef692f2b551bd89',1,'encoder_leer(void):&#160;sensores.c'],['../sensores_8h.html#a6d61acfe814234b65ef692f2b551bd89',1,'encoder_leer(void):&#160;sensores.c']]],
+  ['escribir_5freg_1',['escribir_reg',['../sensores_8c.html#aa501e2036fa13c53d6996e12cff8c0c0',1,'sensores.c']]],
+  ['estructura_2',['Estructura',['../index.html#autotoc_md0',1,'']]]
 ];

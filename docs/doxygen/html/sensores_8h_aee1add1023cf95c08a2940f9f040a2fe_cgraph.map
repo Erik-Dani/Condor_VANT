@@ -1,0 +1,5 @@
+<map id="baro_leer" name="baro_leer">
+<area shape="rect" id="Node000001" title="Lee presión, temperatura y altura relativa (la primera lectura es la altura 0)." alt="" coords="5,5,88,31"/>
+<area shape="rect" id="Node000002" href="$sensores_8c.html#a7f1c8139a962f6aa520f200c9a9ced6f" title=" " alt="" coords="136,5,219,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,15,122,15,122,21,88,21"/>
+</map>
