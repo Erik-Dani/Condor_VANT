@@ -96,6 +96,14 @@ void pwm_timer_isr(void) {
 
     gFlags.B.tick1ms = true;
 
+    // Respaldo: si DIO1 no avisa el fin de la transmisión en 300 ms, se da por terminada
+    static uint16_t espera_tx = 0;
+    if (tx_in_progress) {
+        if (++espera_tx >= 300) { gFlags.B.dio1TxDone = true; espera_tx = 0; }
+    } else {
+        espera_tx = 0;
+    }
+
     ms++;
     if (ms >= MS_POR_ENVIO) {
         ms = 0;
@@ -301,6 +309,9 @@ int main(void) {
                 restore_interrupts(status);
 
                 gpio_set_irq_enabled(PIN_DIO1, GPIO_IRQ_EDGE_RISE, true);   // Reactiva DIO1
+                if (gpio_get(PIN_DIO1)) {   // Flanco perdido mientras la IRQ estaba apagada
+                    gFlags.B.dio1TxDone = true;
+                }
             }
 
             // 4. Botón: programar tramas corruptas (1 con pulsación corta, 20 con pulsación larga)
