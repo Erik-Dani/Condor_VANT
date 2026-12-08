@@ -54,9 +54,10 @@ de los 30 anteriores. Con LoRa SF7 / BW 125 kHz tarda 76 ms en el aire.
 
 ## RPM del motor (A2212/5T 2450KV)
 
-El AS5600 entrega 4096 pasos por vuelta. Cada 1 ms se suma el avance del eje; como el motor gira en un solo sentido,
-el avance se toma módulo 4096 (`& 0x0FFF`), lo que permite medir hasta unas 58 000 RPM (el motor llega a ~20 600 RPM con 2S).
-RPM = pasos / 4096 × (60000 / 100).
+El AS5600 entrega 4096 pasos por vuelta. Cada 1 ms se suma el avance del eje, tomado módulo 4096 (`& 0x0FFF`).
+Un avance de 3584 pasos o más se interpreta como un pequeño retroceso y se resta: así el ruido del sensor con el
+motor quieto se cancela en lugar de acumularse. Se pueden medir hasta unas 52 000 RPM (el motor llega a ~20 600 RPM con 2S).
+RPM = pasos / 4096 × (60000 / 100); por debajo de 100 RPM se envía 0.
 
 ## Compilar
 

@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['sentido_5fgiro_0',['SENTIDO_GIRO',['../TX__Project_8c.html#a3f85cf93a811b09882d0d9f729a6643b',1,'TX_Project.c']]],
+  ['spi_5fport_1',['SPI_PORT',['../sx1262__driver_8h.html#a8112c985f7444e82198d7571ce0a9160',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fcalibrate_5fimage_2',['SX126X_CMD_CALIBRATE_IMAGE',['../sx1262__driver_8h.html#a46d56a1b2c756ea854243bb19f06b357',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fclear_5firq_5fstatus_3',['SX126X_CMD_CLEAR_IRQ_STATUS',['../sx1262__driver_8h.html#a0f86df7f9556a9894b43c9dee61b026f',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fget_5firq_5fstatus_4',['SX126X_CMD_GET_IRQ_STATUS',['../sx1262__driver_8h.html#ab9d4c9c44083ffb8698dd97e5858dee6',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fget_5frx_5fbuffer_5fstatus_5',['SX126X_CMD_GET_RX_BUFFER_STATUS',['../sx1262__driver_8h.html#a54316acfba1b9b72524aaab97d7c3ac7',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fread_5fbuffer_6',['SX126X_CMD_READ_BUFFER',['../sx1262__driver_8h.html#a022a7914466d77c9cda87c0c5695530c',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fset_5fbuffer_5fbase_5faddr_7',['SX126X_CMD_SET_BUFFER_BASE_ADDR',['../sx1262__driver_8h.html#a66cc5835329209d931aa0d13c5a31fab',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fset_5fdio2_5fas_5frf_5fswitch_8',['SX126X_CMD_SET_DIO2_AS_RF_SWITCH',['../sx1262__driver_8h.html#acfa72811c91fa646f95765767ab07336',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fset_5fdio_5firq_5fparams_9',['SX126X_CMD_SET_DIO_IRQ_PARAMS',['../sx1262__driver_8h.html#aa703d5ccb666264f596e050de66c7d05',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fset_5fmodulation_5fparams_10',['SX126X_CMD_SET_MODULATION_PARAMS',['../sx1262__driver_8h.html#a6e25a01889a9577b183296912e3015bf',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fset_5fpa_5fconfig_11',['SX126X_CMD_SET_PA_CONFIG',['../sx1262__driver_8h.html#a01dff4d52b4ecbf1d50fce4d7749e81d',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fset_5fpacket_5fparams_12',['SX126X_CMD_SET_PACKET_PARAMS',['../sx1262__driver_8h.html#ab256160e64f9ebe3bb3a2114fdd4e517',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fset_5fpacket_5ftype_13',['SX126X_CMD_SET_PACKET_TYPE',['../sx1262__driver_8h.html#a5cef79c026108501a8b2f710fe49b707',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fset_5frf_5ffrequency_14',['SX126X_CMD_SET_RF_FREQUENCY',['../sx1262__driver_8h.html#a19b8def0dde32212764bbfb84c0d6a29',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fset_5frx_15',['SX126X_CMD_SET_RX',['../sx1262__driver_8h.html#a44d71e78062adadfa82bb10b653efee3',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fset_5fstandby_16',['SX126X_CMD_SET_STANDBY',['../sx1262__driver_8h.html#a41d264a4a86ef6c5917328b005a1a01c',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fset_5ftx_17',['SX126X_CMD_SET_TX',['../sx1262__driver_8h.html#adf182b0665a1917a76f87834dffd1292',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fset_5ftx_5fparams_18',['SX126X_CMD_SET_TX_PARAMS',['../sx1262__driver_8h.html#a0a29358afc25ecfb38dba258655f7e5d',1,'sx1262_driver.h']]],
+  ['sx126x_5fcmd_5fwrite_5fbuffer_19',['SX126X_CMD_WRITE_BUFFER',['../sx1262__driver_8h.html#a2a7cfa16f3ca9492d10f6716daf5a134',1,'sx1262_driver.h']]],
+  ['sx126x_5firq_5fall_20',['SX126X_IRQ_ALL',['../sx1262__driver_8h.html#acb9f7697ea3d04549c79488203250ba9',1,'sx1262_driver.h']]],
+  ['sx126x_5firq_5fcrc_5ferror_21',['SX126X_IRQ_CRC_ERROR',['../sx1262__driver_8h.html#aa3556813f1fcff4ebc0c9c54804dc6ae',1,'sx1262_driver.h']]],
+  ['sx126x_5firq_5frx_5fdone_22',['SX126X_IRQ_RX_DONE',['../sx1262__driver_8h.html#acfe6042c664f65f93c7e4560c4af1027',1,'sx1262_driver.h']]],
+  ['sx126x_5firq_5ftx_5fdone_23',['SX126X_IRQ_TX_DONE',['../sx1262__driver_8h.html#a7eb5551ba65079deeee2357b0fe8438b',1,'sx1262_driver.h']]]
+];
