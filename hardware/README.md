@@ -43,8 +43,7 @@ GP2 queda sin conectar: su slice PWM se usa como temporizador interno de 1 ms.
 
 - Condensadores de desacople junto a cada módulo (ver tabla) y reserva de 470 µF en VSYS y en el LoRa.
 - Ferrita en la línea de 5 V del BEC (ruido de los servos y del ESC).
-- Placa montada sobre espuma o grommets de goma; cables fijados con silicona.
-- Espuma de celda abierta sobre el orificio del BMP280.
+- Vibración: atenuada por software (filtro interno de 20 Hz de la IMU, muestreo a 1 kHz con promedio y filtro complementario; filtro x16 del BMP280). No se implementaron soportes mecánicos antivibración.
 - Imán del AS5600 pegado con epoxi, centrado sobre el eje, a 1–2 mm del chip.
 
 ## RX (estación base)
@@ -70,5 +69,5 @@ Se alimenta por el USB del computador. El LoRa solo recibe, así que se alimenta
 | Resistencias 1 kΩ / 2 kΩ / 4,7 kΩ | 1 / 1 / 2 | Divisor de batería y pull-ups |
 | Ferrita | 1 | Filtro del BEC |
 | Pulsador | 1 | Prueba de descarte por CRC |
-| Placa perforada, conectores JST, cable de silicona, espuma, epoxi | — | Montaje |
+| Placa perforada, conectores JST, cable de silicona, epoxi | — | Montaje |
 | Motor A2212/5T 2450KV + ESC, receptor F-10A, transmisor HT-10A, 5 servos | — | Aeronave (control comercial) |

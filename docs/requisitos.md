@@ -40,8 +40,8 @@ Estados:
 | RNF-07 | Latencia del control ≤ 50 ms | Comercial | | PR-04 | |
 | RNF-08 | Masa total ≤ 800 g | Por medir | | PR-10 | |
 | RNF-09 | Vuelo ≥ 5 min con tensión final ≥ 7,0 V | Implementado (medición) | El panel muestra la batería y su mínimo; ámbar bajo 7,4 V y rojo bajo 7,0 V | PR-10 | |
-| RNF-10 | Soportes antivibración: −30 % en la desviación de az | Implementado | Además de los soportes: filtro interno de 20 Hz, promedio y filtro complementario. En simulación, el error del roll bajó de 22° a 0,7° | PR-09 | |
-| RNF-11 | Desviación de la altitud ≤ 1 m con el motor al 80 % | Implementado | Filtro x16 del BMP280 + espuma sobre el sensor | PR-09 | |
+| RNF-10 | Soportes antivibración: −30 % en la desviación de az | Parcial | No se implementaron los soportes antivibración; la vibración se atenúa por software: filtro interno de 20 Hz, promedio y filtro complementario. En simulación, el error del roll bajó de 22° a 0,7° | PR-09 | |
+| RNF-11 | Desviación de la altitud ≤ 1 m con el motor al 80 % | Implementado | Filtro x16 del BMP280 | PR-09 | |
 | RNF-12 | Sin reinicios con el motor de 0 a 100 % | Implementado | Desacople en cada módulo, ferrita en el BEC, regulador propio para el LoRa | PR-07 | |
 
 ## Requisitos ambientales y normativos
