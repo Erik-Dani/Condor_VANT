@@ -131,6 +131,10 @@ Ver [`docs/requisitos.md`](docs/requisitos.md) para el estado de cada requisito 
 | Verificación | Resultado |
 |---|---|
 | Medición de RPM (simulada, con ruido del sensor) | 0 con el motor quieto; proporcional al giro hasta ~30 000 RPM |
+| Alcance probado | 20 m, transmite con normalidad |
+| Pérdida de paquetes | 1 – 3 % |
+| Masa | 650 g en total; 120 g de electrónica de telemetría |
+| Vuelo de prueba | ≈ 5 s, altura máxima 3 m (el avión se estrelló y se partió el soporte de la hélice; hay video) |
 | Compilación TX y RX | Sin advertencias |
 
 ## Documentación del código
