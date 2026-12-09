@@ -121,6 +121,8 @@ defines</h2></td></tr>
 <tr class="separator:a42fd0861ff0d308ec1ed3795e4a0b47f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a611febb4c50fc97d2c074bf6c6c3b206" id="r_a611febb4c50fc97d2c074bf6c6c3b206"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RX__Project__LabVIEW_8c.html#a611febb4c50fc97d2c074bf6c6c3b206">LARGO_TRAMA</a>&#160;&#160;&#160;48</td></tr>
 <tr class="separator:a611febb4c50fc97d2c074bf6c6c3b206"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a308ec653a48cc5b39f7756bb274189" id="r_a6a308ec653a48cc5b39f7756bb274189"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RX__Project__LabVIEW_8c.html#a6a308ec653a48cc5b39f7756bb274189">GRAD_A_RAD</a>&#160;&#160;&#160;0.01745329f</td></tr>
+<tr class="separator:a6a308ec653a48cc5b39f7756bb274189"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Funciones</h2></td></tr>
@@ -158,11 +160,11 @@ Variables</h2></td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>RPM:</code>   </td><td class="markdownTableBodyNone">RPM del motor, 00000 a 99999    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>a:</code>   </td><td class="markdownTableBodyNone">Roll [°], 000.0 a 359.9 (negativo -&gt; 360 - ángulo: -10° = 350.0)    </td></tr>
+<td class="markdownTableBodyNone"><code>a:</code>   </td><td class="markdownTableBodyNone">Roll [rad], 000.0 a 006.3 (negativo -&gt; 2π - ángulo: -0.2 rad = 006.1)    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>b:</code>   </td><td class="markdownTableBodyNone">Pitch [°], 000.0 a 359.9 (igual que el roll)    </td></tr>
+<td class="markdownTableBodyNone"><code>b:</code>   </td><td class="markdownTableBodyNone">Pitch [rad], 000.0 a 006.3 (igual que el roll)    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>c:</code>   </td><td class="markdownTableBodyNone">Yaw relativo [°], 000.0 a 359.9 (giroscopio integrado)    </td></tr>
+<td class="markdownTableBodyNone"><code>c:</code>   </td><td class="markdownTableBodyNone">Yaw relativo [rad], 000.0 a 006.3 (giroscopio integrado)    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>U:</code>   </td><td class="markdownTableBodyNone">Altura relativa [m], 000.0 a 999.9 (barómetro; negativa = 000.0)    </td></tr>
 <tr class="markdownTableRowEven">
@@ -172,6 +174,23 @@ Variables</h2></td></tr>
 
 <p class="definition">Definición en el archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 </div><h2 class="groupheader">Documentación de «define»</h2>
+<a id="a6a308ec653a48cc5b39f7756bb274189" name="a6a308ec653a48cc5b39f7756bb274189"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a308ec653a48cc5b39f7756bb274189">&#9670;&#160;</a></span>GRAD_A_RAD</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GRAD_A_RAD&#160;&#160;&#160;0.01745329f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>π / 180: convierte grados a radianes. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00042">42</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+
+</div>
+</div>
 <a id="a63ab3ec84ed7b2d78a8f3876159ca214" name="a63ab3ec84ed7b2d78a8f3876159ca214"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a63ab3ec84ed7b2d78a8f3876159ca214">&#9670;&#160;</a></span>INTERCAMBIAR_ROLL_PITCH</h2>
 
@@ -291,7 +310,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Devuelve</dt><dd>Ángulo entre 0 y 359.9. </dd></dl>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00096">96</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00097">97</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas a esta función:</div>
 <div class="dyncontent">
@@ -335,7 +354,7 @@ Gráfico de llamadas a esta función:</div>
   </dd>
 </dl>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00059">59</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00060">60</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas a esta función:</div>
 <div class="dyncontent">
@@ -370,7 +389,7 @@ Gráfico de llamadas a esta función:</div>
 
 <p>Habilita la IRQ de DIO1. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00067">67</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00068">68</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas de esta función:</div>
 <div class="dyncontent">
@@ -417,7 +436,7 @@ Gráfico de llamadas a esta función:</div>
 </dl>
 <dl class="section return"><dt>Devuelve</dt><dd>Valor entre 0 y 999.9. </dd></dl>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00108">108</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00109">109</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas a esta función:</div>
 <div class="dyncontent">
@@ -445,7 +464,7 @@ Gráfico de llamadas a esta función:</div>
 <p>Programa principal del RX para LabVIEW. </p>
 <dl class="section return"><dt>Devuelve</dt><dd>No retorna. </dd></dl>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00118">118</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00119">119</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas de esta función:</div>
 <div class="dyncontent">
@@ -497,7 +516,7 @@ Gráfico de llamadas de esta función:</div>
   </dd>
 </dl>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00078">78</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00079">79</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas a esta función:</div>
 <div class="dyncontent">
@@ -528,7 +547,7 @@ Gráfico de llamadas a esta función:</div>
 </div><div class="memdoc">
 <p>Banderas de eventos pendientes. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00052">52</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00053">53</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 
 </div>
 </div>

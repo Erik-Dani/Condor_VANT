@@ -13,9 +13,9 @@
  * | Marca  | Dato                                                           |
  * |--------|----------------------------------------------------------------|
  * | `RPM:` | RPM del motor, 00000 a 99999                                   |
- * | `a:`   | Roll [°], 000.0 a 359.9 (negativo -> 360 - ángulo: -10° = 350.0) |
- * | `b:`   | Pitch [°], 000.0 a 359.9 (igual que el roll)                   |
- * | `c:`   | Yaw relativo [°], 000.0 a 359.9 (giroscopio integrado)         |
+ * | `a:`   | Roll [rad], 000.0 a 006.3 (negativo -> 2π - ángulo: -0.2 rad = 006.1) |
+ * | `b:`   | Pitch [rad], 000.0 a 006.3 (igual que el roll)                 |
+ * | `c:`   | Yaw relativo [rad], 000.0 a 006.3 (giroscopio integrado)       |
  * | `U:`   | Altura relativa [m], 000.0 a 999.9 (barómetro; negativa = 000.0) |
  * | `B:`   | Presión [hPa], 000.0 a 999.9                                   |
  *
@@ -39,6 +39,7 @@
 #define INTERCAMBIAR_ROLL_PITCH 1    /**< 1: roll y pitch se cruzan por la forma en que va montada la IMU. */
 #define SEG_POR_PAQUETE         0.5f /**< El TX envía un paquete cada 500 ms. */
 #define LARGO_TRAMA             48   /**< Bytes de cada trama: siempre los mismos. */
+#define GRAD_A_RAD              0.01745329f /**< π / 180: convierte grados a radianes. */
 
 /** @brief Banderas de eventos: las levanta la IRQ y las atiende main. */
 typedef union {
@@ -181,11 +182,14 @@ int main(void) {
                     if (rpm < 0)     rpm = 0;
 
                     // Formato de Tablero.vi: $RPM:ddddd$a:ddd.db:ddd.dc:ddd.d$U:ddd.d$B:ddd.d
-                    // %05.1f = 5 caracteres con ceros a la izquierda (ej. 7.5 -> 007.5). Siempre 48 bytes.
+                    // Ángulos en radianes (0 a 2π). %05.1f = 5 caracteres con ceros a la izquierda
+                    // (ej. 1.57 -> 001.6). Siempre 48 bytes.
                     char trama[LARGO_TRAMA + 1];
                     int n = snprintf(trama, sizeof(trama), "$RPM:%05d$a:%05.1fb:%05.1fc:%05.1f$U:%05.1f$B:%05.1f",
                                      rpm,
-                                     angulo_0_360(roll), angulo_0_360(pitch), angulo_0_360(yaw),
+                                     angulo_0_360(roll) * GRAD_A_RAD,
+                                     angulo_0_360(pitch) * GRAD_A_RAD,
+                                     angulo_0_360(yaw) * GRAD_A_RAD,
                                      limitar_ddd_d(p.altura_m), limitar_ddd_d(p.presion_hpa));
                     if (n == LARGO_TRAMA) {
                         stdio_put_string(trama, LARGO_TRAMA, false, false);   // Sin salto de línea ni \r
