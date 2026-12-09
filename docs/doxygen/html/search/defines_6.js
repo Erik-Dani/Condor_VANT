@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['paquetes_5fnivelacion_0',['PAQUETES_NIVELACION',['../RX__Project__LabVIEW_8c.html#abcfdf2cdb0f7a4d48e5ca95aa54bd32d',1,'RX_Project_LabVIEW.c']]],
+  ['paquetes_5freferencia_0',['PAQUETES_REFERENCIA',['../RX__Project__LabVIEW_8c.html#aed40bec52c8654e24c1e278ac2636d01',1,'RX_Project_LabVIEW.c']]],
   ['pin_5fbusy_1',['pin_busy',['../TX__Project_2sx1262__driver_8h.html#a9f89eed7a5dafcbe45e35cb3d60bed69',1,'PIN_BUSY:&#160;sx1262_driver.h'],['../RX__Project_2sx1262__driver_8h.html#a9f89eed7a5dafcbe45e35cb3d60bed69',1,'PIN_BUSY:&#160;sx1262_driver.h'],['../RX__Project__LabVIEW_2sx1262__driver_8h.html#a9f89eed7a5dafcbe45e35cb3d60bed69',1,'PIN_BUSY:&#160;sx1262_driver.h']]],
   ['pin_5fdio1_2',['pin_dio1',['../TX__Project_2sx1262__driver_8h.html#a71946605b86974ee55f662c1c65bb226',1,'PIN_DIO1:&#160;sx1262_driver.h'],['../RX__Project_2sx1262__driver_8h.html#a71946605b86974ee55f662c1c65bb226',1,'PIN_DIO1:&#160;sx1262_driver.h'],['../RX__Project__LabVIEW_2sx1262__driver_8h.html#a71946605b86974ee55f662c1c65bb226',1,'PIN_DIO1:&#160;sx1262_driver.h']]],
   ['pin_5fled_3',['pin_led',['../RX__Project__LabVIEW_8c.html#ae70934b3338990d4a3faecf2ee172d92',1,'PIN_LED:&#160;RX_Project_LabVIEW.c'],['../RX__Project_8c.html#ae70934b3338990d4a3faecf2ee172d92',1,'PIN_LED:&#160;RX_Project.c']]],

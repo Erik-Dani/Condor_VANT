@@ -46,9 +46,16 @@ estaba apagada) se vuelve a levantar la bandera, para no perder el aviso.
 ## RX para LabVIEW
 
 Usa el mismo TX. Por cada paquete envía una trama `$RPM:ddddd$a:ddd.db:ddd.dc:ddd.d$U:ddd.d$B:ddd.d` de
-**48 bytes siempre**, con ceros a la izquierda, sin signo, sin espacios y sin salto de línea: RPM del motor
-(00000–99999), roll (`a`), pitch (`b`) y yaw relativo (`c`) en radianes de 000.0 a 006.3 (un ángulo negativo se
-envía como 2π − ángulo), altura relativa en metros (`U`, 000.0–999.9) y presión en hPa (`B`, 000.0–999.9). Los primeros 4 paquetes (2 s, avión quieto y nivelado) definen la posición "nivelada".
+**48 bytes siempre**, con ceros a la izquierda, sin signo, sin espacios y sin salto de línea:
+
+- `RPM`: RPM del motor (00000–99999).
+- `a`, `b`, `c`: roll, pitch y yaw relativo en radianes de 000.0 a 006.3 (un ángulo negativo se envía como 2π − ángulo).
+- `U`: altura relativa del barómetro en **cm** (000.0–999.9), en el lugar que ocupaba el ultrasonido. El RX la
+  calcula con la presión; la altura 0 es el promedio de los primeros 4 paquetes (2 s).
+- `B`: presión en hPa (000.0–999.9).
+
+La IMU va girada 90° en el avión: X del avión = +Z del sensor, Y = +Y, Z (arriba) = −X del sensor.
+El RX pasa el vector "arriba" y el giro a los ejes del avión antes de calcular los ángulos (`ejes_avion()`).
 
 ## Paquete de telemetría (58 bytes)
 

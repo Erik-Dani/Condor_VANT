@@ -126,7 +126,14 @@ RX</h2>
 <p>Al reactivar la IRQ de DIO1 se revisa el nivel del pin: si quedó en alto (llegó otro evento mientras la IRQ estaba apagada) se vuelve a levantar la bandera, para no perder el aviso.</p>
 <h1><a class="anchor" id="autotoc_md4"></a>
 RX para LabVIEW</h1>
-<p>Usa el mismo TX. Por cada paquete envía una trama <code>$RPM:ddddd$a:ddd.db:ddd.dc:ddd.d$U:ddd.d$B:ddd.d</code> de <b>48 bytes siempre</b>, con ceros a la izquierda, sin signo, sin espacios y sin salto de línea: RPM del motor (00000–99999), roll (<code>a</code>), pitch (<code>b</code>) y yaw relativo (<code>c</code>) en radianes de 000.0 a 006.3 (un ángulo negativo se envía como 2π − ángulo), altura relativa en metros (<code>U</code>, 000.0–999.9) y presión en hPa (<code>B</code>, 000.0–999.9). Los primeros 4 paquetes (2 s, avión quieto y nivelado) definen la posición "nivelada".</p>
+<p>Usa el mismo TX. Por cada paquete envía una trama <code>$RPM:ddddd$a:ddd.db:ddd.dc:ddd.d$U:ddd.d$B:ddd.d</code> de <b>48 bytes siempre</b>, con ceros a la izquierda, sin signo, sin espacios y sin salto de línea:</p>
+<ul>
+<li><code>RPM</code>: RPM del motor (00000–99999).</li>
+<li><code>a</code>, <code>b</code>, <code>c</code>: roll, pitch y yaw relativo en radianes de 000.0 a 006.3 (un ángulo negativo se envía como 2π − ángulo).</li>
+<li><code>U</code>: altura relativa del barómetro en <b>cm</b> (000.0–999.9), en el lugar que ocupaba el ultrasonido. El RX la calcula con la presión; la altura 0 es el promedio de los primeros 4 paquetes (2 s).</li>
+<li><code>B</code>: presión en hPa (000.0–999.9).</li>
+</ul>
+<p>La IMU va girada 90° en el avión: X del avión = +Z del sensor, Y = +Y, Z (arriba) = −X del sensor. El RX pasa el vector "arriba" y el giro a los ejes del avión antes de calcular los ángulos (<code><a class="el" href="RX__Project__LabVIEW_8c.html#a669c3e35782e163b7667583cc41a576b" title="Pasa un vector de los ejes del sensor a los ejes del avión (por cómo va montada la IMU).">ejes_avion()</a></code>).</p>
 <h1><a class="anchor" id="autotoc_md5"></a>
 Paquete de telemetría (58 bytes)</h1>
 <p>Ver <code>paquete_t</code> en <code>paquete.h</code>: número de paquete y valores <code>float</code> de aceleración [g], velocidad angular [°/s], vector "arriba" filtrado, presión [hPa], temperatura [°C], altura [m], RPM y batería [V] (divisor 2 kΩ / 1 kΩ en GP26: V_bat = V_pin × 3). Con LoRa SF7 / BW 125 kHz tarda unos 117 ms en el aire.</p>

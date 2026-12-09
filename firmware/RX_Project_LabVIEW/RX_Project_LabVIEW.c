@@ -16,8 +16,16 @@
  * | `a:`   | Roll [rad], 000.0 a 006.3 (negativo -> 2π - ángulo: -0.2 rad = 006.1) |
  * | `b:`   | Pitch [rad], 000.0 a 006.3 (igual que el roll)                 |
  * | `c:`   | Yaw relativo [rad], 000.0 a 006.3 (giroscopio integrado)       |
- * | `U:`   | Altura relativa [m], 000.0 a 999.9 (barómetro; negativa = 000.0) |
+ * | `U:`   | Altura relativa [cm], 000.0 a 999.9 (barómetro, en el lugar del ultrasonido) |
  * | `B:`   | Presión [hPa], 000.0 a 999.9                                   |
+ *
+ * Montaje de la IMU en el avión (rotación de 90° alrededor del eje Y):
+ *   X del avión (nariz)  = +Z del sensor
+ *   Y del avión (ala)    = +Y del sensor
+ *   Z del avión (arriba) = -X del sensor
+ *
+ * La altura se calcula aquí con la presión: la referencia (altura 0) es el promedio de los primeros
+ * paquetes, así una primera lectura mala del barómetro no daña la medida.
  *
  * Estructura IRQ + polling, igual que la versión original.
  */
@@ -35,8 +43,7 @@
 #include "paquete.h"
 
 #define PIN_LED                 25   /**< LED de la placa: cambia de estado con cada paquete. */
-#define PAQUETES_NIVELACION     4    /**< Paquetes que se promedian al inicio para definir "nivelado" (2 s). */
-#define INTERCAMBIAR_ROLL_PITCH 1    /**< 1: roll y pitch se cruzan por la forma en que va montada la IMU. */
+#define PAQUETES_REFERENCIA     4    /**< Paquetes que se promedian al inicio para la presión de referencia (2 s). */
 #define SEG_POR_PAQUETE         0.5f /**< El TX envía un paquete cada 500 ms. */
 #define LARGO_TRAMA             48   /**< Bytes de cada trama: siempre los mismos. */
 #define GRAD_A_RAD              0.01745329f /**< π / 180: convierte grados a radianes. */
@@ -70,23 +77,14 @@ static void interrupts_init(void) {
 }
 
 /**
- * @brief Gira el vector v con la rotación que lleva la dirección "arriba" de referencia al eje Z
- *        (fórmula de Rodrigues). Así el avión en la posición del encendido queda con roll = pitch = 0
- *        aunque la IMU esté montada inclinada.
- * @param ref    "Arriba" de referencia (unitario), medido con el avión nivelado.
- * @param[in,out] v  Vector a girar.
+ * @brief Pasa un vector de los ejes del sensor a los ejes del avión (por cómo va montada la IMU).
+ * @param[in,out] v  Vector en ejes del sensor; sale en ejes del avión.
  */
-static void nivelar(const float ref[3], float v[3]) {
-    float kx = ref[1], ky = -ref[0];            // Eje de giro: ref x Z
-    float s = sqrtf(kx * kx + ky * ky);         // sin(ángulo)
-    float c = ref[2];                           // cos(ángulo)
-    if (s < 1e-6f) return;                      // Ya estaba alineado con Z
-    kx /= s; ky /= s;
-    float x = v[0], y = v[1], z = v[2];
-    float kv = kx * x + ky * y;                 // k · v (k no tiene componente Z)
-    v[0] = x * c + ( ky * z) * s + kx * kv * (1.0f - c);
-    v[1] = y * c + (-kx * z) * s + ky * kv * (1.0f - c);
-    v[2] = z * c + (kx * y - ky * x) * s;
+static void ejes_avion(float v[3]) {
+    float sx = v[0], sy = v[1], sz = v[2];
+    v[0] =  sz;    // X avión = +Z sensor
+    v[1] =  sy;    // Y avión = +Y sensor
+    v[2] = -sx;    // Z avión = -X sensor
 }
 
 /**
@@ -127,8 +125,9 @@ int main(void) {
     interrupts_init();             // IRQ de DIO1
     sx1262_start_rx_continuous();  // Escucha continua
 
-    float ref[3] = { 0, 0, 0 };    // Dirección "arriba" con el avión nivelado (promedio de los primeros paquetes)
-    int   n_ref = 0;
+    float suma_p = 0.0f;           // Para promediar la presión de referencia
+    int   n_ref = 0;               // Paquetes usados para la referencia
+    float p0 = 0.0f;               // Presión de referencia (altura 0) [hPa]
     float yaw = 0.0f;              // Rumbo relativo al encendido [°]
 
     while (1) {
@@ -147,34 +146,27 @@ int main(void) {
                     paquete_t p;
                     memcpy(&p, buffer, sizeof(paquete_t));
 
-                    float v[3] = { p.vx, p.vy, p.vz };   // "Arriba" filtrado por el TX
-                    float w[3] = { p.gx, p.gy, p.gz };   // Velocidad angular [°/s]
-
-                    // Primeros paquetes: el avión está quieto y nivelado -> se toma como referencia
-                    if (n_ref < PAQUETES_NIVELACION) {
-                        for (int k = 0; k < 3; k++) ref[k] += v[k];
-                        n_ref++;
-                        if (n_ref == PAQUETES_NIVELACION) {
-                            float n = sqrtf(ref[0] * ref[0] + ref[1] * ref[1] + ref[2] * ref[2]);
-                            if (n > 0.0f) { for (int k = 0; k < 3; k++) ref[k] /= n; }
-                            else          { ref[2] = 1.0f; }
-                        }
-                    } else {
-                        nivelar(ref, v);
-                        nivelar(ref, w);
-                    }
+                    float v[3] = { p.vx, p.vy, p.vz };   // "Arriba" filtrado por el TX (ejes del sensor)
+                    float w[3] = { p.gx, p.gy, p.gz };   // Velocidad angular [°/s] (ejes del sensor)
+                    ejes_avion(v);                       // Ahora en ejes del avión
+                    ejes_avion(w);
 
                     // Roll y pitch a partir de la dirección "arriba"
                     float roll  = atan2f(v[1], v[2]) * 57.29578f;
                     float pitch = atan2f(-v[0], sqrtf(v[1] * v[1] + v[2] * v[2])) * 57.29578f;
-#if INTERCAMBIAR_ROLL_PITCH
-                    float t = roll; roll = pitch; pitch = t;
-#endif
 
-                    // Yaw: se integra el giro alrededor de la vertical (sin magnetómetro, se desvía con el tiempo)
-                    if (n_ref >= PAQUETES_NIVELACION) {
-                        yaw += w[2] * SEG_POR_PAQUETE;
-                        yaw = angulo_0_360(yaw);
+                    // Altura con el barómetro: los primeros paquetes fijan la presión de referencia
+                    float altura_cm = 0.0f;
+                    if (n_ref < PAQUETES_REFERENCIA) {
+                        if (p.presion_hpa > 300.0f && p.presion_hpa < 1100.0f) {   // Lectura válida
+                            suma_p += p.presion_hpa;
+                            n_ref++;
+                            if (n_ref == PAQUETES_REFERENCIA) p0 = suma_p / PAQUETES_REFERENCIA;
+                        }
+                    } else {
+                        altura_cm = 44330.0f * (1.0f - powf(p.presion_hpa / p0, 0.1903f)) * 100.0f;
+                        // Yaw: se integra el giro alrededor de la vertical (sin magnetómetro, se desvía)
+                        yaw = angulo_0_360(yaw + w[2] * SEG_POR_PAQUETE);
                     }
 
                     int rpm = (int)lroundf(p.rpm);
@@ -190,7 +182,7 @@ int main(void) {
                                      angulo_0_360(roll) * GRAD_A_RAD,
                                      angulo_0_360(pitch) * GRAD_A_RAD,
                                      angulo_0_360(yaw) * GRAD_A_RAD,
-                                     limitar_ddd_d(p.altura_m), limitar_ddd_d(p.presion_hpa));
+                                     limitar_ddd_d(altura_cm), limitar_ddd_d(p.presion_hpa));
                     if (n == LARGO_TRAMA) {
                         stdio_put_string(trama, LARGO_TRAMA, false, false);   // Sin salto de línea ni \r
                         stdio_flush();

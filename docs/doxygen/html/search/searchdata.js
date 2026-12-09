@@ -1,9 +1,9 @@
 var indexSectionsWithContent =
 {
-  0: "25_abcdefgilmnprstvwy–",
+  0: "25_abcdefgilmprstvwy–",
   1: "rt",
   2: "prst",
-  3: "_abdefilmnpst",
+  3: "_abdefilmpst",
   4: "_bdgptw",
   5: "abgilmprs",
   6: "cdfv–"
