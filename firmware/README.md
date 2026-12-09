@@ -55,7 +55,7 @@ envía como 2π − ángulo), altura relativa en metros (`U`, 000.0–999.9) y p
 Ver `paquete_t` en `paquete.h`: número de paquete y valores `float` de aceleración [g], velocidad angular [°/s],
 vector "arriba" filtrado, presión [hPa], temperatura [°C], altura [m], RPM y batería [V]
 (divisor 2 kΩ / 1 kΩ en GP26: V_bat = V_pin × 3). Con LoRa SF7 / BW 125 kHz tarda unos
-107 ms en el aire.
+117 ms en el aire.
 
 ## Roll y pitch: filtrado contra la vibración del motor
 
