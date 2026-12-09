@@ -1,0 +1,395 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Cóndor – VANT: Archivo de código fuente firmware/RX_Project_LabVIEW/sx1262_driver.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Cóndor – VANT<span id="projectnumber">&#160;3.0</span>
+   </div>
+   <div id="projectbrief">Telemetría LoRa de una avioneta RC con Raspberry Pi Pico</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_d9edf6c004b4a7ff14fe9ae7a92214ee.html">firmware</a></li><li class="navelem"><a class="el" href="dir_d4abee9b0f18bc17c68d4d02cab542d1.html">RX_Project_LabVIEW</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">sx1262_driver.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="RX__Project__LabVIEW_2sx1262__driver_8c.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="TX__Project_2sx1262__driver_8h.html">sx1262_driver.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">// Consulta si el módem LoRa está procesando órdenes (BUSY == 1)</span></div>
+<div class="foldopen" id="foldopen00012" data-start="{" data-end="}">
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="RX__Project__LabVIEW_2sx1262__driver_8c.html#a12d7c77498812cfb92e85b9d64f0d7e6">   12</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#a12d7c77498812cfb92e85b9d64f0d7e6">sx1262_is_busy</a>(<span class="keywordtype">void</span>) {</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    <span class="keywordflow">return</span> (gpio_get(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a9f89eed7a5dafcbe45e35cb3d60bed69">PIN_BUSY</a>) == 1);</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>}</div>
+</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">// Permite seleccionar el chip (Es activo en bajo: 0 = activo, 1 = reposo)</span></div>
+<div class="foldopen" id="foldopen00017" data-start="{" data-end="}">
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="RX__Project__LabVIEW_2sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152">   17</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152">sx1262_select</a>(<span class="keywordtype">bool</span> select) {</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    gpio_put(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a7f43212b3a0600abb2a55b5d7ffa4a97">PIN_NSS</a>, select ? 0 : 1);</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>}</div>
+</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">// Bloquea la ejecución hasta que el pin BUSY baje a 0 (cuando no esté ocupado)</span></div>
+<div class="foldopen" id="foldopen00022" data-start="{" data-end="}">
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="RX__Project__LabVIEW_2sx1262__driver_8c.html#af0ba5ed7200555992def6a45abda7dab">   22</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af0ba5ed7200555992def6a45abda7dab">sx1262_wait_busy</a>(<span class="keywordtype">void</span>) {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordflow">while</span> (<a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#a12d7c77498812cfb92e85b9d64f0d7e6">sx1262_is_busy</a>()) {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        tight_loop_contents();</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    }</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>}</div>
+</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">// Inicialización de GPIOs y bus SPI0</span></div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="}">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="RX__Project__LabVIEW_2sx1262__driver_8c.html#a3a0f13bb81ab2fd2a6f3d8eb655d5bd2">   29</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#a3a0f13bb81ab2fd2a6f3d8eb655d5bd2">sx1262_hal_init</a>(<span class="keywordtype">void</span>) {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="comment">// Inicializar NSS, configurarlo como salida y ponerle valor de 1 (deseleccionado)</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    gpio_init(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a7f43212b3a0600abb2a55b5d7ffa4a97">PIN_NSS</a>);   gpio_set_dir(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a7f43212b3a0600abb2a55b5d7ffa4a97">PIN_NSS</a>, GPIO_OUT);   gpio_put(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a7f43212b3a0600abb2a55b5d7ffa4a97">PIN_NSS</a>, 1);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="comment">// Inicializar RESET y configurarlo como salida</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    gpio_init(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a6d990297df33b717e4d1489159aef8c0">PIN_RESET</a>); gpio_set_dir(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a6d990297df33b717e4d1489159aef8c0">PIN_RESET</a>, GPIO_OUT);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="comment">// Inicializar TXEN, configurarlo como salida y con valor de 0 (apagado)</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    gpio_init(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a9cbe9990d3fd2082b743000b2470140b">PIN_TXEN</a>);  gpio_set_dir(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a9cbe9990d3fd2082b743000b2470140b">PIN_TXEN</a>, GPIO_OUT);  gpio_put(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a9cbe9990d3fd2082b743000b2470140b">PIN_TXEN</a>, 0);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="comment">// Inicializar RXEN, configurarlo como salida y con valor de 0 (apagado)</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    gpio_init(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#af12cc9d213f5be71f32e72cc1f394e24">PIN_RXEN</a>);  gpio_set_dir(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#af12cc9d213f5be71f32e72cc1f394e24">PIN_RXEN</a>, GPIO_OUT);  gpio_put(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#af12cc9d213f5be71f32e72cc1f394e24">PIN_RXEN</a>, 0);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="comment">// Inicializar BUSY y configurarlo como entrada</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    gpio_init(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a9f89eed7a5dafcbe45e35cb3d60bed69">PIN_BUSY</a>);  gpio_set_dir(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a9f89eed7a5dafcbe45e35cb3d60bed69">PIN_BUSY</a>, GPIO_IN);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="comment">// Inicializar DIO1 y configurarlo como entrada</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    gpio_init(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a71946605b86974ee55f662c1c65bb226">PIN_DIO1</a>);  gpio_set_dir(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a71946605b86974ee55f662c1c65bb226">PIN_DIO1</a>, GPIO_IN);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="comment">// Configurar frecuencia del puerto SPI en 2 MHz</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    spi_init(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a8112c985f7444e82198d7571ce0a9160">SPI_PORT</a>, 2 * 1000 * 1000);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="comment">// Establecer el formato del puerto SPI (8 bits, CPOL 0, CPHA 0, MSB First para modo 0)</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    spi_set_format(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a8112c985f7444e82198d7571ce0a9160">SPI_PORT</a>, 8, SPI_CPOL_0, SPI_CPHA_0, SPI_MSB_FIRST);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="comment">// Configurar pines SCK, MOSI y MISO en función SPI</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    gpio_set_function(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a6a1a3e97267377d1b18bb9073192fdf1">PIN_SCK</a>, GPIO_FUNC_SPI);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    gpio_set_function(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#abaeddda4b992af7165ed898ab8b2b4ac">PIN_MOSI</a>, GPIO_FUNC_SPI);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    gpio_set_function(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a46bdd417480dec5cb9cf196af3c7489c">PIN_MISO</a>, GPIO_FUNC_SPI);</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>}</div>
+</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">// Reset físico por hardware: </span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment">// Reset en 0 por 10 ms, luego Reset en 1 y espera 20 ms</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="comment">// Espera hasta que BUSY esté desocupado (baje a 0)</span></div>
+<div class="foldopen" id="foldopen00058" data-start="{" data-end="}">
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="RX__Project__LabVIEW_2sx1262__driver_8c.html#ac302aea5f9b0bb934f64bf73b92e65d7">   58</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ac302aea5f9b0bb934f64bf73b92e65d7">sx1262_reset</a>(<span class="keywordtype">void</span>) {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    gpio_put(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a6d990297df33b717e4d1489159aef8c0">PIN_RESET</a>, 0);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    sleep_ms(10);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    gpio_put(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a6d990297df33b717e4d1489159aef8c0">PIN_RESET</a>, 1);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    sleep_ms(20);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af0ba5ed7200555992def6a45abda7dab">sx1262_wait_busy</a>();</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>}</div>
+</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="comment">// Envío de comandos SPI al chip SX1262</span></div>
+<div class="foldopen" id="foldopen00067" data-start="{" data-end="}">
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="RX__Project__LabVIEW_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">   67</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(uint8_t opcode, <span class="keyword">const</span> uint8_t *buffer, <span class="keywordtype">size_t</span> size) {</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af0ba5ed7200555992def6a45abda7dab">sx1262_wait_busy</a>();   <span class="comment">// Espera que BUSY se desocupe</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152">sx1262_select</a>(<span class="keyword">true</span>);  <span class="comment">// Pone NSS en 0 para iniciar trama</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    spi_write_blocking(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a8112c985f7444e82198d7571ce0a9160">SPI_PORT</a>, &amp;opcode, 1);  <span class="comment">// Escribe el opcode en el puerto SPI</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordflow">if</span> (size &gt; 0 &amp;&amp; buffer != NULL) {          <span class="comment">// Verifica si el comando lleva parámetros</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        spi_write_blocking(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a8112c985f7444e82198d7571ce0a9160">SPI_PORT</a>, buffer, size); <span class="comment">// Escribe los parámetros en el puerto SPI</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    }</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152">sx1262_select</a>(<span class="keyword">false</span>); <span class="comment">// Pone NSS en 1 para cerrar trama y ejecutar comando</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>}</div>
+</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="comment">// Escritura en la memoria RAM interna del módulo</span></div>
+<div class="foldopen" id="foldopen00078" data-start="{" data-end="}">
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="RX__Project__LabVIEW_2sx1262__driver_8c.html#ac5952b45f04f51fe0da6cca83262ef02">   78</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ac5952b45f04f51fe0da6cca83262ef02">sx1262_write_buffer</a>(uint8_t offset, <span class="keyword">const</span> uint8_t *data, <span class="keywordtype">size_t</span> length) {</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af0ba5ed7200555992def6a45abda7dab">sx1262_wait_busy</a>();  <span class="comment">// Espera que BUSY se desocupe</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152">sx1262_select</a>(<span class="keyword">true</span>); <span class="comment">// NSS en 0</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    uint8_t cmd[2] = { <a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a2a7cfa16f3ca9492d10f6716daf5a134">SX126X_CMD_WRITE_BUFFER</a>, offset }; <span class="comment">// Comando escribir + dirección inicial en RAM</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    spi_write_blocking(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a8112c985f7444e82198d7571ce0a9160">SPI_PORT</a>, cmd, 2);     <span class="comment">// Escribe comando y dirección en SPI</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    spi_write_blocking(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a8112c985f7444e82198d7571ce0a9160">SPI_PORT</a>, data, length); <span class="comment">// Escribe los datos del mensaje en SPI</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152">sx1262_select</a>(<span class="keyword">false</span>); <span class="comment">// NSS en 1</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>}</div>
+</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="comment">// Lectura del búfer RAM del SX1262</span></div>
+<div class="foldopen" id="foldopen00088" data-start="{" data-end="}">
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="RX__Project__LabVIEW_2sx1262__driver_8c.html#ac53d49ffc05b05c572136aaecd632d16">   88</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ac53d49ffc05b05c572136aaecd632d16">sx1262_read_buffer</a>(uint8_t offset, uint8_t *buffer, <span class="keywordtype">size_t</span> size) {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af0ba5ed7200555992def6a45abda7dab">sx1262_wait_busy</a>();   <span class="comment">// Espera que BUSY se desocupe</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152">sx1262_select</a>(<span class="keyword">true</span>);  <span class="comment">// NSS en 0</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    uint8_t dummy = 0x00; <span class="comment">// Byte de espera para que el chip prepare el dato interno</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    uint8_t cmd[2] = { <a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a022a7914466d77c9cda87c0c5695530c">SX126X_CMD_READ_BUFFER</a>, offset }; <span class="comment">// Comando leer + dirección inicial en RAM</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    spi_write_blocking(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a8112c985f7444e82198d7571ce0a9160">SPI_PORT</a>, cmd, 2);      <span class="comment">// Escribe comando y dirección en SPI</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    spi_write_blocking(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a8112c985f7444e82198d7571ce0a9160">SPI_PORT</a>, &amp;dummy, 1);   <span class="comment">// Envía el byte dummy de sincronización</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    spi_read_blocking(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a8112c985f7444e82198d7571ce0a9160">SPI_PORT</a>, 0x00, buffer, size); <span class="comment">// Lee los datos de la RAM (enviando 0x00 por MOSI)</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152">sx1262_select</a>(<span class="keyword">false</span>); <span class="comment">// NSS en 1</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>}</div>
+</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="comment">// Obtener longitud y puntero de inicio del paquete recibido en RAM</span></div>
+<div class="foldopen" id="foldopen00100" data-start="{" data-end="}">
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="RX__Project__LabVIEW_2sx1262__driver_8c.html#a2dcaf8eac8fffaf3663ec31b21048a36">  100</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#a2dcaf8eac8fffaf3663ec31b21048a36">sx1262_get_rx_buffer_status</a>(uint8_t *payload_len, uint8_t *start_ptr) {</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af0ba5ed7200555992def6a45abda7dab">sx1262_wait_busy</a>();   <span class="comment">// Espera que BUSY se desocupe</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152">sx1262_select</a>(<span class="keyword">true</span>);  <span class="comment">// NSS en 0</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    uint8_t cmd = <a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a54316acfba1b9b72524aaab97d7c3ac7">SX126X_CMD_GET_RX_BUFFER_STATUS</a>; <span class="comment">// Comando para consultar estado del buffer RX</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    uint8_t dummy = 0x00;         <span class="comment">// Byte de espera obligatorio antes de leer respuesta</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    uint8_t rx_status[2] = { 0 }; <span class="comment">// Arreglo para guardar los 2 bytes de respuesta del chip</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    spi_write_blocking(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a8112c985f7444e82198d7571ce0a9160">SPI_PORT</a>, &amp;cmd, 1);   <span class="comment">// Escribe comando en SPI</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    spi_write_blocking(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a8112c985f7444e82198d7571ce0a9160">SPI_PORT</a>, &amp;dummy, 1); <span class="comment">// Escribe byte dummy en SPI</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    spi_read_blocking(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a8112c985f7444e82198d7571ce0a9160">SPI_PORT</a>, 0x00, rx_status, 2); <span class="comment">// Lee los 2 bytes de estado desde el chip</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152">sx1262_select</a>(<span class="keyword">false</span>); <span class="comment">// NSS en 1</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    *payload_len = rx_status[0]; <span class="comment">// Guarda el tamaño en bytes del paquete recibido</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    *start_ptr = rx_status[1];   <span class="comment">// Guarda la dirección de RAM donde empieza el paquete</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>}</div>
+</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="comment">// Lee el registro interno de interrupciones del SX1262</span></div>
+<div class="foldopen" id="foldopen00117" data-start="{" data-end="}">
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="RX__Project__LabVIEW_2sx1262__driver_8c.html#aa4f0fd41465788ecef6c7597bfc63812">  117</a></span>uint16_t <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#aa4f0fd41465788ecef6c7597bfc63812">sx1262_get_irq_status</a>(<span class="keywordtype">void</span>) {</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af0ba5ed7200555992def6a45abda7dab">sx1262_wait_busy</a>();  <span class="comment">// Espera que BUSY se desocupe</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152">sx1262_select</a>(<span class="keyword">true</span>); <span class="comment">// NSS en 0</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    uint8_t cmd = <a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#ab9d4c9c44083ffb8698dd97e5858dee6">SX126X_CMD_GET_IRQ_STATUS</a>; <span class="comment">// Comando para consultar estado de las IRQs</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    uint8_t buf[3] = { 0 }; <span class="comment">// Buffer de 3 bytes: [0]=Status chip, [1]=IRQ parte alta, [2]=IRQ parte baja</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    spi_write_blocking(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a8112c985f7444e82198d7571ce0a9160">SPI_PORT</a>, &amp;cmd, 1);     <span class="comment">// Escribe comando en SPI</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    spi_read_blocking(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a8112c985f7444e82198d7571ce0a9160">SPI_PORT</a>, 0x00, buf, 3); <span class="comment">// Lee los 3 bytes de respuesta por SPI</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152">sx1262_select</a>(<span class="keyword">false</span>); <span class="comment">// NSS en 1</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keywordflow">return</span> ((uint16_t)buf[1] &lt;&lt; 8) | buf[2]; <span class="comment">// Une los bytes alto y bajo en un entero de 16 bits</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>}</div>
+</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span><span class="comment">// Limpia las banderas de interrupción internas del SX1262</span></div>
+<div class="foldopen" id="foldopen00131" data-start="{" data-end="}">
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno"><a class="line" href="RX__Project__LabVIEW_2sx1262__driver_8c.html#a5f838cff771099c299412d02c6e53163">  131</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#a5f838cff771099c299412d02c6e53163">sx1262_clear_irq_status</a>(uint16_t irq_mask) {</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    uint8_t clear_irq[2] = {</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        (uint8_t)((irq_mask &gt;&gt; 8) &amp; 0xFF), <span class="comment">// Byte alto de la máscara de interrupciones a limpiar</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        (uint8_t)(irq_mask &amp; 0xFF)         <span class="comment">// Byte bajo de la máscara de interrupciones a limpiar</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    };</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a0f86df7f9556a9894b43c9dee61b026f">SX126X_CMD_CLEAR_IRQ_STATUS</a>, clear_irq, 2); <span class="comment">// Pone en 0 las IRQs indicadas</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>}</div>
+</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="comment">// Configuración de radio LoRa en 915 MHz para transmisión</span></div>
+<div class="foldopen" id="foldopen00140" data-start="{" data-end="}">
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="RX__Project__LabVIEW_2sx1262__driver_8c.html#aa65b4fa6e64b767b95bd5dbe670dbc06">  140</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#aa65b4fa6e64b767b95bd5dbe670dbc06">sx1262_init_lora_tx</a>(uint8_t payload_len) {</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ac302aea5f9b0bb934f64bf73b92e65d7">sx1262_reset</a>(); <span class="comment">// Hace reset físico del transceptor</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    uint8_t stdby = 0x00;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a41d264a4a86ef6c5917328b005a1a01c">SX126X_CMD_SET_STANDBY</a>, &amp;stdby, 1); <span class="comment">// Pone el chip en modo STANDBY para configurar</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span> </div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    uint8_t pkt_type = 0x01; <span class="comment">// Protocolo LoRa</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a5cef79c026108501a8b2f710fe49b707">SX126X_CMD_SET_PACKET_TYPE</a>, &amp;pkt_type, 1); <span class="comment">// Define el tipo de protocolo (LoRa)</span></div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    uint8_t cal_img[2] = { 0xE1, 0xE9 }; <span class="comment">// Calibra filtros internos para la banda 902 - 928 MHz</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a46d56a1b2c756ea854243bb19f06b357">SX126X_CMD_CALIBRATE_IMAGE</a>, cal_img, 2);</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span> </div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    uint8_t rf_freq[4] = { 0x39, 0x30, 0x00, 0x00 }; <span class="comment">// Frecuencia 915 MHz</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a19b8def0dde32212764bbfb84c0d6a29">SX126X_CMD_SET_RF_FREQUENCY</a>, rf_freq, 4); <span class="comment">// Configura la frecuencia portadora</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    uint8_t dio2_rf = 0x01; <span class="comment">// Configura DIO2 para controlar automáticamente el switch RF</span></div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#acfa72811c91fa646f95765767ab07336">SX126X_CMD_SET_DIO2_AS_RF_SWITCH</a>, &amp;dio2_rf, 1);</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    uint8_t pa_config[4] = { 0x04, 0x07, 0x00, 0x01 };</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a01dff4d52b4ecbf1d50fce4d7749e81d">SX126X_CMD_SET_PA_CONFIG</a>, pa_config, 4); <span class="comment">// Configura el amplificador interno para +22 dBm</span></div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    uint8_t tx_params[2] = { 0x16, 0x07 };</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a0a29358afc25ecfb38dba258655f7e5d">SX126X_CMD_SET_TX_PARAMS</a>, tx_params, 2); <span class="comment">// Define potencia de salida (+22 dBm) y rampa TX</span></div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    uint8_t buf_base[2] = { 0x00, 0x00 };</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a66cc5835329209d931aa0d13c5a31fab">SX126X_CMD_SET_BUFFER_BASE_ADDR</a>, buf_base, 2); <span class="comment">// Fija inicio de RAM en 0x00 para TX y RX</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span> </div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    uint8_t mod_params[8] = { 0x07, 0x04, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00 }; <span class="comment">// SF7, BW 125 kHz, CR 4/5</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a6e25a01889a9577b183296912e3015bf">SX126X_CMD_SET_MODULATION_PARAMS</a>, mod_params, 8); <span class="comment">// Configura la modulación LoRa</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span> </div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    uint8_t pkt_params[9] = { 0x00, 0x0C, 0x00, payload_len, 0x01, 0x00, 0x00, 0x00, 0x00 };</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#ab256160e64f9ebe3bb3a2114fdd4e517">SX126X_CMD_SET_PACKET_PARAMS</a>, pkt_params, 9); <span class="comment">// Define preámbulo (12), header explícito, tamaño y CRC</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span> </div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    uint8_t irq_params[8] = { 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00 }; <span class="comment">// TxDone -&gt; DIO1</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#aa703d5ccb666264f596e050de66c7d05">SX126X_CMD_SET_DIO_IRQ_PARAMS</a>, irq_params, 8); <span class="comment">// Enruta la interrupción TxDone al pin DIO1</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>}</div>
+</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span> </div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span><span class="comment">// Carga datos en el buffer y dispara la transmisión no bloqueante</span></div>
+<div class="foldopen" id="foldopen00178" data-start="{" data-end="}">
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno"><a class="line" href="RX__Project__LabVIEW_2sx1262__driver_8c.html#ad6d72b93d1fbb462f910f785fca4dc7b">  178</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ad6d72b93d1fbb462f910f785fca4dc7b">sx1262_send_packet</a>(<span class="keyword">const</span> uint8_t *data, uint8_t length) {</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    gpio_put(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a9cbe9990d3fd2082b743000b2470140b">PIN_TXEN</a>, 1); <span class="comment">// Enciende etapa de transmisión (TX)</span></div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    gpio_put(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#af12cc9d213f5be71f32e72cc1f394e24">PIN_RXEN</a>, 0); <span class="comment">// Apaga etapa de recepción (RX)</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span> </div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ac5952b45f04f51fe0da6cca83262ef02">sx1262_write_buffer</a>(0x00, data, length); <span class="comment">// Copia los datos a la dirección 0x00 de la RAM del chip</span></div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    uint8_t tx_timeout[3] = { 0x00, 0x00, 0x00 }; <span class="comment">// Sin timeout (transmite hasta terminar el paquete)</span></div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#adf182b0665a1917a76f87834dffd1292">SX126X_CMD_SET_TX</a>, tx_timeout, 3); <span class="comment">// Ordena al chip iniciar la transmisión por aire</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>}</div>
+</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span><span class="comment">// Apaga etapa de transmisión y limpia IRQ TxDone</span></div>
+<div class="foldopen" id="foldopen00189" data-start="{" data-end="}">
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno"><a class="line" href="RX__Project__LabVIEW_2sx1262__driver_8c.html#a7f11d793c0ac87071b01e3bbfb835071">  189</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#a7f11d793c0ac87071b01e3bbfb835071">sx1262_finish_tx</a>(<span class="keywordtype">void</span>) {</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    gpio_put(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a9cbe9990d3fd2082b743000b2470140b">PIN_TXEN</a>, 0); <span class="comment">// Apaga etapa TX</span></div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#a5f838cff771099c299412d02c6e53163">sx1262_clear_irq_status</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a7eb5551ba65079deeee2357b0fe8438b">SX126X_IRQ_TX_DONE</a>); <span class="comment">// Limpia la bandera de fin de transmisión</span></div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>}</div>
+</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span> </div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span><span class="comment">// Configuración de radio LoRa en 915 MHz para recepción</span></div>
+<div class="foldopen" id="foldopen00195" data-start="{" data-end="}">
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno"><a class="line" href="RX__Project__LabVIEW_2sx1262__driver_8c.html#aee9e3529b7d721f278de363db44276f8">  195</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#aee9e3529b7d721f278de363db44276f8">sx1262_init_lora_rx</a>(<span class="keywordtype">void</span>) {</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#ac302aea5f9b0bb934f64bf73b92e65d7">sx1262_reset</a>(); <span class="comment">// Hace reset físico del transceptor</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span> </div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    uint8_t stdby = 0x00;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a41d264a4a86ef6c5917328b005a1a01c">SX126X_CMD_SET_STANDBY</a>, &amp;stdby, 1); <span class="comment">// Pone el chip en modo STANDBY</span></div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span> </div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    uint8_t pkt_type = 0x01; <span class="comment">// Protocolo LoRa</span></div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a5cef79c026108501a8b2f710fe49b707">SX126X_CMD_SET_PACKET_TYPE</a>, &amp;pkt_type, 1); <span class="comment">// Define protocolo LoRa</span></div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    uint8_t cal_img[2] = { 0xE1, 0xE9 }; <span class="comment">// Calibra filtros internos para banda 902 - 928 MHz</span></div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a46d56a1b2c756ea854243bb19f06b357">SX126X_CMD_CALIBRATE_IMAGE</a>, cal_img, 2);</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    uint8_t rf_freq[4] = { 0x39, 0x30, 0x00, 0x00 }; <span class="comment">// Frecuencia 915 MHz</span></div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a19b8def0dde32212764bbfb84c0d6a29">SX126X_CMD_SET_RF_FREQUENCY</a>, rf_freq, 4); <span class="comment">// Configura frecuencia portadora</span></div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span> </div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    uint8_t dio2_rf = 0x01; <span class="comment">// Configura DIO2 para controlar automáticamente el switch RF</span></div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#acfa72811c91fa646f95765767ab07336">SX126X_CMD_SET_DIO2_AS_RF_SWITCH</a>, &amp;dio2_rf, 1);</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span> </div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    uint8_t buf_base[2] = { 0x00, 0x00 };</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a66cc5835329209d931aa0d13c5a31fab">SX126X_CMD_SET_BUFFER_BASE_ADDR</a>, buf_base, 2); <span class="comment">// Fija inicio de RAM en 0x00 para TX y RX</span></div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span> </div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    uint8_t mod_params[8] = { 0x07, 0x04, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00 }; <span class="comment">// SF7, BW 125 kHz, CR 4/5</span></div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a6e25a01889a9577b183296912e3015bf">SX126X_CMD_SET_MODULATION_PARAMS</a>, mod_params, 8); <span class="comment">// Configura modulación LoRa</span></div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span> </div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    uint8_t pkt_params[9] = { 0x00, 0x0C, 0x00, 0xFF, 0x01, 0x00, 0x00, 0x00, 0x00 };</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#ab256160e64f9ebe3bb3a2114fdd4e517">SX126X_CMD_SET_PACKET_PARAMS</a>, pkt_params, 9); <span class="comment">// Preámbulo (12), header explícito, máx 255 bytes, CRC</span></div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span> </div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    uint8_t irq_params[8] = { 0x00, 0x02, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00 }; <span class="comment">// RxDone -&gt; DIO1</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#aa703d5ccb666264f596e050de66c7d05">SX126X_CMD_SET_DIO_IRQ_PARAMS</a>, irq_params, 8); <span class="comment">// Enruta la interrupción RxDone al pin DIO1</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>}</div>
+</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span> </div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span><span class="comment">// Habilita la antena en RX y coloca el módem en escucha continua</span></div>
+<div class="foldopen" id="foldopen00227" data-start="{" data-end="}">
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno"><a class="line" href="RX__Project__LabVIEW_2sx1262__driver_8c.html#a21ad3648d42926e677b37454debc0b95">  227</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#a21ad3648d42926e677b37454debc0b95">sx1262_start_rx_continuous</a>(<span class="keywordtype">void</span>) {</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    gpio_put(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#af12cc9d213f5be71f32e72cc1f394e24">PIN_RXEN</a>, 1); <span class="comment">// Enciende etapa de recepción (RX)</span></div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    gpio_put(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a9cbe9990d3fd2082b743000b2470140b">PIN_TXEN</a>, 0); <span class="comment">// Apaga etapa de transmisión (TX)</span></div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span> </div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    uint8_t rx_timeout[3] = { 0xFF, 0xFF, 0xFF }; <span class="comment">// 0xFFFFFF = Modo recepción continua sin timeout</span></div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    <a class="code hl_function" href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a>(<a class="code hl_define" href="TX__Project_2sx1262__driver_8h.html#a44d71e78062adadfa82bb10b653efee3">SX126X_CMD_SET_RX</a>, rx_timeout, 3); <span class="comment">// Pone el chip a escuchar paquetes indefinidamente</span></div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>}</div>
+</div>
+<div class="ttc" id="aRX__Project_2sx1262__driver_8c_html_a12d7c77498812cfb92e85b9d64f0d7e6"><div class="ttname"><a href="RX__Project_2sx1262__driver_8c.html#a12d7c77498812cfb92e85b9d64f0d7e6">sx1262_is_busy</a></div><div class="ttdeci">bool sx1262_is_busy(void)</div><div class="ttdef"><b>Definition</b> <a href="RX__Project_2sx1262__driver_8c_source.html#l00012">sx1262_driver.c:12</a></div></div>
+<div class="ttc" id="aRX__Project_2sx1262__driver_8c_html_a21ad3648d42926e677b37454debc0b95"><div class="ttname"><a href="RX__Project_2sx1262__driver_8c.html#a21ad3648d42926e677b37454debc0b95">sx1262_start_rx_continuous</a></div><div class="ttdeci">void sx1262_start_rx_continuous(void)</div><div class="ttdef"><b>Definition</b> <a href="RX__Project_2sx1262__driver_8c_source.html#l00227">sx1262_driver.c:227</a></div></div>
+<div class="ttc" id="aRX__Project_2sx1262__driver_8c_html_a2dcaf8eac8fffaf3663ec31b21048a36"><div class="ttname"><a href="RX__Project_2sx1262__driver_8c.html#a2dcaf8eac8fffaf3663ec31b21048a36">sx1262_get_rx_buffer_status</a></div><div class="ttdeci">void sx1262_get_rx_buffer_status(uint8_t *payload_len, uint8_t *start_ptr)</div><div class="ttdef"><b>Definition</b> <a href="RX__Project_2sx1262__driver_8c_source.html#l00100">sx1262_driver.c:100</a></div></div>
+<div class="ttc" id="aRX__Project_2sx1262__driver_8c_html_a3a0f13bb81ab2fd2a6f3d8eb655d5bd2"><div class="ttname"><a href="RX__Project_2sx1262__driver_8c.html#a3a0f13bb81ab2fd2a6f3d8eb655d5bd2">sx1262_hal_init</a></div><div class="ttdeci">void sx1262_hal_init(void)</div><div class="ttdef"><b>Definition</b> <a href="RX__Project_2sx1262__driver_8c_source.html#l00029">sx1262_driver.c:29</a></div></div>
+<div class="ttc" id="aRX__Project_2sx1262__driver_8c_html_a5f838cff771099c299412d02c6e53163"><div class="ttname"><a href="RX__Project_2sx1262__driver_8c.html#a5f838cff771099c299412d02c6e53163">sx1262_clear_irq_status</a></div><div class="ttdeci">void sx1262_clear_irq_status(uint16_t irq_mask)</div><div class="ttdef"><b>Definition</b> <a href="RX__Project_2sx1262__driver_8c_source.html#l00131">sx1262_driver.c:131</a></div></div>
+<div class="ttc" id="aRX__Project_2sx1262__driver_8c_html_a7f11d793c0ac87071b01e3bbfb835071"><div class="ttname"><a href="RX__Project_2sx1262__driver_8c.html#a7f11d793c0ac87071b01e3bbfb835071">sx1262_finish_tx</a></div><div class="ttdeci">void sx1262_finish_tx(void)</div><div class="ttdef"><b>Definition</b> <a href="RX__Project_2sx1262__driver_8c_source.html#l00189">sx1262_driver.c:189</a></div></div>
+<div class="ttc" id="aRX__Project_2sx1262__driver_8c_html_aa4f0fd41465788ecef6c7597bfc63812"><div class="ttname"><a href="RX__Project_2sx1262__driver_8c.html#aa4f0fd41465788ecef6c7597bfc63812">sx1262_get_irq_status</a></div><div class="ttdeci">uint16_t sx1262_get_irq_status(void)</div><div class="ttdef"><b>Definition</b> <a href="RX__Project_2sx1262__driver_8c_source.html#l00117">sx1262_driver.c:117</a></div></div>
+<div class="ttc" id="aRX__Project_2sx1262__driver_8c_html_aa65b4fa6e64b767b95bd5dbe670dbc06"><div class="ttname"><a href="RX__Project_2sx1262__driver_8c.html#aa65b4fa6e64b767b95bd5dbe670dbc06">sx1262_init_lora_tx</a></div><div class="ttdeci">void sx1262_init_lora_tx(uint8_t payload_len)</div><div class="ttdef"><b>Definition</b> <a href="RX__Project_2sx1262__driver_8c_source.html#l00140">sx1262_driver.c:140</a></div></div>
+<div class="ttc" id="aRX__Project_2sx1262__driver_8c_html_ab3475577f2a38b96368ee24e45f44152"><div class="ttname"><a href="RX__Project_2sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152">sx1262_select</a></div><div class="ttdeci">static void sx1262_select(bool select)</div><div class="ttdef"><b>Definition</b> <a href="RX__Project_2sx1262__driver_8c_source.html#l00017">sx1262_driver.c:17</a></div></div>
+<div class="ttc" id="aRX__Project_2sx1262__driver_8c_html_ac302aea5f9b0bb934f64bf73b92e65d7"><div class="ttname"><a href="RX__Project_2sx1262__driver_8c.html#ac302aea5f9b0bb934f64bf73b92e65d7">sx1262_reset</a></div><div class="ttdeci">void sx1262_reset(void)</div><div class="ttdef"><b>Definition</b> <a href="RX__Project_2sx1262__driver_8c_source.html#l00058">sx1262_driver.c:58</a></div></div>
+<div class="ttc" id="aRX__Project_2sx1262__driver_8c_html_ac53d49ffc05b05c572136aaecd632d16"><div class="ttname"><a href="RX__Project_2sx1262__driver_8c.html#ac53d49ffc05b05c572136aaecd632d16">sx1262_read_buffer</a></div><div class="ttdeci">void sx1262_read_buffer(uint8_t offset, uint8_t *buffer, size_t size)</div><div class="ttdef"><b>Definition</b> <a href="RX__Project_2sx1262__driver_8c_source.html#l00088">sx1262_driver.c:88</a></div></div>
+<div class="ttc" id="aRX__Project_2sx1262__driver_8c_html_ac5952b45f04f51fe0da6cca83262ef02"><div class="ttname"><a href="RX__Project_2sx1262__driver_8c.html#ac5952b45f04f51fe0da6cca83262ef02">sx1262_write_buffer</a></div><div class="ttdeci">void sx1262_write_buffer(uint8_t offset, const uint8_t *data, size_t length)</div><div class="ttdef"><b>Definition</b> <a href="RX__Project_2sx1262__driver_8c_source.html#l00078">sx1262_driver.c:78</a></div></div>
+<div class="ttc" id="aRX__Project_2sx1262__driver_8c_html_ad6d72b93d1fbb462f910f785fca4dc7b"><div class="ttname"><a href="RX__Project_2sx1262__driver_8c.html#ad6d72b93d1fbb462f910f785fca4dc7b">sx1262_send_packet</a></div><div class="ttdeci">void sx1262_send_packet(const uint8_t *data, uint8_t length)</div><div class="ttdef"><b>Definition</b> <a href="RX__Project_2sx1262__driver_8c_source.html#l00178">sx1262_driver.c:178</a></div></div>
+<div class="ttc" id="aRX__Project_2sx1262__driver_8c_html_aee9e3529b7d721f278de363db44276f8"><div class="ttname"><a href="RX__Project_2sx1262__driver_8c.html#aee9e3529b7d721f278de363db44276f8">sx1262_init_lora_rx</a></div><div class="ttdeci">void sx1262_init_lora_rx(void)</div><div class="ttdef"><b>Definition</b> <a href="RX__Project_2sx1262__driver_8c_source.html#l00195">sx1262_driver.c:195</a></div></div>
+<div class="ttc" id="aRX__Project_2sx1262__driver_8c_html_af035be9408483c6ee19020fcc069d0f9"><div class="ttname"><a href="RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9">sx1262_write_command</a></div><div class="ttdeci">void sx1262_write_command(uint8_t opcode, const uint8_t *buffer, size_t size)</div><div class="ttdef"><b>Definition</b> <a href="RX__Project_2sx1262__driver_8c_source.html#l00067">sx1262_driver.c:67</a></div></div>
+<div class="ttc" id="aRX__Project_2sx1262__driver_8c_html_af0ba5ed7200555992def6a45abda7dab"><div class="ttname"><a href="RX__Project_2sx1262__driver_8c.html#af0ba5ed7200555992def6a45abda7dab">sx1262_wait_busy</a></div><div class="ttdeci">static void sx1262_wait_busy(void)</div><div class="ttdef"><b>Definition</b> <a href="RX__Project_2sx1262__driver_8c_source.html#l00022">sx1262_driver.c:22</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html">sx1262_driver.h</a></div><div class="ttdoc">Driver del transceptor LoRa SX1262 (módulo LR30-A del kit DX-LR30-900M22SP) por SPI0.</div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a01dff4d52b4ecbf1d50fce4d7749e81d"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a01dff4d52b4ecbf1d50fce4d7749e81d">SX126X_CMD_SET_PA_CONFIG</a></div><div class="ttdeci">#define SX126X_CMD_SET_PA_CONFIG</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00038">sx1262_driver.h:38</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a022a7914466d77c9cda87c0c5695530c"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a022a7914466d77c9cda87c0c5695530c">SX126X_CMD_READ_BUFFER</a></div><div class="ttdeci">#define SX126X_CMD_READ_BUFFER</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00047">sx1262_driver.h:47</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a0a29358afc25ecfb38dba258655f7e5d"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a0a29358afc25ecfb38dba258655f7e5d">SX126X_CMD_SET_TX_PARAMS</a></div><div class="ttdeci">#define SX126X_CMD_SET_TX_PARAMS</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00039">sx1262_driver.h:39</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a0f86df7f9556a9894b43c9dee61b026f"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a0f86df7f9556a9894b43c9dee61b026f">SX126X_CMD_CLEAR_IRQ_STATUS</a></div><div class="ttdeci">#define SX126X_CMD_CLEAR_IRQ_STATUS</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00045">sx1262_driver.h:45</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a19b8def0dde32212764bbfb84c0d6a29"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a19b8def0dde32212764bbfb84c0d6a29">SX126X_CMD_SET_RF_FREQUENCY</a></div><div class="ttdeci">#define SX126X_CMD_SET_RF_FREQUENCY</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00037">sx1262_driver.h:37</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a2a7cfa16f3ca9492d10f6716daf5a134"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a2a7cfa16f3ca9492d10f6716daf5a134">SX126X_CMD_WRITE_BUFFER</a></div><div class="ttdeci">#define SX126X_CMD_WRITE_BUFFER</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00046">sx1262_driver.h:46</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a41d264a4a86ef6c5917328b005a1a01c"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a41d264a4a86ef6c5917328b005a1a01c">SX126X_CMD_SET_STANDBY</a></div><div class="ttdeci">#define SX126X_CMD_SET_STANDBY</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00035">sx1262_driver.h:35</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a44d71e78062adadfa82bb10b653efee3"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a44d71e78062adadfa82bb10b653efee3">SX126X_CMD_SET_RX</a></div><div class="ttdeci">#define SX126X_CMD_SET_RX</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00050">sx1262_driver.h:50</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a46bdd417480dec5cb9cf196af3c7489c"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a46bdd417480dec5cb9cf196af3c7489c">PIN_MISO</a></div><div class="ttdeci">#define PIN_MISO</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00026">sx1262_driver.h:26</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a46d56a1b2c756ea854243bb19f06b357"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a46d56a1b2c756ea854243bb19f06b357">SX126X_CMD_CALIBRATE_IMAGE</a></div><div class="ttdeci">#define SX126X_CMD_CALIBRATE_IMAGE</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00051">sx1262_driver.h:51</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a54316acfba1b9b72524aaab97d7c3ac7"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a54316acfba1b9b72524aaab97d7c3ac7">SX126X_CMD_GET_RX_BUFFER_STATUS</a></div><div class="ttdeci">#define SX126X_CMD_GET_RX_BUFFER_STATUS</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00048">sx1262_driver.h:48</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a5cef79c026108501a8b2f710fe49b707"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a5cef79c026108501a8b2f710fe49b707">SX126X_CMD_SET_PACKET_TYPE</a></div><div class="ttdeci">#define SX126X_CMD_SET_PACKET_TYPE</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00036">sx1262_driver.h:36</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a66cc5835329209d931aa0d13c5a31fab"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a66cc5835329209d931aa0d13c5a31fab">SX126X_CMD_SET_BUFFER_BASE_ADDR</a></div><div class="ttdeci">#define SX126X_CMD_SET_BUFFER_BASE_ADDR</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00040">sx1262_driver.h:40</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a6a1a3e97267377d1b18bb9073192fdf1"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a6a1a3e97267377d1b18bb9073192fdf1">PIN_SCK</a></div><div class="ttdeci">#define PIN_SCK</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00024">sx1262_driver.h:24</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a6d990297df33b717e4d1489159aef8c0"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a6d990297df33b717e4d1489159aef8c0">PIN_RESET</a></div><div class="ttdeci">#define PIN_RESET</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00029">sx1262_driver.h:29</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a6e25a01889a9577b183296912e3015bf"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a6e25a01889a9577b183296912e3015bf">SX126X_CMD_SET_MODULATION_PARAMS</a></div><div class="ttdeci">#define SX126X_CMD_SET_MODULATION_PARAMS</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00041">sx1262_driver.h:41</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a71946605b86974ee55f662c1c65bb226"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a71946605b86974ee55f662c1c65bb226">PIN_DIO1</a></div><div class="ttdeci">#define PIN_DIO1</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00030">sx1262_driver.h:30</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a7eb5551ba65079deeee2357b0fe8438b"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a7eb5551ba65079deeee2357b0fe8438b">SX126X_IRQ_TX_DONE</a></div><div class="ttdeci">#define SX126X_IRQ_TX_DONE</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00055">sx1262_driver.h:55</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a7f43212b3a0600abb2a55b5d7ffa4a97"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a7f43212b3a0600abb2a55b5d7ffa4a97">PIN_NSS</a></div><div class="ttdeci">#define PIN_NSS</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00027">sx1262_driver.h:27</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a8112c985f7444e82198d7571ce0a9160"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a8112c985f7444e82198d7571ce0a9160">SPI_PORT</a></div><div class="ttdeci">#define SPI_PORT</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00023">sx1262_driver.h:23</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a9cbe9990d3fd2082b743000b2470140b"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a9cbe9990d3fd2082b743000b2470140b">PIN_TXEN</a></div><div class="ttdeci">#define PIN_TXEN</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00031">sx1262_driver.h:31</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_a9f89eed7a5dafcbe45e35cb3d60bed69"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#a9f89eed7a5dafcbe45e35cb3d60bed69">PIN_BUSY</a></div><div class="ttdeci">#define PIN_BUSY</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00028">sx1262_driver.h:28</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_aa703d5ccb666264f596e050de66c7d05"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#aa703d5ccb666264f596e050de66c7d05">SX126X_CMD_SET_DIO_IRQ_PARAMS</a></div><div class="ttdeci">#define SX126X_CMD_SET_DIO_IRQ_PARAMS</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00043">sx1262_driver.h:43</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_ab256160e64f9ebe3bb3a2114fdd4e517"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#ab256160e64f9ebe3bb3a2114fdd4e517">SX126X_CMD_SET_PACKET_PARAMS</a></div><div class="ttdeci">#define SX126X_CMD_SET_PACKET_PARAMS</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00042">sx1262_driver.h:42</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_ab9d4c9c44083ffb8698dd97e5858dee6"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#ab9d4c9c44083ffb8698dd97e5858dee6">SX126X_CMD_GET_IRQ_STATUS</a></div><div class="ttdeci">#define SX126X_CMD_GET_IRQ_STATUS</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00044">sx1262_driver.h:44</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_abaeddda4b992af7165ed898ab8b2b4ac"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#abaeddda4b992af7165ed898ab8b2b4ac">PIN_MOSI</a></div><div class="ttdeci">#define PIN_MOSI</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00025">sx1262_driver.h:25</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_acfa72811c91fa646f95765767ab07336"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#acfa72811c91fa646f95765767ab07336">SX126X_CMD_SET_DIO2_AS_RF_SWITCH</a></div><div class="ttdeci">#define SX126X_CMD_SET_DIO2_AS_RF_SWITCH</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00052">sx1262_driver.h:52</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_adf182b0665a1917a76f87834dffd1292"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#adf182b0665a1917a76f87834dffd1292">SX126X_CMD_SET_TX</a></div><div class="ttdeci">#define SX126X_CMD_SET_TX</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00049">sx1262_driver.h:49</a></div></div>
+<div class="ttc" id="aTX__Project_2sx1262__driver_8h_html_af12cc9d213f5be71f32e72cc1f394e24"><div class="ttname"><a href="TX__Project_2sx1262__driver_8h.html#af12cc9d213f5be71f32e72cc1f394e24">PIN_RXEN</a></div><div class="ttdeci">#define PIN_RXEN</div><div class="ttdef"><b>Definition</b> <a href="TX__Project_2sx1262__driver_8h_source.html#l00032">sx1262_driver.h:32</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<map id="firmware/RX_Project_LabVIEW/paquete.h" name="firmware/RX_Project_LabVIEW/paquete.h">
+<area shape="rect" id="Node000001" title="Datos que viajan por LoRa del TX al RX." alt="" coords="8,5,163,45"/>
+<area shape="rect" id="Node000002" href="$RX__Project__LabVIEW_8c.html" title="RX del Cóndor – VANT para la interfaz de LabVIEW (Tablero.vi)." alt="" coords="5,93,165,148"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,59,88,93,83,93,83,59"/>
+</map>

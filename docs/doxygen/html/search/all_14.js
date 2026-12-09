@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['–_20vant_0',['Firmware de Cóndor – VANT',['../index.html',1,'']]]
+  ['y_20pitch_3a_20filtrado_20contra_20la_20vibración_20del_20motor_0',['Roll y pitch: filtrado contra la vibración del motor',['../index.html#autotoc_md6',1,'']]]
 ];

@@ -36,7 +36,7 @@ Aunque durante este semestre no se realiza el procesamiento avanzado de los dato
 |---|---|
 | [`firmware/`](firmware/) | Código en C para las dos Raspberry Pi Pico (TX a bordo y RX en tierra), documentado en Doxygen |
 | [`estacion_base/`](estacion_base/) | `Panel_de_Vuelo.html`: interfaz gráfica de la estación base |
-| [`binarios/`](binarios/) | `TX_Project.uf2` y `RX_Project.uf2` listos para cargar |
+| [`binarios/`](binarios/) | `TX_Project.uf2`, `RX_Project.uf2` (panel web) y `RX_Project_LabVIEW.uf2` (Tablero.vi) listos para cargar |
 | [`hardware/`](hardware/) | Conexiones, acondicionamiento de señales y lista de materiales |
 | [`docs/`](docs/) | Cumplimiento de requisitos y documentación Doxygen generada (`docs/doxygen/html/index.html`) |
 
