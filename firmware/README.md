@@ -13,7 +13,8 @@ Firmware en C (Pico SDK 2.x) para dos Raspberry Pi Pico:
 |---|---|
 | `TX_Project/TX_Project.c` | Programa del TX: ISR, banderas, filtro complementario, RPM y envío del paquete |
 | `TX_Project/sensores.c/.h` | GY-91 (IMU MPU9250/6500 + BMP280) y AS5600 por I2C |
-| `RX_Project/RX_Project.c` | Programa del RX: recepción y salida por USB |
+| `RX_Project/RX_Project.c` | Programa del RX para el panel de vuelo web: recepción y salida por USB |
+| `RX_Project_LabVIEW/RX_Project_LabVIEW.c` | Programa del RX para LabVIEW (Tablero.vi): misma recepción, salida con el formato `$RPM:ddddd$a:ddd.db:ddd.dc:ddd.d$U:ddd.d$B:ddd.d` |
 | `paquete.h` (en los dos) | Formato del paquete. Debe ser igual en TX y RX |
 | `sx1262_driver.c/.h` (en los dos) | Driver del SX1262 por SPI (versión original, sin cambios en el código) |
 
@@ -41,6 +42,12 @@ sección crítica (`save_and_disable_interrupts` / `restore_interrupts`). Sin ba
 
 Al reactivar la IRQ de DIO1 se revisa el nivel del pin: si quedó en alto (llegó otro evento mientras la IRQ
 estaba apagada) se vuelve a levantar la bandera, para no perder el aviso.
+
+## RX para LabVIEW
+
+Usa el mismo TX. Por cada paquete envía una línea `$RPM:ddddd$a:ddd.db:ddd.dc:ddd.d$U:ddd.d$B:ddd.d`:
+RPM del motor, roll (`a`), pitch (`b`), yaw relativo (`c`, giroscopio integrado), altura relativa en cm (`U`) y
+presión en hPa (`B`). Los primeros 4 paquetes (2 s, avión quieto y nivelado) definen la posición "nivelada".
 
 ## Paquete de telemetría (54 bytes)
 
