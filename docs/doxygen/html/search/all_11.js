@@ -3,7 +3,7 @@ var searchData=
   ['t1_0',['T1',['../sensores_8c.html#ae1eece397f9aa6c0553cb3c5f162af0e',1,'sensores.c']]],
   ['t2_1',['T2',['../sensores_8c.html#ac846c26bb908c51b5dd651b013e14fd1',1,'sensores.c']]],
   ['t3_2',['T3',['../sensores_8c.html#ae81d8e64f8207807822e4516be5fd294',1,'sensores.c']]],
-  ['telemetría_2054_20bytes_3',['Paquete de telemetría (54 bytes)',['../index.html#autotoc_md5',1,'']]],
+  ['telemetría_2058_20bytes_3',['Paquete de telemetría (58 bytes)',['../index.html#autotoc_md5',1,'']]],
   ['tick100ms_4',['tick100ms',['../uniontxFlags__t.html#a18ac0464e5f5dc22f94bdbaee7f7452b',1,'txFlags_t']]],
   ['tick10ms_5',['tick10ms',['../uniontxFlags__t.html#a4e09416a59becc3555e5b50472489227',1,'txFlags_t']]],
   ['tick1ms_6',['tick1ms',['../uniontxFlags__t.html#a1dba0166c6d623983faa12b8ec853a9f',1,'txFlags_t']]],
