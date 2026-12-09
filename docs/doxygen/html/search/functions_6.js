@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['leer_5fregs_0',['leer_regs',['../sensores_8c.html#a7f1c8139a962f6aa520f200c9a9ced6f',1,'sensores.c']]]
+  ['imu_5fleer_0',['imu_leer',['../sensores_8c.html#a239a7e806fff65a4835703bb4905cc5f',1,'imu_leer(float acel[3], float giro[3]):&#160;sensores.c'],['../sensores_8h.html#a239a7e806fff65a4835703bb4905cc5f',1,'imu_leer(float acel[3], float giro[3]):&#160;sensores.c']]],
+  ['interrupts_5finit_1',['interrupts_init',['../TX__Project_8c.html#a85c28cfb1818e4d062c6ed50976ddcc7',1,'interrupts_init(void):&#160;TX_Project.c'],['../RX__Project_8c.html#a85c28cfb1818e4d062c6ed50976ddcc7',1,'interrupts_init(void):&#160;RX_Project.c'],['../RX__Project__LabVIEW_8c.html#a85c28cfb1818e4d062c6ed50976ddcc7',1,'interrupts_init(void):&#160;RX_Project_LabVIEW.c']]]
 ];

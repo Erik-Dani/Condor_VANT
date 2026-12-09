@@ -1,0 +1,5 @@
+<map id="angulo_0_360" name="angulo_0_360">
+<area shape="rect" id="Node000001" title="Lleva un ángulo a 0..359.9 (sin signo): &#45;10° pasa a 350°." alt="" coords="108,5,220,31"/>
+<area shape="rect" id="Node000002" href="$RX__Project__LabVIEW_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Programa principal del RX para LabVIEW." alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>

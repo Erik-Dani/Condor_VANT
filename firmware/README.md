@@ -45,9 +45,10 @@ estaba apagada) se vuelve a levantar la bandera, para no perder el aviso.
 
 ## RX para LabVIEW
 
-Usa el mismo TX. Por cada paquete envía una línea `$RPM:ddddd$a:ddd.db:ddd.dc:ddd.d$U:ddd.d$B:ddd.d`:
-RPM del motor, roll (`a`), pitch (`b`), yaw relativo (`c`, giroscopio integrado), altura relativa en cm (`U`) y
-presión en hPa (`B`). Los primeros 4 paquetes (2 s, avión quieto y nivelado) definen la posición "nivelada".
+Usa el mismo TX. Por cada paquete envía una trama `$RPM:ddddd$a:ddd.db:ddd.dc:ddd.d$U:ddd.d$B:ddd.d` de
+**48 bytes siempre**, con ceros a la izquierda, sin signo, sin espacios y sin salto de línea: RPM del motor
+(00000–99999), roll (`a`), pitch (`b`) y yaw relativo (`c`) en grados de 000.0 a 359.9 (un ángulo negativo se
+envía como 360 − ángulo), altura relativa en metros (`U`, 000.0–999.9) y presión en hPa (`B`, 000.0–999.9). Los primeros 4 paquetes (2 s, avión quieto y nivelado) definen la posición "nivelada".
 
 ## Paquete de telemetría (54 bytes)
 

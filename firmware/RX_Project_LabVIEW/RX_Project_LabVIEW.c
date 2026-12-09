@@ -7,14 +7,17 @@
  *
  *     $RPM:ddddd$a:ddd.db:ddd.dc:ddd.d$U:ddd.d$B:ddd.d
  *
- * | Marca  | Dato                                              |
- * |--------|---------------------------------------------------|
- * | `RPM:` | RPM del motor (5 dígitos)                         |
- * | `a:`   | Roll [°]                                          |
- * | `b:`   | Pitch [°]                                         |
- * | `c:`   | Yaw relativo [°] (giroscopio integrado, 0 a 360)  |
- * | `U:`   | Altura relativa [cm] (barómetro; ya no hay ultrasonido) |
- * | `B:`   | Presión [hPa]                                     |
+ * Cada línea mide siempre 48 bytes: los números van con ceros a la izquierda, sin signo, sin espacios y
+ * sin salto de línea.
+ *
+ * | Marca  | Dato                                                           |
+ * |--------|----------------------------------------------------------------|
+ * | `RPM:` | RPM del motor, 00000 a 99999                                   |
+ * | `a:`   | Roll [°], 000.0 a 359.9 (negativo -> 360 - ángulo: -10° = 350.0) |
+ * | `b:`   | Pitch [°], 000.0 a 359.9 (igual que el roll)                   |
+ * | `c:`   | Yaw relativo [°], 000.0 a 359.9 (giroscopio integrado)         |
+ * | `U:`   | Altura relativa [m], 000.0 a 999.9 (barómetro; negativa = 000.0) |
+ * | `B:`   | Presión [hPa], 000.0 a 999.9                                   |
  *
  * Estructura IRQ + polling, igual que la versión original.
  */
@@ -35,6 +38,7 @@
 #define PAQUETES_NIVELACION     4    /**< Paquetes que se promedian al inicio para definir "nivelado" (2 s). */
 #define INTERCAMBIAR_ROLL_PITCH 1    /**< 1: roll y pitch se cruzan por la forma en que va montada la IMU. */
 #define SEG_POR_PAQUETE         0.5f /**< El TX envía un paquete cada 500 ms. */
+#define LARGO_TRAMA             48   /**< Bytes de cada trama: siempre los mismos. */
 
 /** @brief Banderas de eventos: las levanta la IRQ y las atiende main. */
 typedef union {
@@ -82,6 +86,29 @@ static void nivelar(const float ref[3], float v[3]) {
     v[0] = x * c + ( ky * z) * s + kx * kv * (1.0f - c);
     v[1] = y * c + (-kx * z) * s + ky * kv * (1.0f - c);
     v[2] = z * c + (kx * y - ky * x) * s;
+}
+
+/**
+ * @brief Lleva un ángulo a 0..359.9 (sin signo): -10° pasa a 350°.
+ * @param ang Ángulo [°].
+ * @return Ángulo entre 0 y 359.9.
+ */
+static float angulo_0_360(float ang) {
+    ang = fmodf(ang, 360.0f);
+    if (ang < 0.0f) ang += 360.0f;
+    if (ang >= 359.95f) ang = 0.0f;   // Para que al redondear no quede 360.0
+    return ang;
+}
+
+/**
+ * @brief Limita un valor a 0..999.9 para que siempre ocupe 5 caracteres (ddd.d).
+ * @param x Valor.
+ * @return Valor entre 0 y 999.9.
+ */
+static float limitar_ddd_d(float x) {
+    if (!(x > 0.0f)) return 0.0f;     // Negativo o NaN -> 0
+    if (x > 999.9f)  return 999.9f;
+    return x;
 }
 
 /**
@@ -146,8 +173,7 @@ int main(void) {
                     // Yaw: se integra el giro alrededor de la vertical (sin magnetómetro, se desvía con el tiempo)
                     if (n_ref >= PAQUETES_NIVELACION) {
                         yaw += w[2] * SEG_POR_PAQUETE;
-                        yaw = fmodf(yaw, 360.0f);
-                        if (yaw < 0.0f) yaw += 360.0f;
+                        yaw = angulo_0_360(yaw);
                     }
 
                     int rpm = (int)lroundf(p.rpm);
@@ -155,8 +181,16 @@ int main(void) {
                     if (rpm < 0)     rpm = 0;
 
                     // Formato de Tablero.vi: $RPM:ddddd$a:ddd.db:ddd.dc:ddd.d$U:ddd.d$B:ddd.d
-                    printf("$RPM:%05d$a:%.1fb:%.1fc:%.1f$U:%.1f$B:%.1f\n",
-                           rpm, roll, pitch, yaw, p.altura_m * 100.0f, p.presion_hpa);
+                    // %05.1f = 5 caracteres con ceros a la izquierda (ej. 7.5 -> 007.5). Siempre 48 bytes.
+                    char trama[LARGO_TRAMA + 1];
+                    int n = snprintf(trama, sizeof(trama), "$RPM:%05d$a:%05.1fb:%05.1fc:%05.1f$U:%05.1f$B:%05.1f",
+                                     rpm,
+                                     angulo_0_360(roll), angulo_0_360(pitch), angulo_0_360(yaw),
+                                     limitar_ddd_d(p.altura_m), limitar_ddd_d(p.presion_hpa));
+                    if (n == LARGO_TRAMA) {
+                        stdio_put_string(trama, LARGO_TRAMA, false, false);   // Sin salto de línea ni \r
+                        stdio_flush();
+                    }
                 }
                 gpio_xor_mask(1u << PIN_LED);   // Parpadeo del LED
 
