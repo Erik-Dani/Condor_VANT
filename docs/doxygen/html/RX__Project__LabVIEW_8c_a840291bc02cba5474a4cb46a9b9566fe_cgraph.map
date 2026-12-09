@@ -2,12 +2,12 @@
 <area shape="rect" id="Node000001" title="Programa principal del RX para LabVIEW." alt="" coords="5,229,60,255"/>
 <area shape="rect" id="Node000002" href="$RX__Project__LabVIEW_8c.html#a7865a15d44e6afabe5d43881f0c54dda" title="Lleva un ángulo a 0..359.9 (sin signo): &#45;10° pasa a 350°." alt="" coords="154,5,266,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="32,229,37,191,48,140,70,86,86,62,106,40,122,29,140,22,142,27,125,34,110,44,91,65,75,89,53,142,42,192,37,229"/>
-<area shape="rect" id="Node000003" href="$RX__Project__LabVIEW_8c.html#a85c28cfb1818e4d062c6ed50976ddcc7" title="Habilita la IRQ de DIO1." alt="" coords="153,55,267,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="34,229,41,200,55,162,76,123,106,89,139,73,141,77,110,93,81,126,60,164,46,201,39,230"/>
-<area shape="rect" id="Node000005" href="$RX__Project__LabVIEW_8c.html#afd23f8648d3135a7262781e736a19df2" title="Limita un valor a 0..999.9 para que siempre ocupe 5 caracteres (ddd.d)." alt="" coords="155,104,265,129"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="37,228,63,184,82,159,107,138,140,123,142,128,109,143,86,163,67,187,42,230"/>
-<area shape="rect" id="Node000006" href="$RX__Project__LabVIEW_8c.html#af4e98076cd5b050a35feb793c125429e" title="Gira el vector v con la rotación que lleva la dirección &quot;arriba&quot; de referencia al eje Z (fórmula de R..." alt="" coords="177,153,243,179"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="52,227,107,196,162,175,164,181,109,200,54,231"/>
+<area shape="rect" id="Node000003" href="$RX__Project__LabVIEW_8c.html#a669c3e35782e163b7667583cc41a576b" title="Pasa un vector de los ejes del sensor a los ejes del avión (por cómo va montada la IMU)." alt="" coords="164,55,256,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="34,229,41,200,55,162,76,123,106,89,127,77,150,70,152,75,129,82,110,93,81,126,60,164,46,201,39,230"/>
+<area shape="rect" id="Node000004" href="$RX__Project__LabVIEW_8c.html#a85c28cfb1818e4d062c6ed50976ddcc7" title="Habilita la IRQ de DIO1." alt="" coords="153,104,267,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="37,228,63,184,82,159,107,138,139,124,141,129,109,143,86,163,67,187,42,230"/>
+<area shape="rect" id="Node000006" href="$RX__Project__LabVIEW_8c.html#afd23f8648d3135a7262781e736a19df2" title="Limita un valor a 0..999.9 para que siempre ocupe 5 caracteres (ddd.d)." alt="" coords="155,153,265,179"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="52,227,107,196,147,180,149,185,109,200,54,231"/>
 <area shape="rect" id="Node000007" href="$TX__Project_2sx1262__driver_8c.html#a5f838cff771099c299412d02c6e53163" title=" " alt="" coords="121,305,299,331"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="54,253,109,284,149,299,147,304,107,288,52,257"/>
 <area shape="rect" id="Node000012" href="$TX__Project_2sx1262__driver_8c.html#a2dcaf8eac8fffaf3663ec31b21048a36" title=" " alt="" coords="369,271,532,311"/>
@@ -20,8 +20,8 @@
 <area shape="poly" id="edge19_Node000001_Node000016" title=" " alt="" coords="61,239,362,233,362,238,61,244"/>
 <area shape="rect" id="Node000017" href="$TX__Project_2sx1262__driver_8c.html#a21ad3648d42926e677b37454debc0b95" title=" " alt="" coords="108,355,312,380"/>
 <area shape="poly" id="edge22_Node000001_Node000017" title=" " alt="" coords="42,254,67,297,86,321,110,341,119,347,117,352,106,346,82,325,63,300,37,256"/>
-<area shape="rect" id="Node000004" href="$RX__Project__LabVIEW_8c.html#a4fb0d69b6880c7571dfe1a80cb5dcfa6" title="ISR de DIO1: avisa que llegó un paquete (RxDone)." alt="" coords="397,55,504,80"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="267,65,384,65,384,70,267,70"/>
+<area shape="rect" id="Node000005" href="$RX__Project__LabVIEW_8c.html#a4fb0d69b6880c7571dfe1a80cb5dcfa6" title="ISR de DIO1: avisa que llegó un paquete (RxDone)." alt="" coords="397,104,504,129"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="267,114,384,114,384,119,267,119"/>
 <area shape="rect" id="Node000008" href="$RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9" title=" " alt="" coords="360,336,541,361"/>
 <area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="300,327,346,333,346,338,299,332"/>
 <area shape="rect" id="Node000009" href="$RX__Project_2sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152" title=" " alt="" coords="603,279,718,304"/>

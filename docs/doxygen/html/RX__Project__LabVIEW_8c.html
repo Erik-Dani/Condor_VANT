@@ -113,10 +113,8 @@ Estructuras de datos</h2></td></tr>
 defines</h2></td></tr>
 <tr class="memitem:ae70934b3338990d4a3faecf2ee172d92" id="r_ae70934b3338990d4a3faecf2ee172d92"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RX__Project__LabVIEW_8c.html#ae70934b3338990d4a3faecf2ee172d92">PIN_LED</a>&#160;&#160;&#160;25</td></tr>
 <tr class="separator:ae70934b3338990d4a3faecf2ee172d92"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abcfdf2cdb0f7a4d48e5ca95aa54bd32d" id="r_abcfdf2cdb0f7a4d48e5ca95aa54bd32d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RX__Project__LabVIEW_8c.html#abcfdf2cdb0f7a4d48e5ca95aa54bd32d">PAQUETES_NIVELACION</a>&#160;&#160;&#160;4</td></tr>
-<tr class="separator:abcfdf2cdb0f7a4d48e5ca95aa54bd32d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a63ab3ec84ed7b2d78a8f3876159ca214" id="r_a63ab3ec84ed7b2d78a8f3876159ca214"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RX__Project__LabVIEW_8c.html#a63ab3ec84ed7b2d78a8f3876159ca214">INTERCAMBIAR_ROLL_PITCH</a>&#160;&#160;&#160;1</td></tr>
-<tr class="separator:a63ab3ec84ed7b2d78a8f3876159ca214"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed40bec52c8654e24c1e278ac2636d01" id="r_aed40bec52c8654e24c1e278ac2636d01"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RX__Project__LabVIEW_8c.html#aed40bec52c8654e24c1e278ac2636d01">PAQUETES_REFERENCIA</a>&#160;&#160;&#160;4</td></tr>
+<tr class="separator:aed40bec52c8654e24c1e278ac2636d01"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a42fd0861ff0d308ec1ed3795e4a0b47f" id="r_a42fd0861ff0d308ec1ed3795e4a0b47f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RX__Project__LabVIEW_8c.html#a42fd0861ff0d308ec1ed3795e4a0b47f">SEG_POR_PAQUETE</a>&#160;&#160;&#160;0.5f</td></tr>
 <tr class="separator:a42fd0861ff0d308ec1ed3795e4a0b47f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a611febb4c50fc97d2c074bf6c6c3b206" id="r_a611febb4c50fc97d2c074bf6c6c3b206"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RX__Project__LabVIEW_8c.html#a611febb4c50fc97d2c074bf6c6c3b206">LARGO_TRAMA</a>&#160;&#160;&#160;48</td></tr>
@@ -132,9 +130,9 @@ Funciones</h2></td></tr>
 <tr class="memitem:a85c28cfb1818e4d062c6ed50976ddcc7" id="r_a85c28cfb1818e4d062c6ed50976ddcc7"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RX__Project__LabVIEW_8c.html#a85c28cfb1818e4d062c6ed50976ddcc7">interrupts_init</a> (void)</td></tr>
 <tr class="memdesc:a85c28cfb1818e4d062c6ed50976ddcc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Habilita la IRQ de DIO1.  <br /></td></tr>
 <tr class="separator:a85c28cfb1818e4d062c6ed50976ddcc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af4e98076cd5b050a35feb793c125429e" id="r_af4e98076cd5b050a35feb793c125429e"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RX__Project__LabVIEW_8c.html#af4e98076cd5b050a35feb793c125429e">nivelar</a> (const float ref[3], float v[3])</td></tr>
-<tr class="memdesc:af4e98076cd5b050a35feb793c125429e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gira el vector v con la rotación que lleva la dirección "arriba" de referencia al eje Z (fórmula de Rodrigues). Así el avión en la posición del encendido queda con roll = pitch = 0 aunque la IMU esté montada inclinada.  <br /></td></tr>
-<tr class="separator:af4e98076cd5b050a35feb793c125429e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a669c3e35782e163b7667583cc41a576b" id="r_a669c3e35782e163b7667583cc41a576b"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RX__Project__LabVIEW_8c.html#a669c3e35782e163b7667583cc41a576b">ejes_avion</a> (float v[3])</td></tr>
+<tr class="memdesc:a669c3e35782e163b7667583cc41a576b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pasa un vector de los ejes del sensor a los ejes del avión (por cómo va montada la IMU).  <br /></td></tr>
+<tr class="separator:a669c3e35782e163b7667583cc41a576b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7865a15d44e6afabe5d43881f0c54dda" id="r_a7865a15d44e6afabe5d43881f0c54dda"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RX__Project__LabVIEW_8c.html#a7865a15d44e6afabe5d43881f0c54dda">angulo_0_360</a> (float ang)</td></tr>
 <tr class="memdesc:a7865a15d44e6afabe5d43881f0c54dda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lleva un ángulo a 0..359.9 (sin signo): -10° pasa a 350°.  <br /></td></tr>
 <tr class="separator:a7865a15d44e6afabe5d43881f0c54dda"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -166,10 +164,12 @@ Variables</h2></td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>c:</code>   </td><td class="markdownTableBodyNone">Yaw relativo [rad], 000.0 a 006.3 (giroscopio integrado)    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>U:</code>   </td><td class="markdownTableBodyNone">Altura relativa [m], 000.0 a 999.9 (barómetro; negativa = 000.0)    </td></tr>
+<td class="markdownTableBodyNone"><code>U:</code>   </td><td class="markdownTableBodyNone">Altura relativa [cm], 000.0 a 999.9 (barómetro, en el lugar del ultrasonido)    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>B:</code>   </td><td class="markdownTableBodyNone">Presión [hPa], 000.0 a 999.9   </td></tr>
 </table>
+<p>Montaje de la IMU en el avión (rotación de 90° alrededor del eje Y): X del avión (nariz) = +Z del sensor Y del avión (ala) = +Y del sensor Z del avión (arriba) = -X del sensor</p>
+<p>La altura se calcula aquí con la presión: la referencia (altura 0) es el promedio de los primeros paquetes, así una primera lectura mala del barómetro no daña la medida.</p>
 <p>Estructura IRQ + polling, igual que la versión original. </p>
 
 <p class="definition">Definición en el archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
@@ -187,24 +187,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>π / 180: convierte grados a radianes. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00042">42</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
-
-</div>
-</div>
-<a id="a63ab3ec84ed7b2d78a8f3876159ca214" name="a63ab3ec84ed7b2d78a8f3876159ca214"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a63ab3ec84ed7b2d78a8f3876159ca214">&#9670;&#160;</a></span>INTERCAMBIAR_ROLL_PITCH</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define INTERCAMBIAR_ROLL_PITCH&#160;&#160;&#160;1</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>1: roll y pitch se cruzan por la forma en que va montada la IMU. </p>
-
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00039">39</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00049">49</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 
 </div>
 </div>
@@ -221,24 +204,24 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Bytes de cada trama: siempre los mismos. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00041">41</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00048">48</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 
 </div>
 </div>
-<a id="abcfdf2cdb0f7a4d48e5ca95aa54bd32d" name="abcfdf2cdb0f7a4d48e5ca95aa54bd32d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abcfdf2cdb0f7a4d48e5ca95aa54bd32d">&#9670;&#160;</a></span>PAQUETES_NIVELACION</h2>
+<a id="aed40bec52c8654e24c1e278ac2636d01" name="aed40bec52c8654e24c1e278ac2636d01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed40bec52c8654e24c1e278ac2636d01">&#9670;&#160;</a></span>PAQUETES_REFERENCIA</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define PAQUETES_NIVELACION&#160;&#160;&#160;4</td>
+          <td class="memname">#define PAQUETES_REFERENCIA&#160;&#160;&#160;4</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Paquetes que se promedian al inicio para definir "nivelado" (2 s). </p>
+<p>Paquetes que se promedian al inicio para la presión de referencia (2 s). </p>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00038">38</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00046">46</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 
 </div>
 </div>
@@ -255,7 +238,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>LED de la placa: cambia de estado con cada paquete. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00037">37</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00045">45</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 
 </div>
 </div>
@@ -272,7 +255,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>El TX envía un paquete cada 500 ms. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00040">40</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00047">47</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 
 </div>
 </div>
@@ -310,7 +293,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Devuelve</dt><dd>Ángulo entre 0 y 359.9. </dd></dl>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00097">97</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00095">95</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas a esta función:</div>
 <div class="dyncontent">
@@ -354,11 +337,52 @@ Gráfico de llamadas a esta función:</div>
   </dd>
 </dl>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00060">60</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00067">67</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas a esta función:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" frameborder="0" src="RX__Project__LabVIEW_8c_a4fb0d69b6880c7571dfe1a80cb5dcfa6_icgraph.svg" width="382" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a669c3e35782e163b7667583cc41a576b" name="a669c3e35782e163b7667583cc41a576b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a669c3e35782e163b7667583cc41a576b">&#9670;&#160;</a></span>ejes_avion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void ejes_avion </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>v</em>[3]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pasa un vector de los ejes del sensor a los ejes del avión (por cómo va montada la IMU). </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">v</td><td>Vector en ejes del sensor; sale en ejes del avión. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00083">83</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="RX__Project__LabVIEW_8c_a669c3e35782e163b7667583cc41a576b_icgraph.svg" width="206" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -389,7 +413,7 @@ Gráfico de llamadas a esta función:</div>
 
 <p>Habilita la IRQ de DIO1. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00068">68</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00075">75</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas de esta función:</div>
 <div class="dyncontent">
@@ -436,7 +460,7 @@ Gráfico de llamadas a esta función:</div>
 </dl>
 <dl class="section return"><dt>Devuelve</dt><dd>Valor entre 0 y 999.9. </dd></dl>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00109">109</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00107">107</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas a esta función:</div>
 <div class="dyncontent">
@@ -464,63 +488,11 @@ Gráfico de llamadas a esta función:</div>
 <p>Programa principal del RX para LabVIEW. </p>
 <dl class="section return"><dt>Devuelve</dt><dd>No retorna. </dd></dl>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00119">119</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00117">117</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas de esta función:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="RX__Project__LabVIEW_8c_a840291bc02cba5474a4cb46a9b9566fe_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="af4e98076cd5b050a35feb793c125429e" name="af4e98076cd5b050a35feb793c125429e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af4e98076cd5b050a35feb793c125429e">&#9670;&#160;</a></span>nivelar()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void nivelar </td>
-          <td>(</td>
-          <td class="paramtype">const float&#160;</td>
-          <td class="paramname"><em>ref</em>[3], </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float&#160;</td>
-          <td class="paramname"><em>v</em>[3]&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Gira el vector v con la rotación que lleva la dirección "arriba" de referencia al eje Z (fórmula de Rodrigues). Así el avión en la posición del encendido queda con roll = pitch = 0 aunque la IMU esté montada inclinada. </p>
-<dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir"></td><td class="paramname">ref</td><td>"Arriba" de referencia (unitario), medido con el avión nivelado. </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">v</td><td>Vector a girar. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00079">79</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
-<div class="dynheader">
-Gráfico de llamadas a esta función:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="RX__Project__LabVIEW_8c_af4e98076cd5b050a35feb793c125429e_icgraph.svg" width="180" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -547,7 +519,7 @@ Gráfico de llamadas a esta función:</div>
 </div><div class="memdoc">
 <p>Banderas de eventos pendientes. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00053">53</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="RX__Project__LabVIEW_8c_source.html#l00060">60</a> del archivo <a class="el" href="RX__Project__LabVIEW_8c_source.html">RX_Project_LabVIEW.c</a>.</p>
 
 </div>
 </div>
