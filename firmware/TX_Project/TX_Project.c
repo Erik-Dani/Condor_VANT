@@ -1,6 +1,6 @@
 /**
  * @file TX_Project.c
- * @brief TX del Cóndor – VANT: lee la IMU, el barómetro y el encoder y envía un paquete por LoRa.
+ * @brief TX del Cóndor – VANT: lee la IMU, el barómetro, el encoder y la batería y envía un paquete por LoRa.
  *
  * Estructura IRQ + polling (igual que la versión original):
  * - Las ISR solo levantan banderas en @ref gFlags.
@@ -24,7 +24,7 @@
 
 #define PIN_PWM_TIMER   2      /**< Slice PWM usado como temporizador de 1 ms (GP2, sin conectar). */
 #define MS_POR_IMU      10     /**< Cada 10 ms: leer la IMU y actualizar el filtro (100 Hz). */
-#define MS_POR_LECTURA  100    /**< Cada 100 ms: barómetro y RPM. */
+#define MS_POR_LECTURA  100    /**< Cada 100 ms: barómetro, RPM y batería. */
 #define MS_POR_ENVIO    500    /**< Cada 500 ms: enviar un paquete por LoRa. */
 #define ALFA            0.98f  /**< Filtro complementario: 98 % giroscopio, 2 % acelerómetro. */
 #define RPM_MINIMO      100.0f /**< Por debajo de este valor se envía 0 RPM (ruido con el motor quieto). */
@@ -221,6 +221,7 @@ int main(void) {
                 pasos = 0;
 
                 baro_leer(&paquete);
+                paquete.bateria_v = bateria_leer();
 
                 uint32_t status = save_and_disable_interrupts();
                 gFlags.B.tick100ms = false;
@@ -234,11 +235,11 @@ int main(void) {
                 sx1262_send_packet((const uint8_t *)&paquete, sizeof(paquete_t));
 
                 printf("[TX #%u] a=(%.2f, %.2f, %.2f) g | w=(%.1f, %.1f, %.1f) deg/s | v=(%.3f, %.3f, %.3f) | "
-                       "P=%.2f hPa T=%.1f C h=%.2f m | rpm=%.0f\n",
+                       "P=%.2f hPa T=%.1f C h=%.2f m | rpm=%.0f | bat=%.2f V\n",
                        paquete.numero, paquete.ax, paquete.ay, paquete.az,
                        paquete.gx, paquete.gy, paquete.gz,
                        paquete.vx, paquete.vy, paquete.vz,
-                       paquete.presion_hpa, paquete.temperatura_c, paquete.altura_m, paquete.rpm);
+                       paquete.presion_hpa, paquete.temperatura_c, paquete.altura_m, paquete.rpm, paquete.bateria_v);
 
                 uint32_t status = save_and_disable_interrupts();
                 gFlags.B.timerTxStart = false;

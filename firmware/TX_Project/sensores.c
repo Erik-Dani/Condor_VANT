@@ -6,6 +6,7 @@
 #include <math.h>
 #include "pico/stdlib.h"
 #include "hardware/i2c.h"
+#include "hardware/adc.h"
 #include "sensores.h"
 
 // ------------------------------------------------------------
@@ -50,6 +51,11 @@ void sensores_init(void) {
     i2c_init(i2c1, 400000);
     gpio_set_function(AS5600_SDA, GPIO_FUNC_I2C);
     gpio_set_function(AS5600_SCL, GPIO_FUNC_I2C);
+
+    // ADC0 (GP26) para la batería
+    adc_init();
+    adc_gpio_init(BAT_PIN);
+    adc_select_input(0);
 
     // IMU: despertar y configurar rangos
     escribir_reg(i2c0, IMU_ADDR, 0x6B, 0x01);  // PWR_MGMT_1: sale de reposo, reloj del giroscopio
@@ -126,4 +132,16 @@ uint16_t encoder_leer(void) {
     uint8_t a[2];
     leer_regs(i2c1, AS5600_ADDR, 0x0E, a, 2);
     return (uint16_t)((a[0] & 0x0F) << 8 | a[1]);
+}
+
+// ------------------------------------------------------------
+// Batería: ADC de 12 bits (0..4095 = 0..3,3 V), por el divisor de 3
+// ------------------------------------------------------------
+float bateria_leer(void) {
+    uint32_t suma = 0;
+    for (int i = 0; i < 16; i++) {
+        suma += adc_read();
+    }
+    float v_pin = (suma / 16.0f) * 3.3f / 4095.0f;   // Tensión en GP26
+    return v_pin * BAT_DIVISOR;                       // Tensión de la batería
 }

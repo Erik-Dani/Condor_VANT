@@ -83,9 +83,9 @@ int main(void) {
                     paquete_t p;
                     memcpy(&p, buffer, sizeof(paquete_t));
                     printf("[RX #%u] a=(%.2f, %.2f, %.2f) g | w=(%.1f, %.1f, %.1f) deg/s | v=(%.3f, %.3f, %.3f) | "
-                           "P=%.2f hPa T=%.1f C h=%.2f m | rpm=%.0f\n",
+                           "P=%.2f hPa T=%.1f C h=%.2f m | rpm=%.0f | bat=%.2f V\n",
                            p.numero, p.ax, p.ay, p.az, p.gx, p.gy, p.gz, p.vx, p.vy, p.vz,
-                           p.presion_hpa, p.temperatura_c, p.altura_m, p.rpm);
+                           p.presion_hpa, p.temperatura_c, p.altura_m, p.rpm, p.bateria_v);
                 } else {
                     printf("[RX] Paquete de %u bytes con otro formato\n", largo);
                 }

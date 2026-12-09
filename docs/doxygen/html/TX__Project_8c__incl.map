@@ -1,5 +1,5 @@
 <map id="firmware/TX_Project/TX_Project.c" name="firmware/TX_Project/TX_Project.c">
-<area shape="rect" id="Node000001" title="TX del Cóndor – VANT: lee la IMU, el barómetro y el encoder y envía un paquete por LoRa." alt="" coords="369,5,522,45"/>
+<area shape="rect" id="Node000001" title="TX del Cóndor – VANT: lee la IMU, el barómetro, el encoder y la batería y envía un paquete por LoRa." alt="" coords="369,5,522,45"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,93,72,119"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="369,42,86,96,85,90,368,37"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="97,93,165,119"/>

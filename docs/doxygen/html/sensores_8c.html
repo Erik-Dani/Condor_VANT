@@ -87,11 +87,12 @@ $(function() {
 <code>#include &lt;math.h&gt;</code><br />
 <code>#include &quot;pico/stdlib.h&quot;</code><br />
 <code>#include &quot;hardware/i2c.h&quot;</code><br />
+<code>#include &quot;hardware/adc.h&quot;</code><br />
 <code>#include &quot;<a class="el" href="sensores_8h_source.html">sensores.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Gráfico de dependencias incluidas en sensores.c:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="sensores_8c__incl.svg" width="556" height="271"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sensores_8c__incl.svg" width="100%" height="503"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div>
 <p><a href="sensores_8c_source.html">Ir al código fuente de este archivo.</a></p>
@@ -116,6 +117,9 @@ Funciones</h2></td></tr>
 <tr class="memitem:a6d61acfe814234b65ef692f2b551bd89" id="r_a6d61acfe814234b65ef692f2b551bd89"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#a6d61acfe814234b65ef692f2b551bd89">encoder_leer</a> (void)</td></tr>
 <tr class="memdesc:a6d61acfe814234b65ef692f2b551bd89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ángulo crudo del AS5600: 0..4095 = 0..360°.  <br /></td></tr>
 <tr class="separator:a6d61acfe814234b65ef692f2b551bd89"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1646fe1e9d31508139430a6e75073c5" id="r_ae1646fe1e9d31508139430a6e75073c5"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sensores_8c.html#ae1646fe1e9d31508139430a6e75073c5">bateria_leer</a> (void)</td></tr>
+<tr class="memdesc:ae1646fe1e9d31508139430a6e75073c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tensión de la batería por el divisor 2 kΩ / 1 kΩ en GP26 (ADC0).  <br /></td></tr>
+<tr class="separator:ae1646fe1e9d31508139430a6e75073c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -175,7 +179,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00093">93</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00099">99</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas de esta función:</div>
 <div class="dyncontent">
@@ -213,7 +217,7 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00031">31</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00032">32</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas de esta función:</div>
 <div class="dyncontent">
@@ -223,6 +227,34 @@ Gráfico de llamadas de esta función:</div>
 Gráfico de llamadas a esta función:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" frameborder="0" src="sensores_8c_a6a35a73fcf321ade5aef2422fa0b120e_icgraph.svg" width="431" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ae1646fe1e9d31508139430a6e75073c5" name="ae1646fe1e9d31508139430a6e75073c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1646fe1e9d31508139430a6e75073c5">&#9670;&#160;</a></span>bateria_leer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float bateria_leer </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tensión de la batería por el divisor 2 kΩ / 1 kΩ en GP26 (ADC0). </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Tensión de la batería [V] (promedio de 16 lecturas). </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00140">140</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="sensores_8c_ae1646fe1e9d31508139430a6e75073c5_icgraph.svg" width="214" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -245,7 +277,7 @@ Gráfico de llamadas a esta función:</div>
 
 <p>Ángulo crudo del AS5600: 0..4095 = 0..360°. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00125">125</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00131">131</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas de esta función:</div>
 <div class="dyncontent">
@@ -305,7 +337,7 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00014">14</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00015">15</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas a esta función:</div>
 <div class="dyncontent">
@@ -349,7 +381,7 @@ Gráfico de llamadas a esta función:</div>
   </dd>
 </dl>
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00079">79</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00085">85</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas de esta función:</div>
 <div class="dyncontent">
@@ -415,7 +447,7 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00019">19</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00020">20</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas a esta función:</div>
 <div class="dyncontent">
@@ -442,7 +474,7 @@ Gráfico de llamadas a esta función:</div>
 
 <p>Configura los buses I2C, la IMU (filtro de 20 Hz) y el barómetro. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00043">43</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00044">44</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 <div class="dynheader">
 Gráfico de llamadas de esta función:</div>
 <div class="dyncontent">
@@ -477,7 +509,7 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00027">27</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00028">28</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 
 </div>
 </div>
@@ -501,7 +533,7 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00028">28</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00029">29</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 
 </div>
 </div>
@@ -525,7 +557,7 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00028">28</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00029">29</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 
 </div>
 </div>
@@ -549,7 +581,7 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00028">28</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00029">29</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 
 </div>
 </div>
@@ -573,7 +605,7 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00028">28</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00029">29</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 
 </div>
 </div>
@@ -597,7 +629,7 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00028">28</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00029">29</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 
 </div>
 </div>
@@ -621,7 +653,7 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00028">28</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00029">29</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 
 </div>
 </div>
@@ -645,7 +677,7 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00028">28</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00029">29</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 
 </div>
 </div>
@@ -669,7 +701,7 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00028">28</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00029">29</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 
 </div>
 </div>
@@ -693,7 +725,7 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00029">29</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00030">30</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 
 </div>
 </div>
@@ -717,7 +749,7 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00027">27</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00028">28</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 
 </div>
 </div>
@@ -741,7 +773,7 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00028">28</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00029">29</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 
 </div>
 </div>
@@ -765,7 +797,7 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00028">28</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="sensores_8c_source.html#l00029">29</a> del archivo <a class="el" href="sensores_8c_source.html">sensores.c</a>.</p>
 
 </div>
 </div>

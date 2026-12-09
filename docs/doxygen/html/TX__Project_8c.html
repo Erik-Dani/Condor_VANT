@@ -83,7 +83,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>TX del Cóndor – VANT: lee la IMU, el barómetro y el encoder y envía un paquete por LoRa.  
+<p>TX del Cóndor – VANT: lee la IMU, el barómetro, el encoder y la batería y envía un paquete por LoRa.  
 <a href="#details">Más...</a></p>
 <div class="textblock"><code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;math.h&gt;</code><br />
@@ -157,7 +157,7 @@ Variables</h2></td></tr>
 <tr class="separator:aecd4fdecd9deda2cb15e770e772839f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
-<div class="textblock"><p>TX del Cóndor – VANT: lee la IMU, el barómetro y el encoder y envía un paquete por LoRa. </p>
+<div class="textblock"><p>TX del Cóndor – VANT: lee la IMU, el barómetro, el encoder y la batería y envía un paquete por LoRa. </p>
 <p>Estructura IRQ + polling (igual que la versión original):</p><ul>
 <li>Las ISR solo levantan banderas en <a class="el" href="TX__Project_8c.html#a8e895d281d2a92e35db3eadb1922dea9">gFlags</a>.</li>
 <li>main revisa las banderas una por una, hace el trabajo y las baja.</li>
@@ -228,7 +228,7 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Cada 100 ms: barómetro y RPM. </p>
+<p>Cada 100 ms: barómetro, RPM y batería. </p>
 
 <p class="definition">Definición en la línea <a class="el" href="TX__Project_8c_source.html#l00027">27</a> del archivo <a class="el" href="TX__Project_8c_source.html">TX_Project.c</a>.</p>
 

@@ -12,7 +12,7 @@ Firmware en C (Pico SDK 2.x) para dos Raspberry Pi Pico:
 | Archivo | Contenido |
 |---|---|
 | `TX_Project/TX_Project.c` | Programa del TX: ISR, banderas, filtro complementario, RPM y envío del paquete |
-| `TX_Project/sensores.c/.h` | GY-91 (IMU MPU9250/6500 + BMP280) y AS5600 por I2C |
+| `TX_Project/sensores.c/.h` | GY-91 (IMU MPU9250/6500 + BMP280) y AS5600 por I2C; batería por el ADC0 (GP26) |
 | `RX_Project/RX_Project.c` | Programa del RX para el panel de vuelo web: recepción y salida por USB |
 | `RX_Project_LabVIEW/RX_Project_LabVIEW.c` | Programa del RX para LabVIEW (Tablero.vi): misma recepción, salida con el formato `$RPM:ddddd$a:ddd.db:ddd.dc:ddd.d$U:ddd.d$B:ddd.d` |
 | `paquete.h` (en los dos) | Formato del paquete. Debe ser igual en TX y RX |
@@ -30,7 +30,7 @@ sección crítica (`save_and_disable_interrupts` / `restore_interrupts`). Sin ba
 |---|---|---|
 | Timer PWM (GP2), cada 1 ms | `tick1ms` | Lee el encoder y suma los pasos que avanzó el eje |
 | Timer PWM, cada 10 ms | `tick10ms` | Lee la IMU, quita el sesgo del giroscopio, acumula promedios y actualiza el filtro |
-| Timer PWM, cada 100 ms | `tick100ms` | Promedios de la IMU, RPM y barómetro |
+| Timer PWM, cada 100 ms | `tick100ms` | Promedios de la IMU, RPM, barómetro y batería |
 | Timer PWM, cada 500 ms | `timerTxStart` | Envía el paquete por LoRa |
 | GPIO DIO1 (GP22) | `dio1TxDone` | Cierra la transmisión y reactiva la IRQ de DIO1 |
 
@@ -50,10 +50,11 @@ Usa el mismo TX. Por cada paquete envía una trama `$RPM:ddddd$a:ddd.db:ddd.dc:d
 (00000–99999), roll (`a`), pitch (`b`) y yaw relativo (`c`) en radianes de 000.0 a 006.3 (un ángulo negativo se
 envía como 2π − ángulo), altura relativa en metros (`U`, 000.0–999.9) y presión en hPa (`B`, 000.0–999.9). Los primeros 4 paquetes (2 s, avión quieto y nivelado) definen la posición "nivelada".
 
-## Paquete de telemetría (54 bytes)
+## Paquete de telemetría (58 bytes)
 
 Ver `paquete_t` en `paquete.h`: número de paquete y valores `float` de aceleración [g], velocidad angular [°/s],
-vector "arriba" filtrado, presión [hPa], temperatura [°C], altura [m] y RPM. Con LoRa SF7 / BW 125 kHz tarda unos
+vector "arriba" filtrado, presión [hPa], temperatura [°C], altura [m], RPM y batería [V]
+(divisor 2 kΩ / 1 kΩ en GP26: V_bat = V_pin × 3). Con LoRa SF7 / BW 125 kHz tarda unos
 107 ms en el aire.
 
 ## Roll y pitch: filtrado contra la vibración del motor

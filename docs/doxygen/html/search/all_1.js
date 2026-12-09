@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['54_20bytes_0',['Paquete de telemetría (54 bytes)',['../index.html#autotoc_md5',1,'']]],
+  ['58_20bytes_0',['Paquete de telemetría (58 bytes)',['../index.html#autotoc_md5',1,'']]],
   ['5t_202450kv_1',['RPM del motor (A2212/5T 2450KV)',['../index.html#autotoc_md7',1,'']]]
 ];

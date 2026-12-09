@@ -9,7 +9,7 @@
 
 #include <stdint.h>
 
-/** @brief Paquete de telemetría (54 bytes, sin relleno). */
+/** @brief Paquete de telemetría (58 bytes, sin relleno). */
 typedef struct __attribute__((packed)) {
     uint16_t numero;          /**< Número de paquete (para ver si se pierden). */
     float ax, ay, az;         /**< Aceleración promedio [g]. */
@@ -19,6 +19,7 @@ typedef struct __attribute__((packed)) {
     float temperatura_c;      /**< Temperatura [°C]. */
     float altura_m;           /**< Altura relativa al punto de encendido [m]. */
     float rpm;                /**< Velocidad del motor [RPM] (0 si está quieto). */
+    float bateria_v;          /**< Tensión de la batería [V]. */
 } paquete_t;
 
 #endif

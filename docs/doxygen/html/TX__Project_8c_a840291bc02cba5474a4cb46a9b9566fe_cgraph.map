@@ -1,58 +1,60 @@
 <map id="main" name="main">
-<area shape="rect" id="Node000001" title="Programa principal del TX." alt="" coords="5,299,60,324"/>
-<area shape="rect" id="Node000002" href="$sensores_8c.html#aee1add1023cf95c08a2940f9f040a2fe" title="Lee presión, temperatura y altura relativa (la primera lectura es la altura 0)." alt="" coords="371,51,453,76"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="32,298,37,263,50,215,71,165,87,142,106,123,135,103,166,87,234,67,300,58,357,57,357,62,300,64,235,72,168,92,138,107,110,127,91,146,76,168,55,217,43,264,38,299"/>
-<area shape="rect" id="Node000004" href="$sensores_8c.html#a6d61acfe814234b65ef692f2b551bd89" title="Ángulo crudo del AS5600: 0..4095 = 0..360°." alt="" coords="138,137,245,163"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="36,297,61,244,81,213,106,185,136,166,139,170,110,189,85,216,66,247,41,299"/>
-<area shape="rect" id="Node000005" href="$TX__Project_8c.html#a43e391e623ca3e4983bfa2d114c37d98" title="Filtro complementario sobre el vector &quot;arriba&quot; (contrario a la gravedad, en ejes del sensor)." alt="" coords="108,249,275,275"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="59,299,107,283,131,276,133,281,109,289,61,305"/>
-<area shape="rect" id="Node000006" href="$sensores_8c.html#a239a7e806fff65a4835703bb4905cc5f" title="Lee la IMU." alt="" coords="152,5,231,31"/>
-<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="32,298,35,254,45,190,67,119,84,85,106,55,121,42,138,32,141,36,124,46,110,58,89,88,72,121,50,191,40,254,37,299"/>
-<area shape="rect" id="Node000007" href="$TX__Project_8c.html#a85c28cfb1818e4d062c6ed50976ddcc7" title="Habilita la IRQ de DIO1 del LoRa." alt="" coords="135,299,248,324"/>
-<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="60,309,121,309,121,314,60,314"/>
-<area shape="rect" id="Node000009" href="$sensores_8c.html#ac8cccf87121deb5bf24fcd0c4e08043d" title="Configura los buses I2C, la IMU (filtro de 20 Hz) y el barómetro." alt="" coords="137,200,245,225"/>
-<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="42,297,68,265,107,234,123,226,126,231,109,239,72,269,46,300"/>
-<area shape="rect" id="Node000012" href="$TX__Project_2sx1262__driver_8c.html#a7f11d793c0ac87071b01e3bbfb835071" title=" " alt="" coords="126,400,257,425"/>
-<area shape="poly" id="edge15_Node000001_Node000012" title=" " alt="" coords="47,322,74,350,109,378,137,392,134,397,107,383,70,354,43,326"/>
-<area shape="rect" id="Node000018" href="$TX__Project_2sx1262__driver_8c.html#a3a0f13bb81ab2fd2a6f3d8eb655d5bd2" title=" " alt="" coords="129,501,253,527"/>
-<area shape="poly" id="edge21_Node000001_Node000018" title=" " alt="" coords="39,324,46,355,59,397,80,441,110,480,128,493,125,498,106,484,75,444,54,399,41,357,34,325"/>
-<area shape="rect" id="Node000019" href="$TX__Project_2sx1262__driver_8c.html#aa65b4fa6e64b767b95bd5dbe670dbc06" title=" " alt="" coords="337,451,487,476"/>
-<area shape="poly" id="edge22_Node000001_Node000019" title=" " alt="" coords="40,323,48,348,62,380,82,411,109,436,160,459,216,472,272,476,323,474,324,479,272,481,215,477,159,464,107,440,78,414,57,382,43,350,35,325"/>
-<area shape="rect" id="Node000021" href="$TX__Project_2sx1262__driver_8c.html#ad6d72b93d1fbb462f910f785fca4dc7b" title=" " alt="" coords="333,352,491,377"/>
-<area shape="poly" id="edge26_Node000001_Node000021" title=" " alt="" coords="61,319,109,333,218,350,320,358,319,364,217,355,107,338,60,324"/>
-<area shape="rect" id="Node000023" href="$TX__Project_8c.html#a9edb17317ec2bc35af83afc3c8e1aa55" title="Configura el slice PWM de GP2 como temporizador con IRQ cada 1 ms." alt="" coords="129,551,253,576"/>
-<area shape="poly" id="edge31_Node000001_Node000023" title=" " alt="" coords="37,324,40,365,51,423,73,484,89,513,110,537,119,545,116,549,106,541,85,516,68,486,45,424,35,366,32,325"/>
-<area shape="rect" id="Node000003" href="$sensores_8c.html#a7f1c8139a962f6aa520f200c9a9ced6f" title=" " alt="" coords="599,101,681,127"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="454,70,586,99,585,105,453,75"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="245,143,322,137,585,116,585,121,323,142,245,148"/>
-<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="231,13,285,11,353,12,428,20,502,35,562,61,612,91,609,96,560,66,501,41,427,25,353,18,285,16,231,18"/>
-<area shape="rect" id="Node000008" href="$TX__Project_8c.html#a4fb0d69b6880c7571dfe1a80cb5dcfa6" title="ISR de DIO1: el SX1262 terminó la transmisión (TxDone)." alt="" coords="359,303,465,328"/>
-<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="248,310,345,311,345,317,248,315"/>
-<area shape="poly" id="edge14_Node000009_Node000003" title=" " alt="" coords="246,223,323,235,414,249,453,248,500,236,538,216,571,189,620,136,624,139,574,193,540,220,502,240,454,254,414,254,322,241,245,228"/>
-<area shape="rect" id="Node000010" href="$sensores_8c.html#a6a35a73fcf321ade5aef2422fa0b120e" title=" " alt="" coords="331,201,493,227"/>
-<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="245,210,318,211,318,216,245,216"/>
-<area shape="rect" id="Node000011" href="$sensores_8c.html#aa501e2036fa13c53d6996e12cff8c0c0" title=" " alt="" coords="363,152,461,177"/>
-<area shape="poly" id="edge13_Node000009_Node000011" title=" " alt="" coords="245,198,349,176,350,181,246,204"/>
-<area shape="poly" id="edge12_Node000010_Node000003" title=" " alt="" coords="464,199,500,186,557,159,606,132,608,136,559,164,502,191,466,204"/>
-<area shape="rect" id="Node000013" href="$RX__Project_2sx1262__driver_8c.html#a5f838cff771099c299412d02c6e53163" title=" " alt="" coords="323,401,501,427"/>
-<area shape="poly" id="edge16_Node000012_Node000013" title=" " alt="" coords="257,410,309,411,309,416,257,416"/>
-<area shape="rect" id="Node000014" href="$RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9" title=" " alt="" coords="549,401,731,427"/>
-<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="502,411,535,411,535,417,502,417"/>
-<area shape="rect" id="Node000015" href="$RX__Project_2sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152" title=" " alt="" coords="793,352,907,377"/>
-<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="694,399,781,378,783,383,695,404"/>
-<area shape="rect" id="Node000016" href="$RX__Project_2sx1262__driver_8c.html#af0ba5ed7200555992def6a45abda7dab" title=" " alt="" coords="779,401,921,427"/>
-<area shape="poly" id="edge19_Node000014_Node000016" title=" " alt="" coords="731,411,765,411,765,417,731,417"/>
-<area shape="rect" id="Node000017" href="$RX__Project_2sx1262__driver_8c.html#a12d7c77498812cfb92e85b9d64f0d7e6" title=" " alt="" coords="969,401,1095,427"/>
-<area shape="poly" id="edge20_Node000016_Node000017" title=" " alt="" coords="922,411,956,411,956,417,922,417"/>
-<area shape="poly" id="edge25_Node000019_Node000014" title=" " alt="" coords="471,448,567,427,568,432,472,453"/>
-<area shape="rect" id="Node000020" href="$RX__Project_2sx1262__driver_8c.html#ac302aea5f9b0bb934f64bf73b92e65d7" title=" " alt="" coords="585,451,695,476"/>
-<area shape="poly" id="edge23_Node000019_Node000020" title=" " alt="" coords="487,461,572,461,572,466,487,466"/>
-<area shape="poly" id="edge24_Node000020_Node000016" title=" " alt="" coords="694,448,781,427,783,432,695,453"/>
-<area shape="poly" id="edge30_Node000021_Node000014" title=" " alt="" coords="472,375,568,396,567,401,471,380"/>
-<area shape="rect" id="Node000022" href="$RX__Project_2sx1262__driver_8c.html#ac5952b45f04f51fe0da6cca83262ef02" title=" " alt="" coords="563,352,717,377"/>
-<area shape="poly" id="edge27_Node000021_Node000022" title=" " alt="" coords="491,362,549,362,549,367,491,367"/>
-<area shape="poly" id="edge28_Node000022_Node000015" title=" " alt="" coords="717,362,779,362,779,367,717,367"/>
-<area shape="poly" id="edge29_Node000022_Node000016" title=" " alt="" coords="695,375,783,396,781,401,694,380"/>
-<area shape="rect" id="Node000024" href="$TX__Project_8c.html#a539b8d71999709ed32bec6f856786ce5" title="ISR del timer PWM: se ejecuta cada 1 ms y levanta las banderas de cada tarea." alt="" coords="353,551,471,576"/>
-<area shape="poly" id="edge32_Node000023_Node000024" title=" " alt="" coords="253,561,339,561,339,566,253,566"/>
+<area shape="rect" id="Node000001" title="Programa principal del TX." alt="" coords="5,281,60,307"/>
+<area shape="rect" id="Node000002" href="$sensores_8c.html#aee1add1023cf95c08a2940f9f040a2fe" title="Lee presión, temperatura y altura relativa (la primera lectura es la altura 0)." alt="" coords="371,56,453,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="32,281,37,245,48,196,70,146,86,123,106,104,135,85,167,72,235,57,301,54,357,57,357,63,301,59,235,62,169,77,138,90,110,108,91,127,75,148,53,198,42,246,37,281"/>
+<area shape="rect" id="Node000004" href="$sensores_8c.html#ae1646fe1e9d31508139430a6e75073c5" title="Tensión de la batería por el divisor 2 kΩ / 1 kΩ en GP26 (ADC0)." alt="" coords="141,207,241,232"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="48,279,75,260,107,241,127,233,129,238,109,246,78,264,51,283"/>
+<area shape="rect" id="Node000005" href="$sensores_8c.html#a6d61acfe814234b65ef692f2b551bd89" title="Ángulo crudo del AS5600: 0..4095 = 0..360°." alt="" coords="359,105,465,131"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="33,281,40,251,54,213,75,174,89,157,106,142,134,127,165,115,228,102,290,100,345,104,345,109,290,105,228,107,166,120,137,131,110,147,93,161,79,177,58,215,45,253,39,282"/>
+<area shape="rect" id="Node000006" href="$TX__Project_8c.html#a43e391e623ca3e4983bfa2d114c37d98" title="Filtro complementario sobre el vector &quot;arriba&quot; (contrario a la gravedad, en ejes del sensor)." alt="" coords="108,256,275,281"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="60,287,98,281,99,286,61,292"/>
+<area shape="rect" id="Node000007" href="$sensores_8c.html#a239a7e806fff65a4835703bb4905cc5f" title="Lee la IMU." alt="" coords="152,5,231,31"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="31,281,35,237,45,176,67,108,84,77,106,48,121,36,138,27,140,32,124,40,110,52,89,80,72,111,50,177,40,238,37,281"/>
+<area shape="rect" id="Node000008" href="$TX__Project_8c.html#a85c28cfb1818e4d062c6ed50976ddcc7" title="Habilita la IRQ de DIO1 del LoRa." alt="" coords="135,305,248,331"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="61,295,122,305,121,310,60,301"/>
+<area shape="rect" id="Node000010" href="$sensores_8c.html#ac8cccf87121deb5bf24fcd0c4e08043d" title="Configura los buses I2C, la IMU (filtro de 20 Hz) y el barómetro." alt="" coords="137,157,245,183"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="38,280,63,237,83,213,106,192,123,183,126,187,110,196,87,216,68,240,42,283"/>
+<area shape="rect" id="Node000013" href="$TX__Project_2sx1262__driver_8c.html#a7f11d793c0ac87071b01e3bbfb835071" title=" " alt="" coords="126,407,257,432"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="44,306,70,345,88,366,110,385,134,399,131,404,106,389,85,370,66,348,39,309"/>
+<area shape="rect" id="Node000019" href="$TX__Project_2sx1262__driver_8c.html#a3a0f13bb81ab2fd2a6f3d8eb655d5bd2" title=" " alt="" coords="129,508,253,533"/>
+<area shape="poly" id="edge22_Node000001_Node000019" title=" " alt="" coords="38,306,44,342,56,390,77,441,92,465,110,487,127,500,124,504,106,491,88,469,73,444,51,391,38,343,33,307"/>
+<area shape="rect" id="Node000020" href="$TX__Project_2sx1262__driver_8c.html#aa65b4fa6e64b767b95bd5dbe670dbc06" title=" " alt="" coords="337,456,487,481"/>
+<area shape="poly" id="edge23_Node000001_Node000020" title=" " alt="" coords="39,306,45,336,58,374,79,412,93,429,110,442,134,457,161,467,218,480,275,483,328,480,328,486,275,489,217,485,160,473,132,462,106,447,89,432,75,415,53,376,40,337,33,307"/>
+<area shape="rect" id="Node000022" href="$TX__Project_2sx1262__driver_8c.html#ad6d72b93d1fbb462f910f785fca4dc7b" title=" " alt="" coords="333,357,491,383"/>
+<area shape="poly" id="edge27_Node000001_Node000022" title=" " alt="" coords="50,305,77,323,109,340,162,354,217,363,320,370,320,375,216,369,161,359,107,344,74,328,47,309"/>
+<area shape="rect" id="Node000024" href="$TX__Project_8c.html#a9edb17317ec2bc35af83afc3c8e1aa55" title="Configura el slice PWM de GP2 como temporizador con IRQ cada 1 ms." alt="" coords="129,557,253,583"/>
+<area shape="poly" id="edge32_Node000001_Node000024" title=" " alt="" coords="36,307,38,352,48,416,57,450,70,484,87,516,110,544,119,551,116,556,106,548,83,519,65,487,52,452,42,417,33,352,31,307"/>
+<area shape="rect" id="Node000003" href="$sensores_8c.html#a7f1c8139a962f6aa520f200c9a9ced6f" title=" " alt="" coords="599,105,681,131"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="454,75,586,104,585,109,453,80"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="466,115,585,115,585,121,466,121"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="231,13,353,16,428,24,502,41,562,66,611,95,609,100,559,71,501,46,427,30,353,21,231,19"/>
+<area shape="rect" id="Node000009" href="$TX__Project_8c.html#a4fb0d69b6880c7571dfe1a80cb5dcfa6" title="ISR de DIO1: el SX1262 terminó la transmisión (TxDone)." alt="" coords="359,305,465,331"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="248,315,345,315,345,321,248,321"/>
+<area shape="poly" id="edge15_Node000010_Node000003" title=" " alt="" coords="246,179,276,192,291,204,300,217,309,229,324,238,372,255,412,260,452,254,500,238,537,219,570,193,619,140,623,143,574,197,540,223,502,243,453,259,412,265,371,260,322,243,305,233,296,220,287,208,273,196,244,184"/>
+<area shape="rect" id="Node000011" href="$sensores_8c.html#a6a35a73fcf321ade5aef2422fa0b120e" title=" " alt="" coords="331,204,493,229"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="246,179,339,199,338,204,245,184"/>
+<area shape="rect" id="Node000012" href="$sensores_8c.html#aa501e2036fa13c53d6996e12cff8c0c0" title=" " alt="" coords="363,155,461,180"/>
+<area shape="poly" id="edge14_Node000010_Node000012" title=" " alt="" coords="245,167,349,165,349,171,245,172"/>
+<area shape="poly" id="edge13_Node000011_Node000003" title=" " alt="" coords="463,201,500,189,556,162,605,135,608,140,559,167,502,194,465,207"/>
+<area shape="rect" id="Node000014" href="$RX__Project_2sx1262__driver_8c.html#a5f838cff771099c299412d02c6e53163" title=" " alt="" coords="323,407,501,432"/>
+<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="257,417,309,417,309,422,257,422"/>
+<area shape="rect" id="Node000015" href="$RX__Project_2sx1262__driver_8c.html#af035be9408483c6ee19020fcc069d0f9" title=" " alt="" coords="549,407,731,432"/>
+<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="502,417,535,417,535,422,502,422"/>
+<area shape="rect" id="Node000016" href="$RX__Project_2sx1262__driver_8c.html#ab3475577f2a38b96368ee24e45f44152" title=" " alt="" coords="793,357,907,383"/>
+<area shape="poly" id="edge19_Node000015_Node000016" title=" " alt="" coords="694,404,781,383,783,388,695,409"/>
+<area shape="rect" id="Node000017" href="$RX__Project_2sx1262__driver_8c.html#af0ba5ed7200555992def6a45abda7dab" title=" " alt="" coords="779,407,921,432"/>
+<area shape="poly" id="edge20_Node000015_Node000017" title=" " alt="" coords="731,417,765,417,765,422,731,422"/>
+<area shape="rect" id="Node000018" href="$RX__Project_2sx1262__driver_8c.html#a12d7c77498812cfb92e85b9d64f0d7e6" title=" " alt="" coords="969,407,1095,432"/>
+<area shape="poly" id="edge21_Node000017_Node000018" title=" " alt="" coords="922,417,956,417,956,422,922,422"/>
+<area shape="poly" id="edge26_Node000020_Node000015" title=" " alt="" coords="471,453,567,432,568,438,472,459"/>
+<area shape="rect" id="Node000021" href="$RX__Project_2sx1262__driver_8c.html#ac302aea5f9b0bb934f64bf73b92e65d7" title=" " alt="" coords="585,456,695,481"/>
+<area shape="poly" id="edge24_Node000020_Node000021" title=" " alt="" coords="487,466,572,466,572,471,487,471"/>
+<area shape="poly" id="edge25_Node000021_Node000017" title=" " alt="" coords="694,453,781,433,783,438,695,459"/>
+<area shape="poly" id="edge31_Node000022_Node000015" title=" " alt="" coords="472,380,568,401,567,406,471,385"/>
+<area shape="rect" id="Node000023" href="$RX__Project_2sx1262__driver_8c.html#ac5952b45f04f51fe0da6cca83262ef02" title=" " alt="" coords="563,357,717,383"/>
+<area shape="poly" id="edge28_Node000022_Node000023" title=" " alt="" coords="491,367,549,367,549,373,491,373"/>
+<area shape="poly" id="edge29_Node000023_Node000016" title=" " alt="" coords="717,367,779,367,779,373,717,373"/>
+<area shape="poly" id="edge30_Node000023_Node000017" title=" " alt="" coords="695,380,783,401,781,406,694,385"/>
+<area shape="rect" id="Node000025" href="$TX__Project_8c.html#a539b8d71999709ed32bec6f856786ce5" title="ISR del timer PWM: se ejecuta cada 1 ms y levanta las banderas de cada tarea." alt="" coords="353,557,471,583"/>
+<area shape="poly" id="edge33_Node000024_Node000025" title=" " alt="" coords="253,567,339,567,339,573,253,573"/>
 </map>

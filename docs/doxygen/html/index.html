@@ -84,9 +84,9 @@ Estructura</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Archivo   </th><th class="markdownTableHeadNone">Contenido    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code><a class="el" href="TX__Project_8c.html" title="TX del Cóndor – VANT: lee la IMU, el barómetro y el encoder y envía un paquete por LoRa.">TX_Project/TX_Project.c</a></code>   </td><td class="markdownTableBodyNone">Programa del TX: ISR, banderas, filtro complementario, RPM y envío del paquete    </td></tr>
+<td class="markdownTableBodyNone"><code><a class="el" href="TX__Project_8c.html" title="TX del Cóndor – VANT: lee la IMU, el barómetro, el encoder y la batería y envía un paquete por LoRa.">TX_Project/TX_Project.c</a></code>   </td><td class="markdownTableBodyNone">Programa del TX: ISR, banderas, filtro complementario, RPM y envío del paquete    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code><a class="el" href="sensores_8c.html" title="Lectura por polling (I2C) del GY-91 (IMU MPU9250/6500 + barómetro BMP280) y del encoder AS5600.">TX_Project/sensores.c</a>/.h</code>   </td><td class="markdownTableBodyNone">GY-91 (IMU MPU9250/6500 + BMP280) y AS5600 por I2C    </td></tr>
+<td class="markdownTableBodyNone"><code><a class="el" href="sensores_8c.html" title="Lectura por polling (I2C) del GY-91 (IMU MPU9250/6500 + barómetro BMP280) y del encoder AS5600.">TX_Project/sensores.c</a>/.h</code>   </td><td class="markdownTableBodyNone">GY-91 (IMU MPU9250/6500 + BMP280) y AS5600 por I2C; batería por el ADC0 (GP26)    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code><a class="el" href="RX__Project_8c.html" title="RX del Cóndor – VANT: recibe los paquetes LoRa y los envía por USB al panel de vuelo.">RX_Project/RX_Project.c</a></code>   </td><td class="markdownTableBodyNone">Programa del RX para el panel de vuelo web: recepción y salida por USB    </td></tr>
 <tr class="markdownTableRowEven">
@@ -109,7 +109,7 @@ TX</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Timer PWM, cada 10 ms   </td><td class="markdownTableBodyNone"><code>tick10ms</code>   </td><td class="markdownTableBodyNone">Lee la IMU, quita el sesgo del giroscopio, acumula promedios y actualiza el filtro    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Timer PWM, cada 100 ms   </td><td class="markdownTableBodyNone"><code>tick100ms</code>   </td><td class="markdownTableBodyNone">Promedios de la IMU, RPM y barómetro    </td></tr>
+<td class="markdownTableBodyNone">Timer PWM, cada 100 ms   </td><td class="markdownTableBodyNone"><code>tick100ms</code>   </td><td class="markdownTableBodyNone">Promedios de la IMU, RPM, barómetro y batería    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Timer PWM, cada 500 ms   </td><td class="markdownTableBodyNone"><code>timerTxStart</code>   </td><td class="markdownTableBodyNone">Envía el paquete por LoRa    </td></tr>
 <tr class="markdownTableRowOdd">
@@ -128,8 +128,8 @@ RX</h2>
 RX para LabVIEW</h1>
 <p>Usa el mismo TX. Por cada paquete envía una trama <code>$RPM:ddddd$a:ddd.db:ddd.dc:ddd.d$U:ddd.d$B:ddd.d</code> de <b>48 bytes siempre</b>, con ceros a la izquierda, sin signo, sin espacios y sin salto de línea: RPM del motor (00000–99999), roll (<code>a</code>), pitch (<code>b</code>) y yaw relativo (<code>c</code>) en radianes de 000.0 a 006.3 (un ángulo negativo se envía como 2π − ángulo), altura relativa en metros (<code>U</code>, 000.0–999.9) y presión en hPa (<code>B</code>, 000.0–999.9). Los primeros 4 paquetes (2 s, avión quieto y nivelado) definen la posición "nivelada".</p>
 <h1><a class="anchor" id="autotoc_md5"></a>
-Paquete de telemetría (54 bytes)</h1>
-<p>Ver <code>paquete_t</code> en <code>paquete.h</code>: número de paquete y valores <code>float</code> de aceleración [g], velocidad angular [°/s], vector "arriba" filtrado, presión [hPa], temperatura [°C], altura [m] y RPM. Con LoRa SF7 / BW 125 kHz tarda unos 107 ms en el aire.</p>
+Paquete de telemetría (58 bytes)</h1>
+<p>Ver <code>paquete_t</code> en <code>paquete.h</code>: número de paquete y valores <code>float</code> de aceleración [g], velocidad angular [°/s], vector "arriba" filtrado, presión [hPa], temperatura [°C], altura [m], RPM y batería [V] (divisor 2 kΩ / 1 kΩ en GP26: V_bat = V_pin × 3). Con LoRa SF7 / BW 125 kHz tarda unos 107 ms en el aire.</p>
 <h1><a class="anchor" id="autotoc_md6"></a>
 Roll y pitch: filtrado contra la vibración del motor</h1>
 <ol type="1">

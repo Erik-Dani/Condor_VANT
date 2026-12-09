@@ -51,6 +51,7 @@ target_link_libraries(TX_Project
         pico_stdlib
         hardware_spi
         hardware_i2c
+        hardware_adc
         hardware_gpio
         hardware_pwm
         hardware_irq
