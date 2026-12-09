@@ -3,7 +3,7 @@
 **Electrónica Digital III · Proyecto final**
 Erik Danilo Chavaco Hurtado · María Angélica Osorio Rincón
 
-Prototipo de avioneta radiocontrolada que mide su actitud, altitud, presión, temperatura, y RPM del motor
+Prototipo de avioneta radiocontrolada que mide su actitud, altitud, presión, temperatura, RPM del motor y tensión de alimentación
 durante el vuelo, y los transmite en tiempo real por LoRa (915 MHz) a una estación en tierra.
 Allí se muestran en un panel de vuelo con instrumentos de cabina y se registran en CSV, como base para el monitoreo
 agrícola y el análisis posterior de datos.
@@ -52,6 +52,7 @@ flowchart LR
     ESC -->|5 V por el receptor| PICO_TX
     GY91["GY-91<br/>IMU MPU9250 + BMP280"] -->|I2C0| PICO_TX["Raspberry Pi Pico TX"]
     AS["AS5600<br/>encoder del motor"] -->|I2C1| PICO_TX
+    ESC -->|divisor 2k/1k → ADC0| PICO_TX
     MOT -.->|imán en el eje| AS
     PICO_TX -->|SPI0 + DIO1| LORA_TX["LoRa LR30-A<br/>SX1262 · 915 MHz"]
   end
@@ -70,14 +71,14 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  A([Encendido]) --> B[Inicializar I2C, IMU, BMP280, AS5600 y LoRa]
+  A([Encendido]) --> B[Inicializar I2C, IMU, BMP280, AS5600, ADC y LoRa]
   B --> C[Calibrar giroscopio 1 s]
   C --> D[Habilitar IRQ: timer PWM 1 ms y DIO1]
   D --> E{¿Hay banderas?}
   E -- No --> W[__wfi: dormir hasta la próxima IRQ] --> E
   E -- tick1ms --> F[Leer encoder y sumar pasos] --> E
   E -- tick10ms --> G[Leer IMU, quitar sesgo<br/>Filtro complementario] --> E
-  E -- tick100ms --> H[Promedios, RPM y barómetro] --> E
+  E -- tick100ms --> H[Promedios, RPM, barómetro y batería] --> E
   E -- timerTxStart --> I[Enviar paquete por LoRa] --> E
   E -- dio1TxDone --> J[Fin de transmisión<br/>Reactivar IRQ de DIO1] --> E
   subgraph ISR["Rutinas de interrupción (solo levantan banderas)"]
@@ -99,7 +100,7 @@ flowchart TD
   G --> R[Reactivar IRQ de DIO1] --> E
 ```
 
-## Paquete de telemetría (54 bytes, cada 500 ms)
+## Paquete de telemetría (58 bytes, cada 500 ms)
 
 | Campo | Tipo | Unidad |
 |---|---|---|
@@ -111,8 +112,9 @@ flowchart TD
 | Temperatura | float | °C |
 | Altura relativa | float | m |
 | RPM del motor | float | RPM |
+| Tensión (ADC0, divisor 2k/1k) | float | V |
 
-LoRa: 915 MHz, SF7, BW 125 kHz, CR 4/5, +22 dBm. Tiempo en el aire: unos 107 ms.
+LoRa: 915 MHz, SF7, BW 125 kHz, CR 4/5, +22 dBm. Tiempo en el aire: unos 117 ms.
 
 ## Cómo usarlo
 
