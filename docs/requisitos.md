@@ -32,13 +32,13 @@ Estados:
 | ID | Requisito | Estado | Cómo se cumple | Prueba | Resultado medido |
 |---|---|---|---|---|---|
 | RNF-01 | Una trama cada 100 ms (10 Hz) | **Modificado** | Timer de 1 ms; envío cada 500 ms (2 Hz). Paquete de 54 bytes = unos 107 ms en el aire (SF7, BW 125 kHz) | PR-06 | |
-| RNF-02 | Electrónica a bordo ≤ 350 g | **Cumple** | Masa del avión 650 g con la telemetría y 530 g sin ella | |
+| RNF-02 | Electrónica a bordo ≤ 350 g | **Cumple** | Masa del avión 650 g con la telemetría y 530 g sin ella | PR-10 | 120 g |
 | RNF-03 | Telemetría en banda distinta a 2,4 GHz | **Verificado (inspección)** | El firmware configura el SX1262 en 915 MHz | PR-11 | |
 | RNF-04 | Pérdida de tramas < 2 % con el motor al 100 % | **Parcial** | El panel calcula la pérdida con el número de trama y la marca en ámbar si llega al 2 % | PR-07 | 1 – 3 % (el límite es 2 %) |
-| RNF-05 | Pérdida < 2 % hasta 100 m | **Parcial** | Probado a 20 m: transmite con normalidad. 100 m sin probar | |
+| RNF-05 | Pérdida < 2 % hasta 100 m | **Parcial** | Probado a 20 m: transmite con normalidad. 100 m sin probar | PR-08 | 20 m sin problemas |
 | RNF-06 | Control sin failsafe hasta 100 m | Comercial | | PR-08 | |
 | RNF-07 | Latencia del control ≤ 50 ms | Comercial | | PR-04 | |
-| RNF-08 | Masa total ≤ 800 g | **Cumple** | | PR-10 | |
+| RNF-08 | Masa total ≤ 800 g | **Cumple** | Avión completo con batería y telemetría | PR-10 | 650 g |
 | RNF-09 | Vuelo ≥ 5 min con tensión final ≥ 7,0 V | **No cumple** | El vuelo de prueba duró unos 5 s: el avión se estrelló y se partió el soporte de la hélice (hay video). Consumo de batería no medido | PR-10 | 5 s de vuelo; batería no medida |
 | RNF-10 | Soportes antivibración: −30 % en la desviación de az | Parcial | No se implementaron los soportes antivibración; la vibración se atenúa por software: filtro interno de 20 Hz, promedio y filtro complementario. En simulación, el error del roll bajó de 22° a 0,7° | PR-09 | |
 | RNF-11 | Desviación de la altitud ≤ 1 m con el motor al 80 % | Implementado | Filtro x16 del BMP280 | PR-09 | No medido |
